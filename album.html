@@ -70,6 +70,12 @@ main{max-width:1180px;margin:0 auto;padding:40px 18px 80px}
 @media (hover:hover){.book .mount{transition:transform .25s}.book:hover .mount{transform:rotate(0) scale(1.02)}}
 
 /* ---------- 앨범 속 ---------- */
+ .topnav{position:sticky;top:0;z-index:30;background:rgba(32,59,52,.96);backdrop-filter:blur(6px);border-bottom:1px solid rgba(244,246,241,.15);padding:8px 10px calc(8px) ;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+.tn-in{max-width:1180px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.topnav button,.topnav a{font:700 16px/1 var(--sans);border-radius:999px;padding:11px 16px;text-decoration:none;cursor:pointer;border:1.5px solid rgba(244,246,241,.5);background:none;color:var(--chalk);white-space:nowrap}
+.topnav #navHome{margin-left:auto;background:var(--chalk);color:var(--board);border-color:var(--chalk)}
+.topnav button:focus-visible,.topnav a:focus-visible{outline:3px solid #F7C548;outline-offset:2px}
+@media (max-width:420px){.topnav button,.topnav a{font-size:15px;padding:10px 12px}}
 .album-top{max-width:1180px;margin:0 auto;padding:22px 20px 40px;position:relative}
 .back{background:none;border:1.5px solid rgba(244,246,241,.45);border-radius:999px;padding:8px 16px 8px 12px;color:var(--chalk);display:inline-flex;gap:6px;align-items:center;font-size:16px}
 .back svg{width:18px;height:18px}
@@ -122,6 +128,11 @@ footer{text-align:center;color:var(--ink-2);font-size:14px;padding:0 20px 40px}
 </style>
 </head>
 <body>
+<nav class="topnav" aria-label="이동"><div class="tn-in">
+  <button type="button" id="navBack">← 이전으로</button>
+  <button type="button" id="navList" hidden>📚 앨범 목록</button>
+  <a id="navHome" href="./">🏠 메인으로</a>
+</div></nav>
 <div id="app"></div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
@@ -202,7 +213,6 @@ function album(id, year){
   document.title = `${a.title} · 교동 41회 사진첩`;
   app.innerHTML = `
   <header class="board" style="--c:${CRAYON[a.id]}"><div class="album-top">
-    <button class="back" id="back">${icon.back} 앨범 목록</button>
     <h1>${esc(a.title)}</h1>
     <p class="sub">${esc(a.sub)}</p>
     <div class="when"><span>${esc(a.when)}</span> 사진 ${a.photos.length}장</div>
@@ -213,7 +223,6 @@ function album(id, year){
   <section class="prints" id="prints" style="--c:${CRAYON[a.id]}"></section>
   <button class="more" id="more" hidden>사진 더 보기</button>
   <div class="next-album" style="--c:${CRAYON[nextA.id]}"><button id="nextA">다음 앨범: ${esc(nextA.title)}</button></div>`;
-  document.getElementById('back').onclick = () => go('');
   document.getElementById('nextA').onclick = () => go(nextA.id);
   app.querySelectorAll('.years button').forEach(b => b.onclick = () => album(id, b.dataset.y));
   shown = 0; more();
@@ -286,10 +295,20 @@ function lotto(){
 // ---------- 주소 (#/앨범) ----------
 let quiet = false;
 function go(id){ location.hash = id ? '#/' + id : '#/'; }
-function route(){ if (quiet){ quiet = false; return; } if (lb.classList.contains('open')) closeLb(); const id = location.hash.replace(/^#\/?/, '');
+function route(){ if (quiet){ quiet = false; return; } if (lb.classList.contains('open')) closeLb(); const id = location.hash.replace(/^#\/?/, ''); document.getElementById('navList').hidden = !id || id === 'lotto';
   if (id === 'lotto'){ home(); lotto(); return; }
   id ? album(id) : home(); }
+let steps = 0;
+window.addEventListener('hashchange', () => { steps++; });
 window.addEventListener('hashchange', route);
+document.getElementById('navList').onclick = () => go('');
+document.getElementById('navBack').onclick = () => {
+  if (lb.classList.contains('open')) { closeLb(); return; }
+  const fromHere = document.referrer.indexOf(location.origin) === 0;
+  const onAlbum = location.hash.length > 2;
+  if (onAlbum) { (steps > 0 || fromHere) && history.length > 1 ? history.back() : go(''); }
+  else { fromHere && history.length > 1 ? history.back() : (location.href = './'); }
+};
 route();
 })();
 </script>
