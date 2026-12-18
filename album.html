@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>교동 41회 사진첩</title>
+<meta name="theme-color" content="#203B34">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --board:#203B34; --board-2:#2A4A41; --chalk:#F4F6F1; --chalk-dim:#C9D3CB;
+  --paper:#E6E9DF; --ink:#1B211E; --ink-2:#4A544E;
+  --serif:"Gowun Batang",serif; --sans:"Gowun Dodum",sans-serif; --hand:"Nanum Pen Script",cursive;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--sans);word-break:keep-all}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #F2B705;outline-offset:3px}
+img{display:block;max-width:100%}
+
+/* ---------- 칠판 머리 ---------- */
+.board{position:relative;background:var(--board);color:var(--chalk);overflow:hidden;
+  background-image:radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.07),transparent 60%),
+  radial-gradient(90% 70% at 100% 100%,rgba(0,0,0,.25),transparent 60%)}
+.board::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:#6B4A2B;
+  box-shadow:inset 0 3px 0 #8A6440, 0 -1px 0 rgba(0,0,0,.3)}
+.hero{max-width:1180px;margin:0 auto;padding:44px 22px 70px;display:grid;gap:30px;grid-template-columns:1fr}
+.hero h1{font:700 clamp(40px,8vw,76px)/1.12 var(--serif);margin:0;letter-spacing:-.01em;
+  text-shadow:0 0 1px rgba(255,255,255,.6),0 0 14px rgba(255,255,255,.08)}
+.hero p{margin:14px 0 0;max-width:30em;color:var(--chalk-dim);font-size:18px}
+.hero .lotto{margin-top:24px;display:inline-flex;align-items:center;gap:10px;background:var(--chalk);color:var(--board);
+  border:0;border-radius:999px;padding:13px 22px;font-weight:700;font-size:17px;box-shadow:0 3px 0 #9FB0A5}
+.hero .lotto:active{transform:translateY(2px);box-shadow:0 1px 0 #9FB0A5}
+.hero .lotto svg{width:22px;height:22px}
+.scatter{position:relative;height:270px}
+.scatter figure{position:absolute;margin:0;background:#fbfbf7;padding:9px 9px 34px;width:46%;max-width:210px;
+  box-shadow:0 10px 24px rgba(0,0,0,.35);opacity:0;animation:drop .7s cubic-bezier(.2,.8,.2,1.15) forwards}
+.scatter img{aspect-ratio:1/1;object-fit:cover;width:100%;filter:grayscale(.85) sepia(.25) contrast(1.05)}
+.scatter figcaption{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:24px/1 var(--hand);color:#3a3a3a}
+@keyframes drop{from{opacity:0;transform:translateY(-30px) rotate(var(--r0)) scale(1.06)}to{opacity:1;transform:rotate(var(--r)) scale(1)}}
+@media (min-width:860px){
+  .hero{grid-template-columns:1.05fr 1fr;align-items:center;padding:70px 28px 96px}
+  .scatter{height:380px}
+}
+
+/* ---------- 앨범 책장 ---------- */
+main{max-width:1180px;margin:0 auto;padding:40px 18px 80px}
+.shelf-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 4px 22px}
+.shelf-head h2{font:700 28px/1.2 var(--serif);margin:0}
+.shelf-head span{color:var(--ink-2)}
+.shelf{display:grid;gap:26px 18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:720px){.shelf{grid-template-columns:repeat(3,1fr);gap:34px 26px}}
+@media (min-width:1040px){.shelf{grid-template-columns:repeat(4,1fr)}}
+.book{all:unset;cursor:pointer;display:flex;flex-direction:column;position:relative;background:#FBFBF7;
+  border-left:12px solid var(--c);border-radius:3px 8px 8px 3px;padding:16px 16px 18px;
+  box-shadow:0 1px 0 rgba(0,0,0,.06),6px 8px 0 -2px rgba(27,33,30,.10)}
+.book:focus-visible{outline:3px solid #F2B705;outline-offset:4px}
+.book .mount{position:relative;background:#fff;padding:7px;box-shadow:0 2px 6px rgba(0,0,0,.18);transform:rotate(var(--tilt))}
+.book .mount img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.book .mount::before,.book .mount::after{content:"";position:absolute;width:20px;height:20px;background:var(--ink);opacity:.82}
+.book .mount::before{top:-3px;left:-3px;clip-path:polygon(0 0,100% 0,0 100%)}
+.book .mount::after{bottom:-3px;right:-3px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.book h3{font:700 19px/1.35 var(--serif);margin:18px 0 4px;word-break:keep-all}
+.book .meta{font-size:15px;color:var(--ink-2);display:flex;justify-content:space-between;gap:8px}
+.book .meta b{font-weight:400;color:var(--ink)}
+@media (hover:hover){.book .mount{transition:transform .25s}.book:hover .mount{transform:rotate(0) scale(1.02)}}
+
+/* ---------- 앨범 속 ---------- */
+.album-top{max-width:1180px;margin:0 auto;padding:22px 20px 40px;position:relative}
+.back{background:none;border:1.5px solid rgba(244,246,241,.45);border-radius:999px;padding:8px 16px 8px 12px;color:var(--chalk);display:inline-flex;gap:6px;align-items:center;font-size:16px}
+.back svg{width:18px;height:18px}
+.album-top h1{font:700 clamp(32px,6vw,54px)/1.15 var(--serif);margin:26px 0 6px}
+.album-top .sub{font:28px/1.2 var(--hand);color:var(--chalk-dim);margin:0}
+.album-top .when{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;color:var(--chalk-dim);font-size:16px}
+.album-top .when span{border-bottom:3px solid var(--c);padding-bottom:2px;color:var(--chalk)}
+.years{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.years button{background:transparent;border:1.5px solid rgba(244,246,241,.35);color:var(--chalk);border-radius:999px;padding:6px 14px;font-size:15px}
+.years button[aria-pressed="true"]{background:var(--chalk);color:var(--board);border-color:var(--chalk)}
+
+.prints{columns:2 160px;column-gap:16px;max-width:1180px;margin:0 auto;padding:34px 16px 30px}
+@media (min-width:720px){.prints{columns:4 200px;column-gap:24px;padding:44px 24px}}
+.print{all:unset;cursor:zoom-in;display:block;break-inside:avoid;margin:0 0 22px;background:#fff;padding:8px 8px 10px;
+  box-shadow:0 1px 2px rgba(0,0,0,.12),0 6px 14px rgba(27,33,30,.10);transform:rotate(var(--r))}
+.print:focus-visible{outline:3px solid #F2B705;outline-offset:3px}
+.print img{width:100%;height:auto;background:#d9ddd2}
+.print.tall img{aspect-ratio:1/1.4;object-fit:cover;object-position:top}
+.print .cap{font:23px/1.1 var(--hand);color:#34403a;padding:8px 2px 0;min-height:4px}
+.print .d{float:right;font:14px/1.6 var(--sans);color:#8a948d}
+.print.tape::before{content:"";position:absolute;top:-10px;left:50%;width:64px;height:20px;margin-left:-32px;
+  background:color-mix(in srgb,var(--c) 55%,transparent);transform:rotate(-3deg)}
+.print{position:relative}
+@media (hover:hover){.print{transition:transform .2s}.print:hover{transform:rotate(0) translateY(-3px)}}
+.more{display:block;margin:0 auto 70px;background:var(--board);color:var(--chalk);border:0;border-radius:999px;padding:14px 28px;font-size:17px}
+.next-album{max-width:1180px;margin:0 auto 70px;padding:0 20px;display:flex;justify-content:flex-end}
+.next-album button{background:none;border:0;font:700 20px var(--serif);border-bottom:3px solid var(--c);padding:4px 0}
+
+/* ---------- 크게 보기 ---------- */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(18,32,28,.97);color:var(--chalk);display:none;
+  grid-template-rows:auto 1fr auto;touch-action:pan-y}
+.lb.open{display:grid}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-size:16px;color:var(--chalk-dim)}
+.lb-x{background:none;border:0;width:48px;height:48px;display:grid;place-items:center}
+.lb-x svg{width:28px;height:28px}
+.lb-stage{position:relative;display:grid;place-items:center;min-height:0;padding:0 8px;overflow:auto}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;padding:6px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lb-stage.tall{place-items:start center}
+.lb-stage.tall img{max-height:none;width:min(100%,560px)}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:72px;border:0;background:rgba(0,0,0,.25);border-radius:8px;display:grid;place-items:center}
+.lb-nav svg{width:28px;height:28px}
+.lb-prev{left:8px}.lb-next{right:8px}
+.lb-bot{padding:14px 18px calc(18px + env(safe-area-inset-bottom));text-align:center}
+.lb-cap{font:30px/1.2 var(--hand);min-height:1em}
+.lb-sub{font-size:15px;color:var(--chalk-dim);margin-top:4px}
+@media (max-width:600px){.lb-nav{background:transparent;width:44px}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.scatter figure{opacity:1;transform:rotate(var(--r))}}
+footer{text-align:center;color:var(--ink-2);font-size:14px;padding:0 20px 40px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <div class="lb-top"><span id="lbCount"></span>
+    <button class="lb-x" id="lbClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="lb-stage" id="lbStage">
+    <img id="lbImg" alt="">
+  </div>
+  <div class="lb-bot"><div class="lb-cap" id="lbCap"></div><div class="lb-sub" id="lbSub"></div></div>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="이전 사진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="다음 사진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<script src="album-data.js?v=20261218d"></script>
+<script>
+(() => {
+const CRAYON = {then:'#C9A227',yearend:'#D9487D',sports:'#3E8ED0',thanks:'#E07A2E',mountain:'#4E9A5B',summer:'#2BA7A0',stone:'#8C6BB1',everyday:'#E05A4B'};
+const albums = window.ALBUMS.filter(a => a.photos.length);
+// 한 앨범에 4번 넘게 반복되는 설명(예: "사은회", "송년밤")은 앨범 제목과 겹치므로 숨김
+albums.forEach(a => {
+  const n = {}; a.photos.forEach(p => { if (p.c) n[p.c] = (n[p.c]||0) + 1; });
+  a.photos.forEach(p => { if (n[p.c] > 3) p.c = ''; });
+});
+const byId = Object.fromEntries(albums.map(a => [a.id, a]));
+const total = albums.reduce((n,a) => n + a.photos.length, 0);
+const app = document.getElementById('app');
+const src = (a,p,thumb) => `photos/${a.id}/${thumb ? 't/' : ''}${p.f}`;
+// 사진마다 늘 같은 기울기 (새로고침해도 그대로)
+const tilt = (s, k=1.6) => { let h=0; for (const c of s) h=(h*31 + c.charCodeAt(0))|0; return ((h % 1000)/1000 * 2*k).toFixed(2); };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const icon = {
+  dice:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'
+};
+const cover = a => a.photos[a.cover || 0] || a.photos[0];
+
+function home(){
+  const then = byId.then ? byId.then.photos : [];
+  const picks = [[3,'우리 반'],[1,'말뚝박기'],[5,'검정 고무신'],[8,'국어책']]
+    .filter(([i]) => then[i]);
+  const pos = [['2%','6%','-7deg'],['44%','0%','5deg'],['20%','44%','3deg'],['56%','40%','-4deg']];
+  document.title = '교동 41회 사진첩';
+  app.innerHTML = `
+  <header class="board"><div class="hero">
+    <div>
+      <h1>교동 41회<br>사진첩</h1>
+      <p>국민학교 운동장에서 송년의 밤까지, 우리 홈페이지에 모였던 사진 ${total.toLocaleString()}장을 다시 꺼냈습니다.</p>
+      <button class="lotto" id="lotto">${icon.dice} 추억 한 장 뽑기</button>
+    </div>
+    <div class="scatter" aria-hidden="true">
+      ${picks.map(([i,cap],k) => `<figure style="left:${pos[k][0]};top:${pos[k][1]};--r:${pos[k][2]};--r0:${parseFloat(pos[k][2])*2.5}deg;animation-delay:${.15+k*.14}s">
+        <img src="${src(byId.then, then[i], true)}" alt=""><figcaption>${cap}</figcaption></figure>`).join('')}
+    </div>
+  </div></header>
+  <main>
+    <div class="shelf-head"><h2>앨범</h2><span>${albums.length}권</span></div>
+    <div class="shelf">
+      ${albums.map(a => `<button class="book" data-id="${a.id}" style="--c:${CRAYON[a.id]};--tilt:${tilt(a.id,2.2)}deg">
+        <div class="mount"><img loading="lazy" src="${src(a, cover(a), true)}" alt=""></div>
+        <h3>${esc(a.title)}</h3>
+        <div class="meta"><span>${esc(a.when)}</span><b>${a.photos.length}장</b></div>
+      </button>`).join('')}
+    </div>
+  </main>
+  <footer><a href="./">교동초등학교 41회 동창회 앱으로 돌아가기</a></footer>`;
+  app.querySelectorAll('.book').forEach(b => b.onclick = () => go(b.dataset.id));
+  document.getElementById('lotto').onclick = lotto;
+  window.scrollTo(0, 0);
+}
+
+let cur = null, list = [], shown = 0;
+function album(id, year){
+  const a = byId[id]; if (!a) return home();
+  cur = a;
+  const years = [...new Set(a.photos.map(p => p.d.slice(0,4)).filter(Boolean))].sort();
+  list = year ? a.photos.filter(p => p.d.startsWith(year)) : a.photos;
+  const nextA = albums[(albums.indexOf(a)+1) % albums.length];
+  document.title = `${a.title} · 교동 41회 사진첩`;
+  app.innerHTML = `
+  <header class="board" style="--c:${CRAYON[a.id]}"><div class="album-top">
+    <button class="back" id="back">${icon.back} 앨범 목록</button>
+    <h1>${esc(a.title)}</h1>
+    <p class="sub">${esc(a.sub)}</p>
+    <div class="when"><span>${esc(a.when)}</span> 사진 ${a.photos.length}장</div>
+    ${years.length > 1 ? `<div class="years" role="group" aria-label="연도별로 보기">
+      <button data-y="" aria-pressed="${!year}">전체</button>
+      ${years.map(y => `<button data-y="${y}" aria-pressed="${year===y}">${y}년</button>`).join('')}</div>` : ''}
+  </div></header>
+  <section class="prints" id="prints" style="--c:${CRAYON[a.id]}"></section>
+  <button class="more" id="more" hidden>사진 더 보기</button>
+  <div class="next-album" style="--c:${CRAYON[nextA.id]}"><button id="nextA">다음 앨범: ${esc(nextA.title)}</button></div>`;
+  document.getElementById('back').onclick = () => go('');
+  document.getElementById('nextA').onclick = () => go(nextA.id);
+  app.querySelectorAll('.years button').forEach(b => b.onclick = () => album(id, b.dataset.y));
+  shown = 0; more();
+  document.getElementById('more').onclick = more;
+  if (!year) window.scrollTo(0, 0);
+}
+function more(){
+  const box = document.getElementById('prints');
+  const step = 48, end = Math.min(list.length, shown + step);
+  let html = '';
+  for (let i = shown; i < end; i++){
+    const p = list[i];
+    const r = tilt(cur.id + p.f, 1.4);
+    const w = 420, h = p.tall ? Math.round(420*1.4) : Math.round(420 * p.h / p.w);
+    html += `<button class="print${p.tall?' tall':''}${i%9===4?' tape':''}" data-i="${i}" style="--r:${r}deg" aria-label="${esc(p.c || cur.title + ' 사진 ' + (i+1))} 크게 보기">
+      <img loading="lazy" src="${src(cur,p,true)}" width="${w}" height="${h}" alt="${esc(p.c)}">
+      <div class="cap">${p.d ? `<span class="d">${p.d}</span>` : ''}${esc(p.c)}</div></button>`;
+  }
+  box.insertAdjacentHTML('beforeend', html);
+  box.querySelectorAll('.print:not([data-on])').forEach(b => { b.dataset.on = 1; b.onclick = () => openLb(+b.dataset.i); });
+  shown = end;
+  const m = document.getElementById('more');
+  m.hidden = shown >= list.length;
+  m.textContent = `사진 더 보기 (${list.length - shown}장 남음)`;
+}
+
+// ---------- 크게 보기 ----------
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbStage = document.getElementById('lbStage');
+let li = 0, lastFocus = null;
+function openLb(i){ lastFocus = document.activeElement; lb.classList.add('open'); document.body.style.overflow='hidden'; showLb(i); document.getElementById('lbClose').focus(); }
+function showLb(i){
+  li = (i + list.length) % list.length;
+  const p = list[li];
+  lbStage.classList.toggle('tall', !!p.tall); lbStage.scrollTop = 0;
+  lbImg.src = src(cur, p); lbImg.alt = p.c || `${cur.title} 사진`;
+  document.getElementById('lbCount').textContent = `${li+1} / ${list.length}`;
+  document.getElementById('lbCap').textContent = p.c || '';
+  document.getElementById('lbSub').textContent = [cur.title, p.d].filter(Boolean).join(', ');
+  [list[li+1], list[li-1]].forEach(n => { if (n) new Image().src = src(cur, n); });
+}
+function closeLb(){ lb.classList.remove('open'); document.body.style.overflow=''; lbImg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
+document.getElementById('lbClose').onclick = closeLb;
+document.getElementById('lbPrev').onclick = () => showLb(li-1);
+document.getElementById('lbNext').onclick = () => showLb(li+1);
+lbStage.addEventListener('click', e => { if (e.target === lbStage) closeLb(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb();
+  if (e.key === 'ArrowRight') showLb(li+1);
+  if (e.key === 'ArrowLeft') showLb(li-1);
+});
+let sx = null, sy = 0;
+lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+lb.addEventListener('touchend', e => {
+  if (sx === null) return;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) showLb(li + (dx < 0 ? 1 : -1));
+  sx = null;
+}, {passive:true});
+
+function lotto(){
+  // 사진 수에 비례해 뽑아서, 사진이 많은 앨범이 더 자주 나오게
+  let n = Math.floor(Math.random()*total), a = albums[0];
+  for (const x of albums){ if (n < x.photos.length){ a = x; break; } n -= x.photos.length; }
+  if (location.hash !== '#/' + a.id){ quiet = true; location.hash = '#/' + a.id; }
+  album(a.id);
+  openLb(n);
+}
+
+// ---------- 주소 (#/앨범) ----------
+let quiet = false;
+function go(id){ location.hash = id ? '#/' + id : '#/'; }
+function route(){ if (quiet){ quiet = false; return; } if (lb.classList.contains('open')) closeLb(); const id = location.hash.replace(/^#\/?/, '');
+  if (id === 'lotto'){ home(); lotto(); return; }
+  id ? album(id) : home(); }
+window.addEventListener('hashchange', route);
+route();
+})();
+</script>
+</body>
+</html>
