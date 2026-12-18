@@ -83,7 +83,7 @@ main{max-width:1180px;margin:0 auto;padding:40px 18px 80px}
 
 .prints{columns:2 160px;column-gap:16px;max-width:1180px;margin:0 auto;padding:34px 16px 30px}
 @media (min-width:720px){.prints{columns:4 200px;column-gap:24px;padding:44px 24px}}
-.print{all:unset;cursor:zoom-in;display:block;break-inside:avoid;margin:0 0 22px;background:#fff;padding:8px 8px 10px;
+.print{all:unset;cursor:zoom-in;display:block;width:100%;box-sizing:border-box;break-inside:avoid;margin:0 0 22px;background:#fff;padding:8px 8px 10px;
   box-shadow:0 1px 2px rgba(0,0,0,.12),0 6px 14px rgba(27,33,30,.10);transform:rotate(var(--r))}
 .print:focus-visible{outline:3px solid #F2B705;outline-offset:3px}
 .print img{width:100%;height:auto;background:#d9ddd2}
@@ -229,7 +229,7 @@ function more(){
     const r = tilt(cur.id + p.f, 1.4);
     const w = 420, h = p.tall ? Math.round(420*1.4) : Math.round(420 * p.h / p.w);
     html += `<button class="print${p.tall?' tall':''}${i%9===4?' tape':''}" data-i="${i}" style="--r:${r}deg" aria-label="${esc(p.c || cur.title + ' 사진 ' + (i+1))} 크게 보기">
-      <img loading="lazy" src="${src(cur,p,true)}" width="${w}" height="${h}" alt="${esc(p.c)}">
+      <img decoding="async" src="${src(cur,p,true)}" width="${w}" height="${h}" alt="${esc(p.c)}">
       <div class="cap">${p.d ? `<span class="d">${p.d}</span>` : ''}${esc(p.c)}</div></button>`;
   }
   box.insertAdjacentHTML('beforeend', html);
