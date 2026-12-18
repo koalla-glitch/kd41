@@ -84,9 +84,9 @@ body.chat{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .cday{text-align:center;margin:16px 0 4px}
 #snow{display:none;position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 body.xmas #snow{display:block}
-#snow i{position:absolute;top:-24px;color:#9DB8D2;font-style:normal;text-shadow:0 0 1px #fff,0 0 4px rgba(255,255,255,.9);animation:snowfall linear infinite;will-change:transform}
+#snow i{position:absolute;top:-40px;color:#fff;font-style:normal;line-height:1;text-shadow:0 0 2px rgba(40,70,100,.65),0 1px 6px rgba(40,70,100,.35);animation:snowfall linear infinite;will-change:transform}
 #snow i b{display:block;font-weight:400;animation:snowsway ease-in-out infinite alternate}
-@keyframes snowfall{to{transform:translateY(calc(100vh + 48px))}}
+@keyframes snowfall{to{transform:translateY(calc(100vh + 80px))}}
 @keyframes snowsway{from{transform:translateX(-14px) rotate(0)}to{transform:translateX(14px) rotate(160deg)}}
 @media (prefers-reduced-motion:reduce){body.xmas #snow{display:none}}
 body.xmas .chd,body.xmas .cm,body.xmas .cday,body.xmas #m>.card{position:relative;z-index:2}
@@ -97,6 +97,17 @@ body.xmas .chd,body.xmas .cm,body.xmas .cday,body.xmas #m>.card{position:relativ
  radial-gradient(circle at 35px 9px,#4CC9F0 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,
  radial-gradient(circle at 49px 9px,#7BD389 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,
  linear-gradient(#1E5631,#1E5631) 0 4px/100% 1.5px no-repeat}
+.xfr{position:relative;padding:9px;border-radius:24px;margin:14px 6px 10px;background:repeating-linear-gradient(45deg,#C8102E 0 11px,#fff 11px 22px,#1E5631 22px 33px,#fff 33px 44px);box-shadow:0 6px 18px rgba(30,86,49,.25)}
+.xfr>.chd{border-radius:16px 16px 0 0}.xfr>.chw{border-radius:0 0 16px 16px}
+.xfr .xc{position:absolute;z-index:3;font-size:34px;line-height:1;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.xfr .x1{left:-12px;top:-16px;transform:rotate(-12deg)}.xfr .x2{right:-10px;top:-18px;transform:rotate(14deg)}
+.xfr .x3{left:-12px;bottom:-14px}.xfr .x4{right:-12px;bottom:-14px}
+.xfr .xs{position:absolute;z-index:3;top:50%;font-size:22px;pointer-events:none;line-height:1}
+.xfr .xs.l{left:-14px}.xfr .xs.r{right:-14px}
+.chw.xmas{padding-bottom:46px}
+.chw.xmas::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;border-radius:0 0 16px 16px;pointer-events:none;background:
+ radial-gradient(ellipse 60px 26px at 30px 40px,#fff 98%,transparent) 0 0/120px 40px repeat-x,
+ radial-gradient(ellipse 70px 30px at 90px 44px,#F7FBFF 98%,transparent) 0 0/120px 40px repeat-x}
 .chd.xmas{background:linear-gradient(135deg,#1E5631 0%,#174A2A 60%,#8E1B24 140%)}
 .chd.xmas .chi{background:#C8102E}
 .chd.xmas .chl{background:rgba(255,255,255,.18)}
@@ -466,7 +477,7 @@ const subChat=()=>{if(chatUn)chatUn();chatUn=onSnapshot(query(collection(db,'cha
   if(S.tab==='k'){if(S.chatKeep){const k=S.chatKeep;S.chatKeep=0;scrollTo(0,document.documentElement.scrollHeight-k)}else if(end||S.chatJump){S.chatJump=false;scrollChatEnd()}markSeen();chatUI()}
  },e=>{S.chatErr='채팅을 불러오지 못했어요 ('+(e.code||e.message)+'). '+CLUB.staffRole+'에게 알려 주세요.';render()})};
 const chatView=()=>{if(!chatOk())return lockView('채팅방');
- const xm=xmasOn();let h=`<div class="chd${xm?' xmas':''}"><div class="chi">${xm?'🎄':'💬'}</div><div style="flex:1;min-width:0"><b>우리들 이야기</b><div>${xm?'메리 크리스마스! 교동 41회 단톡방':'교동 41회 단톡방'} · ${fmtN((S.names||[]).length||0)}명</div></div><span class="chl">${xm?'🎅 ':'🔒 '}동창 전용</span></div><div class="chw${xm?' xmas':''}">`;
+ const xm=xmasOn();let h=`${xm?'<div class="xfr"><span class="xc x1">🎄</span><span class="xc x2">🔔</span><span class="xc x3">🎁</span><span class="xc x4">⛄</span><span class="xs l">🍬</span><span class="xs r">⭐</span>':''}<div class="chd${xm?' xmas':''}"><div class="chi">${xm?'🎄':'💬'}</div><div style="flex:1;min-width:0"><b>우리들 이야기</b><div>${xm?'메리 크리스마스! 교동 41회 단톡방':'교동 41회 단톡방'} · ${fmtN((S.names||[]).length||0)}명</div></div><span class="chl">${xm?'🎅 ':'🔒 '}동창 전용</span></div><div class="chw${xm?' xmas':''}">`;
  if(S.chatErr)h+=`<div class="card" style="color:var(--red)">${H(S.chatErr)}</div>`;
  if(!chatCanPost())h+=`<div class="mut" style="font-size:13px;margin:4px 2px 6px;line-height:1.5">✍️ 채팅방 글은 본인 확인된 실명으로 올라가요. 글을 쓰려면 아래에서 내 이름을 고르고 전화번호 뒷 4자리로 본인 확인을 해 주세요.</div>${idCard()}`;
  if(S.chatMore)h+=`<div style="text-align:center;margin:8px 0"><button class="sec" id="cmore" style="font-size:13px;padding:6px 14px">이전 대화 더 보기</button></div>`;
@@ -476,7 +487,7 @@ const chatView=()=>{if(!chatOk())return lockView('채팅방');
   const mine=c.uid===S.uid,cont=prev&&prev.uid===c.uid&&prev.name===c.name&&(c.createdAt-prev.createdAt)<180000;
   const del=S.admin||mine?`<br><button type="button" class="del" data-cdel="${H(c.id)}">삭제</button>`:'';
   const sk=stkOf(c.text),cl=clsOfId(c.memberId);h+=`<div class="cm${mine?' me':''}${cont?' cont':''}">${!mine?(cont?'<div class="av sp"></div>':avOf(c)):''}<div class="cc">${!mine&&!cont?`<div class="nmc">${H(c.name||'회원')}${cl?`<span class="cl">${cl}반</span>`:''}</div>`:''}<div class="bw">${sk?stkHtml(sk):`<div class="bb${bigEm(c.text)?' big':''}">${H(c.text)}</div>`}<span class="tm">${chatTm(d)}${del}</span></div></div></div>`;prev=c}
- return h+'</div>'};
+ return h+'</div>'+(xmasOn()?'</div>':'')};
 
 const EMO=[['🕘','자주',''],['😀','표정','😀 😃 😄 😁 😆 😅 🤣 😂 🙂 😉 😊 😇 🥰 😍 🤩 😘 😋 😜 🤪 😎 🥳 😏 😌 😴 🤔 🤗 🤭 😮 😲 😳 🥺 😢 😭 😤 😡 🤯 😱 🙄 😬 😷'],['👍','손짓','👍 👎 👏 🙌 🙏 🤝 💪 ✌️ 🤞 👌 🤙 👋 ✋ 👊 🫶 ☝️ 🫡 🙆 🙅 🙋 🤷 🙇'],['❤️','마음','❤️ 🧡 💛 💚 💙 💜 🤎 🖤 🤍 💕 💞 💓 💗 💖 💘 💝 💐 🌹 🌷 🌸 🌻 🌼'],['🎉','축하','🎄 🎅 ⛄ ❄️ 🔔 🎉 🎊 🎂 🍰 🎁 🎈 🏆 🥇 🏅 👑 ✨ 🌟 ⭐ 💯 🔥 🎶 🎤 🍀 🎀 🧧 💌 📣'],['🍻','모임','🍻 🍺 🍶 🥂 🍷 ☕ 🍵 🍜 🍲 🍖 🍗 🥩 🍣 🍱 🍙 🍚 🥘 🍝 🍕 🍗 🍉 🍊'],['🏫','추억','🏫 📚 ✏️ 📝 🎒 🍱 🥛 👟 ⚽ 🏀 🏐 🪁 🚲 🚌 🚂 📷 📻 📺 ⏰ 🔔 🧮 🖍️'],['⛰️','나들이','⛰️ 🏔️ 🌄 🌅 🌊 🏖️ 🌲 🍁 🍂 ☀️ 🌧️ ❄️ ⛄ 🌈 🚗 ✈️ 🚄 🏕️ ⛺ 🥾 🧳 🗺️'],['🐶','동물','🐶 🐱 🐭 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🐥 🦆 🦄 🐝 🐞'],['🏷️','스티커','']];
 const STK=[['반가워 친구야!','👋','#F7C548'],['보고 싶다 친구야','🥹','#8EC3E6'],['축하해!','🎉','#F29CB7'],['고마워~','🙏','#9DD3A8'],['힘내!','💪','#F4A261'],['건강하자!','🍀','#7FC8A9'],['오늘 한잔?','🍻','#E9C46A'],['ㅋㅋㅋㅋㅋ','🤣','#FFD6A5'],['잘 자~','🌙','#B8B5E6'],['명복을 빕니다','🕊️','#C9CCD3'],['생일 축하해','🎂','#FFB4A2'],['다음 모임에서 봐!','🤝','#A0C4FF'],['메리 크리스마스!','🎄','#9BD39B'],['새해 복 많이 받아','🧧','#F8A5A5']];
@@ -491,7 +502,7 @@ const emPanel=()=>{const p=$('#emj');if(!p)return;let c=S.emCat;if(c==null)c=emR
  else{const L=c===0?emRecent():EMO[c][2].split(' ');body=L.length?`<div class="emg">${L.map(e=>`<button type="button" data-em="${e}">${e}</button>`).join('')}</div>`:'<p class="mut" style="text-align:center;margin:18px 0">자주 쓰는 이모티콘이 여기에 모여요</p>'}
  p.innerHTML=tabs+body};
 const xmasOn=()=>{const d=new Date(),m=d.getMonth()+1;return m===12||(m===1&&d.getDate()<=6)};
-const makeSnow=()=>{const w=$('#snow');if(!w||w.childElementCount)return;const F=['❄','❅','❆','•','•','•'];let h='';for(let i=0;i<26;i++){const sz=(i%3===0?13:8)+Math.random()*6,dur=16+Math.random()*16,sw=3+Math.random()*4;h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;font-size:${sz.toFixed(0)}px;opacity:${(.45+Math.random()*.4).toFixed(2)};animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random()*dur).toFixed(1)}s"><b style="animation-duration:${sw.toFixed(1)}s">${F[i%F.length]}</b></i>`}w.innerHTML=h};
+const makeSnow=()=>{const w=$('#snow');if(!w||w.childElementCount)return;const F=['❄','❅','❆'];let h='';for(let i=0;i<22;i++){const sz=(i%3===0?24:15)+Math.random()*8,dur=16+Math.random()*16,sw=3+Math.random()*4;h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;font-size:${sz.toFixed(0)}px;opacity:${(.75+Math.random()*.25).toFixed(2)};animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random()*dur).toFixed(1)}s"><b style="animation-duration:${sw.toFixed(1)}s">${F[i%F.length]}</b></i>`}w.innerHTML=h};
 const avC=n=>{let h=0;for(const ch of String(n||''))h=(h*31+ch.codePointAt(0))%360;return `hsl(${h} 55% 46%)`};
 const avOf=c=>{const n=String(c.name||'회원').trim();return `<div class="av" style="background:${avC(n)}">${H(n.length>=3?n.slice(1,3):n.slice(-2))}</div>`};
 const clsOfId=id=>{const m=(S.members||[]).find(x=>x.id===id);return m?clsOf(m):''};
