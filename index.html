@@ -204,7 +204,7 @@ const smsView=()=>{if(!S.admin)return `<div class="card">📱 문자 보내기�
  return `<div class="card"><b style="font-size:18px">📱 회원에게 문자 보내기</b><div class="mut" style="font-size:13px;margin-top:4px">받는 회원을 고르고 내용을 쓴 뒤, 맨 아래 '문자 앱 열기'를 누르세요.</div></div>
 <div class="card"><div style="margin:0 0 6px"><b>① 받는 사람 ${n}명</b><span class="mut" style="font-size:12px"> 선택${noPh?` · 휴대폰 번호 없는 ${noPh}명은 고를 수 없어요`:''}</span></div>
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${q('all','전체 선택')}${q('none','모두 해제')}${CL.map(a=>q(a,a+'반')).join('')}</div>
-<div style="max-height:300px;overflow:auto;border:1px solid var(--bd);border-radius:10px;padding:6px">${ms.map(row).join('')||'<div class="mut" style="padding:8px">회원 명단이 없어요</div>'}</div></div>
+<div id="smsList" data-ksc="1" style="max-height:300px;overflow:auto;border:1px solid var(--bd);border-radius:10px;padding:6px">${ms.map(row).join('')||'<div class="mut" style="padding:8px">회원 명단이 없어요</div>'}</div></div>
 <div class="card"><b>② 보낼 내용</b><textarea id="smsTx" rows="6" placeholder="보낼 내용을 입력하세요" style="margin-top:8px"></textarea>
 <button data-smsgo="1" style="width:100%;margin-top:10px;padding:13px;font-size:16px;background:#2A4A41">📱 문자 앱 열기 (${n}명)</button>
 <div class="row" style="margin-top:6px;gap:6px"><button class="sec" data-smscp="n" style="white-space:nowrap;padding:9px 2px">번호 복사</button><button class="sec" data-smscp="t" style="white-space:nowrap;padding:9px 2px">내용 복사</button></div>
@@ -484,7 +484,7 @@ const openChat=()=>{if(S.tab!=='k'){S.tab='k';S.album=null;history.pushState({ta
 document.addEventListener('keydown',e=>{if(e.target.id!=='ct'||e.key!=='Enter'||e.shiftKey||e.isComposing||e.keyCode===229)return;if(matchMedia('(pointer:coarse)').matches)return;e.preventDefault();sendChat()});
 document.addEventListener('input',e=>{if(e.target.id==='ct'){const t=e.target;t.style.height='42px';t.style.height=Math.min(120,t.scrollHeight)+'px';padC()}});
 function render(){
- const m=$('#m'),u=unreadN();let h='';const fis=['ef','pf','lf','xf','af','vf'].map(i=>document.getElementById(i)),keep={},op=[...m.querySelectorAll('details')].map(d=>d.open);m.querySelectorAll('[id]').forEach(el=>{if(el.type==='file')return;if('value'in el)keep[el.id]=el.type==='checkbox'?el.checked:el.value});if(S.noKeep){for(const k in keep)delete keep[k];fis.fill(null);S.noKeep=false}
+ const m=$('#m'),u=unreadN();let h='';const ksc={};m.querySelectorAll('[data-ksc]').forEach(el=>{ksc[el.id]=el.scrollTop});const fis=['ef','pf','lf','xf','af','vf'].map(i=>document.getElementById(i)),keep={},op=[...m.querySelectorAll('details')].map(d=>d.open);m.querySelectorAll('[id]').forEach(el=>{if(el.type==='file')return;if('value'in el)keep[el.id]=el.type==='checkbox'?el.checked:el.value});if(S.noKeep){for(const k in keep)delete keep[k];fis.fill(null);S.noKeep=false}
  if(!S.ready&&!['c','n','e'].includes(S.tab)){m.innerHTML='<div class="card">불러오는 중…</div>';return}
  if(S.tab==='s'){
   h+=smsView();
@@ -515,6 +515,7 @@ function render(){
   h+=S.album?albumView():photoHome();
  }
  m.innerHTML=h;
+ for(const k in ksc){const el=document.getElementById(k);if(el)el.scrollTop=ksc[k]}
  m.querySelectorAll('details').forEach((d,i)=>{if(op[i])d.open=true});for(const k in keep){const el=document.getElementById(k);if(el){if(el.type==='checkbox')el.checked=keep[k];else el.value=keep[k]}}
  ['ef','_pf','lf','xf','af','vf'].forEach((i,k)=>{const nf=document.getElementById(i),f=fis[k];if(f&&nf&&f.files.length)nf.replaceWith(f)});
  chatUI();
