@@ -1,7 +1,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function isAdmin() { return request.auth != null && request.auth.token.get('email', '') in ['koalla1207@gmail.com', 'samu@id.kd41.invalid']; }
+    function isAdmin() { return request.auth != null && request.auth.token.get('email', '') in ['koalla1207@gmail.com', 'samu@id.kd41.invalid', 'samu41@id.kd41.invalid']; }
     // 현재 명단에 있는 회원인가: 본인 확인 기록(links)이 있고, 그 회원의 확인 정보(memberKeys)가 아직 남아 있어야 함 (탈퇴·삭제되면 false)
     function isMember() { return request.auth != null
       && exists(/databases/$(database)/documents/links/$(request.auth.uid))
