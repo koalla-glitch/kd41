@@ -44,6 +44,28 @@ header nav button{font-size:15.5px!important;font-weight:700}
 .frp{margin-top:4px;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.frs{margin-top:2px;font-size:13px}
 
 body.chat #ft{display:none}body.chat main{padding-bottom:0}body.chat .xfr{margin-bottom:0;border-radius:24px 24px 0 0}body.chat .chw{border-radius:0}body.chat #cbar{border-top:0;box-shadow:0 -3px 10px rgba(0,0,0,.08)}
+
+.ogw{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px 12px 18px;margin-bottom:12px}
+.ogt{text-align:center;font-size:19px;font-weight:900;color:#fff;background:linear-gradient(135deg,#203B34,#2F5A4E);border-radius:12px;padding:12px 8px;margin-bottom:16px;border-bottom:4px solid #ffc400;word-break:keep-all}
+.ogtop{display:flex;justify-content:center}
+.ogc{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--card);border:2px solid #cdbf98;border-radius:14px;padding:9px 14px;min-width:132px;box-shadow:0 2px 6px rgba(60,50,30,.10)}
+.ogc .ogk{font-size:13.5px;color:var(--mut);font-weight:700}.ogc .ogn{font-size:20px;margin-top:1px}.ogc small{font-size:12.5px;margin-top:1px}
+.ogc.pres{border:3px solid #ffc400;background:linear-gradient(180deg,#fff8df,#fffdf6);min-width:170px;padding:12px 18px}.ogc.pres .ogk{color:#8a6a00}.ogc.pres .ogn{font-size:24px;color:#203B34}
+.ogv{width:3px;height:16px;background:#b9ad8a;margin:0 auto}
+.ogaud{display:flex;align-items:center;justify-content:flex-end;position:relative;padding-right:4px}.ogdash{position:absolute;left:50%;right:142px;top:50%;border-top:3px dotted #b9ad8a}
+.ogaud::before{content:'';position:absolute;left:calc(50% - 1.5px);top:0;bottom:0;width:3px;background:#b9ad8a}
+.ogc.aud{min-width:128px;border-color:#9dbfae;background:#f3f8f4}
+.ogcols{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.ogg{border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--card)}
+.ogh{background:#203B34;color:#ffc400;font-weight:800;font-size:15.5px;text-align:center;padding:8px 4px}
+.ogr{display:flex;align-items:center;gap:6px;padding:8px 9px;border-top:1px solid var(--bd)}.ogr:first-of-type{border-top:0}
+.ogr .ogk{flex:none;width:66px;font-size:12px;letter-spacing:-.3px;color:var(--mut);font-weight:700;word-break:keep-all;line-height:1.25}.ogr .ogn{font-size:17.5px;min-width:0}.ogr .ogn small{display:block;font-size:11.5px;color:var(--mut);font-weight:600}
+.ogr.ld{background:rgba(255,196,0,.14)}.ogr.ld .ogk{color:#8a6a00}
+.ogbar{height:3px;background:#b9ad8a;margin:0 22%}
+.ogstaff{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}.ogstaff .ogc{min-width:0;border-top-left-radius:6px;border-top-right-radius:6px}
+.ogstaff::before,.ogstaff::after{content:'';position:absolute;top:-16px;height:16px;width:3px;background:#b9ad8a}.ogstaff::before{left:22%}.ogstaff::after{right:22%}
+.ogc.stf{border-color:#e3b9a2;background:#fdf6f1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ogc.pres,:root:not([data-theme=light]) .ogc.aud,:root:not([data-theme=light]) .ogc.stf{background:var(--card)}}:root[data-theme=dark] .ogc.pres,:root[data-theme=dark] .ogc.aud,:root[data-theme=dark] .ogc.stf{background:var(--card)}
 </style></head><body>
 <style>
 @media(max-width:480px){header{column-gap:8px}#chb,#lg{padding:7px 10px;font-size:14px}}
@@ -148,7 +170,7 @@ body.xmas .chd,body.xmas .cm,body.xmas .cday,body.xmas #m>.card{position:relativ
 <header><img src="icon-192.png" alt="" data-club="short"><div><h1 data-club="name"></h1><small id="who">연결 중…</small></div><button data-th="1" class="sec" title="화면 모드" style="margin-left:auto;color:#ffc400;border-color:#ffc400;padding:6px 10px">🌓</button><button id="lg" class="sec" style="color:#ffc400;border-color:#ffc400">관리자</button><nav><button data-t="b" class="on">알림장</button><button data-t="c" data-club="tab"></button><button data-t="n">빛바랜 앨범</button><button data-t="k" id="chb">🖍️ 담벼락 낙서<i id="chn" hidden></i></button><button data-t="p">📷 지금 우리는…</button><button data-t="m" id="tm">친구들</button><button data-t="l">모임살림</button><button data-t="s" id="smsb" hidden title="회원에게 문자 보내기 (관리자만 보임)" style="white-space:nowrap">☎️ 공중전화</button></nav></header>
 <main id="m"></main>
 <div id="snow" aria-hidden="true"></div><div id="cbar" hidden><div class="in"><div id="emj" hidden></div><div class="row"><button type="button" class="eb" id="ceb" title="이모티콘">😊</button><textarea id="ct" maxlength="500" rows="1" placeholder="친구들에게 한마디…"></textarea><button type="button" class="sb" id="csend" title="보내기">➤</button></div></div></div>
-<div id="ft" class="mut" style="text-align:center;font-size:11px;padding:8px">앱 버전 71 <button data-th="1" data-thl="1" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">화면 모드: 자동</button> <button id="dg" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">연결 점검</button></div>
+<div id="ft" class="mut" style="text-align:center;font-size:11px;padding:8px">앱 버전 72 <button data-th="1" data-thl="1" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">화면 모드: 자동</button> <button id="dg" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">연결 점검</button></div>
 <div id="toast" hidden></div>
 <div id="lgm" hidden><form id="lgf" autocomplete="on"><b>관리자 로그인</b><div class="row" style="margin:8px 0"><button type="button" data-lm="mail" class="sec" style="flex:1">총괄 관리자<br>(이메일)</button><button type="button" data-lm="id" class="sec" style="flex:1"><span data-club="staffRole"></span><br>(아이디)</button></div><input id="le" name="username" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="이메일" required><div style="position:relative"><input id="lp" name="password" type="password" autocomplete="current-password" placeholder="비밀번호" required style="padding-right:70px"><button type="button" id="lv" class="sec" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:4px 10px;font-size:12px">보기</button></div><div id="lerr" style="color:var(--red);font-size:13px;min-height:18px;margin:4px 0"></div><div class="row"><button type="submit">로그인</button><button type="button" id="lx" class="sec">취소</button></div><div id="lhint" class="mut" style="font-size:12px;line-height:1.5;margin-top:8px"></div><button type="button" id="lr" class="sec" style="width:100%;margin-top:10px;font-size:13px">처음이거나 비밀번호를 잊었어요 (재설정 메일 받기)</button></form></div>
 <div id="ov" hidden><div id="obar"><button type="button" id="ob1">← 돌아가기</button><button type="button" id="ob2">✕ 닫기</button></div><img alt=""><div id="oc"></div></div>
@@ -372,7 +394,15 @@ const slotText=n=>(n.tend?` ~ ${H(n.tend)}`:'')+(n.slots&&n.slots.length?` <span
 const slotChips=()=>`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0">${SLOTS.map((s,i)=>`<button type="button" class="${S.nSlots.includes(i+1)?'':'sec'}" data-sl="${i+1}" style="padding:8px 2px;line-height:1.3;font-size:13px">${i+1}타임<br><span style="font-size:10.5px;font-weight:400">${s[0].replace(/^0/,'')}~${s[1].replace(/^0/,'')}</span></button>`).join('')}</div>`;
 const ORG=CLUB.org;
 const orgBox=(k,st)=>{const[r,n]=ORG[k];return `<div style="border-radius:10px;padding:8px 2px;text-align:center;${st}"><div style="font-size:11px;opacity:.8;word-break:keep-all">${H(r)}</div><div style="font-size:15px;font-weight:700;margin-top:2px">${H(n)}</div></div>`};
-const orgView=()=>`<div class="card" style="text-align:center;padding:36px 14px"><b style="font-size:17px">🧩 조직도</b><div style="font-size:42px;margin:14px 0 6px">🚧</div><div style="font-size:20px;font-weight:800">준비중....</div></div>`;
+const orgView=()=>{const O=CLUB.org||{};if(!O.pres||!O.adv)return `<div class="card" style="text-align:center;padding:36px 14px"><b style="font-size:17px">🧩 조직도</b><div style="font-size:20px;font-weight:800;margin-top:10px">준비중....</div></div>`;
+ const row=([r,n,x],lead)=>`<div class="ogr${lead?' ld':''}"><span class="ogk">${H(r)}</span><b class="ogn">${H(n)}${x?`<small>${H(x)}</small>`:''}</b></div>`,
+  grp=(t,ic,L)=>`<div class="ogg"><div class="ogh">${ic} ${t}</div>${L.map((x,i)=>row(x,i===0)).join('')}</div>`,
+  one=([r,n,x],cl='')=>`<div class="ogc ${cl}"><span class="ogk">${H(r)}</span><b class="ogn">${H(n)}</b>${x?`<small class="mut">(${H(x)})</small>`:''}</div>`;
+ return `<div class="ogw"><div class="ogt">교동41회 동창회 임원 조직도</div>
+ <div class="ogtop">${one(O.pres,'pres')}</div><div class="ogv"></div>
+ ${O.audit?`<div class="ogaud"><span class="ogdash"></span>${one(O.audit,'aud')}</div><div class="ogv"></div>`:''}
+ <div class="ogcols">${grp('고문단','🎖️',O.adv)}${grp('부회장단','🤝',O.vp)}</div>
+ ${O.staff&&O.staff.length?`<div class="ogv"></div><div class="ogbar"></div><div class="ogstaff">${O.staff.map(x=>one(x,'stf')).join('')}</div>`:''}</div>`};
 const THL={auto:'자동',light:'라이트',dark:'다크'};
 const applyTheme=()=>{const m=ls.g('theme')||'auto',r=document.documentElement;if(m==='light'||m==='dark')r.setAttribute('data-theme',m);else r.removeAttribute('data-theme');const cs=document.querySelector('meta[name=color-scheme]');if(cs)cs.setAttribute('content',m==='light'?'only light':m==='dark'?'dark':'light dark');document.querySelectorAll('[data-thl]').forEach(e=>{e.textContent='화면 모드: '+THL[m]||'자동'})};
 const ABOUT=CLUB.about;
