@@ -18,6 +18,8 @@ service cloud.firestore {
     match /members/{id}    { allow read: if canSee(); allow write: if isAdmin(); }
     // 본인 확인 화면에서 이름을 고르기 위한 이름 목록 (이름만 저장, 사무국장 화면이 자동으로 맞춤)
     match /names/{id}      { allow read: if request.auth != null; allow write: if isAdmin(); }
+    // 읽기 횟수를 줄이려고 관리자 앱이 묶어 저장하는 목록 (names: 이름만, members/contacts: 회원만)
+    match /bundle/{id}     { allow read: if (id == 'names' && request.auth != null) || canSee(); allow write: if isAdmin(); }
     match /memberKeys/{id} { allow read, write: if isAdmin(); }
     match /files/{id} {
       allow read: if isAdmin();
