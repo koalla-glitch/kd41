@@ -142,7 +142,7 @@ body.autumn #snow i{text-shadow:none;filter:drop-shadow(0 1px 1px rgba(80,40,10,
 .chw.xmas.summer{background-color:#EEF8FD;background-image:radial-gradient(rgba(30,136,199,.08) 1px,transparent 1.2px);padding-bottom:170px}
 .chw.xmas.summer .cm.me .bb{background:#1E88C7;color:#fff}.chw.xmas.summer .cday span{background:#1E88C7}
 .chw.xmas.summer::before{background:radial-gradient(circle at 7px 9px,#1E88C7 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,radial-gradient(circle at 21px 9px,#F3C969 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,radial-gradient(circle at 35px 9px,#7FD3F7 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,radial-gradient(circle at 49px 9px,#fff 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,linear-gradient(#1E88C7,#1E88C7) 0 4px/100% 1.5px no-repeat}
-#spring,#summer{position:fixed;left:max(14px,calc((100vw - 640px)/2 + 14px));right:max(14px,calc((100vw - 640px)/2 + 14px));bottom:calc(var(--cbh,0px) + 2px);z-index:1;pointer-events:none}
+#spring,#summer{position:fixed;left:max(22px,calc((100vw - 640px)/2 + 22px));right:max(22px,calc((100vw - 640px)/2 + 22px));bottom:calc(var(--cbh,0px) + 2px);z-index:1;pointer-events:none}
 #spring{height:150px}
 #spring .soil{position:absolute;left:0;right:0;bottom:0;height:12px;border-radius:8px 8px 0 0;background:linear-gradient(#8A5A34,#6B4423)}
 #spring .sprouts i{position:absolute;bottom:8px;width:22px;height:30px;transform-origin:50% 100%;animation:sgrow 14s ease-out infinite;transform:scale(var(--s))}
@@ -156,99 +156,15 @@ body.autumn #snow i{text-shadow:none;filter:drop-shadow(0 1px 1px rgba(80,40,10,
 #spring .sboy{position:absolute;left:0;bottom:0;transform-origin:50% 100%;animation:sboy 3.4s ease-in-out infinite alternate}
 @keyframes sbreath{0%,100%{transform:scale(1)}50%{transform:scale(1.012,1.02)}}
 @keyframes sboy{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
-#summer{height:var(--seah,150px);--seah:max(120px,calc((100vh - var(--cbh,0px) - 180px)*.24));clip-path:inset(-140px 0 0 0 round 0 0 12px 12px)}
+#summer{height:var(--seah,150px);--seah:max(110px,calc((100vh - var(--cbh,0px) - 180px)*.2));clip-path:inset(-140px 0 0 0 round 0 0 12px 12px)}
 #summer .deep{position:absolute;left:0;right:0;top:24px;bottom:0;background:linear-gradient(#3AA6E0,#0E6BA8);z-index:1}
 #summer .wv{position:absolute;left:-100%;width:300%;height:34px}
-#summer .w1{top:4px;z-index:2;animation:swave 14s linear infinite}
-#summer .w2{top:20px;z-index:4;animation:swave 9s linear infinite reverse}
+#summer .w1{top:4px;z-index:2;animation:seawave 14s linear infinite}
+#summer .w2{top:20px;z-index:4;animation:seawave 9s linear infinite reverse}
 #summer .tint{position:absolute;left:0;right:0;top:44px;bottom:0;background:rgba(14,107,168,.55);z-index:4}
 #summer .swim{position:absolute;top:-52px;left:calc(100% - 120px);width:120px;z-index:3;animation:sswim 46s ease-in-out infinite}
 #summer .swim img{display:block;width:100%;height:auto;animation:sface2 46s linear infinite,sbob2 2.6s ease-in-out infinite alternate}
-@keyframes swave{from{transform:rotate(-12deg)}to{transform:rotate(16deg)}}
-@keyframes spop{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.06) rotate(2deg)}}
-@media(prefers-reduced-motion:reduce){#santa .swk,#santa .sfig,#santa .sbub,#santa .lg1,#santa .lg2,#santa .sarm,#santa .spom{animation:none}}
-body.chat .chw.xmas{padding-bottom:190px}
-
-.tch{display:flex;align-items:center;gap:14px}.tch img{flex:none;width:92px;height:auto;border-radius:50%/50%;background:#efe6d2;box-shadow:0 3px 10px rgba(70,50,20,.22);cursor:zoom-in}.tch span{display:block;color:var(--mut);font-size:15px;margin-top:2px}
-
-.thb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 6px 8px;padding:8px 10px;background:var(--card);border:1px dashed var(--bd);border-radius:14px}
-.thb span{font-size:14px;font-weight:800;color:var(--mut);margin-right:2px;width:100%}
-.thb button{flex:1;min-width:0;padding:9px 2px;font-size:14px;white-space:nowrap;background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
-.thb button.on{background:#203B34;color:#ffc400;border-color:#203B34}
-.xfr.afr{background:repeating-linear-gradient(45deg,#A8431B 0 11px,#F0B14A 11px 22px,#6E4321 22px 33px,#E9792A 33px 44px);box-shadow:0 6px 18px rgba(110,67,33,.3)}
-.chd.xmas.autumn{background:linear-gradient(135deg,#7A3E16 0%,#9C4A18 55%,#D9822B 140%)}
-.chd.xmas.autumn .chi{background:#E9792A}
-.chw.xmas.autumn{background-color:#FBF1E1;background-image:radial-gradient(rgba(160,80,20,.08) 1px,transparent 1.2px);padding-bottom:46px}
-.chw.xmas.autumn .cm.me .bb{background:#C2571C;color:#fff}
-.chw.xmas.autumn .cday span{background:#8A4A1C}
-body.autumn #snow i{text-shadow:none;filter:drop-shadow(0 1px 1px rgba(80,40,10,.3))}
-#mtree{position:fixed;right:max(22px,calc((100vw - 640px)/2 + 22px));bottom:calc(var(--cbh,0px) + 2px);height:calc((100vh - var(--cbh,0px) - 180px)*.35);min-height:154px;max-height:322px;aspect-ratio:935/1348;z-index:1;pointer-events:none;opacity:.95}
-#mtree img{display:block;width:100%;height:100%;object-fit:contain;object-position:right bottom;filter:drop-shadow(0 4px 6px rgba(80,40,10,.25))}
-#mtree i{position:absolute;font-style:normal;line-height:1;animation:mleaf linear infinite}
-#mtree i b{display:block;font-weight:400;animation:mspin ease-in-out infinite alternate}
-@keyframes mleaf{0%{transform:translate(0,0);opacity:0}8%{opacity:1}85%{opacity:1}100%{transform:translate(46px,26vh);opacity:0}}
-@keyframes mspin{from{transform:translateX(-12px) rotate(-40deg)}to{transform:translateX(12px) rotate(60deg)}}
-@media(prefers-reduced-motion:reduce){#mtree i{display:none}}
-
-.thb{position:relative;z-index:2}
-.chw.xmas.autumn::before{background:radial-gradient(circle at 7px 9px,#C0392B 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,radial-gradient(circle at 21px 9px,#F2A93B 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,radial-gradient(circle at 35px 9px,#8A4A1C 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,radial-gradient(circle at 49px 9px,#E5752A 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,linear-gradient(#7A3E16,#7A3E16) 0 4px/100% 1.5px no-repeat}
-.chw.xmas.autumn::after{height:30px;background:radial-gradient(ellipse 60px 20px at 30px 32px,#E7A65A 98%,transparent) 0 0/120px 30px repeat-x,radial-gradient(ellipse 70px 22px at 90px 34px,#D98A47 98%,transparent) 0 0/120px 30px repeat-x}
-
-.xfr.nfr{background:repeating-linear-gradient(45deg,#E94F64 0 9px,#FFD34D 9px 18px,#3BB273 18px 27px,#2E86DE 27px 36px,#fff 36px 45px,#8E44AD 45px 54px);box-shadow:0 6px 18px rgba(40,50,120,.25)}
-.chd.xmas.newyear{background:linear-gradient(135deg,#1B2A6B 0%,#24357F 55%,#C8102E 140%)}
-.chd.xmas.newyear .chi{background:#E94F64}
-.chw.xmas.newyear{background-color:#F3F1FA;background-image:radial-gradient(rgba(40,50,120,.07) 1px,transparent 1.2px);padding-bottom:190px}
-.chw.xmas.newyear .cm.me .bb{background:#24357F;color:#fff}
-.chw.xmas.newyear .cday span{background:#24357F}
-.chw.xmas.newyear::before{background:radial-gradient(circle at 7px 9px,#E94F64 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,radial-gradient(circle at 21px 9px,#FFD34D 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,radial-gradient(circle at 35px 9px,#3BB273 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,radial-gradient(circle at 49px 9px,#2E86DE 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,linear-gradient(#24357F,#24357F) 0 4px/100% 1.5px no-repeat}
-#sebae{position:fixed;right:max(20px,calc((100vw - 640px)/2 + 20px));bottom:calc(var(--cbh,0px) + 4px);width:104px;height:150px;z-index:14;pointer-events:none}
-#sebae .kid{position:absolute;bottom:0;left:0;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.22))}
-#sebae .up{transform-box:view-box;transform-origin:60px 96px;animation:sbow 5s ease-in-out infinite}
-#sebae .hd{transform-box:view-box;transform-origin:60px 58px;animation:shead 5s ease-in-out infinite}
-#sebae .sbub{position:absolute;bottom:136px;right:-6px;background:#fff;color:#24357F;border:2.5px solid #E94F64;border-radius:50%;padding:12px 16px;font-size:14px;font-weight:900;white-space:nowrap;text-align:center;line-height:1.35;box-shadow:0 3px 8px rgba(0,0,0,.18);animation:spop 4s ease-in-out infinite}
-#sebae .sbub i{position:absolute;background:#fff;border:2.5px solid #E94F64;border-radius:50%}
-#sebae .sbub i:first-of-type{width:13px;height:13px;bottom:-15px;right:34px}#sebae .sbub i:last-of-type{width:8px;height:8px;bottom:-27px;right:30px}
-@keyframes sbow{0%,22%,88%,100%{transform:translateY(0) scaleY(1)}40%,66%{transform:translateY(30px) scaleY(.74)}}
-#sebae .fc{animation:sfc 5s ease-in-out infinite}#sebae .bang{opacity:0;animation:sbang 5s ease-in-out infinite}
-@keyframes sfc{0%,26%,84%,100%{opacity:1}36%,70%{opacity:0}}@keyframes sbang{0%,26%,84%,100%{opacity:0}36%,70%{opacity:1}}
-@keyframes shead{0%,22%,88%,100%{transform:rotate(0) translateY(0)}40%,66%{transform:rotate(0) translateY(6px) scaleY(.92)}}
-@media(prefers-reduced-motion:reduce){#sebae .up,#sebae .hd,#sebae .sbub,#sebae .fc,#sebae .bang{animation:none}}
-
-.thb button{font-size:13.5px;flex:1 1 22%}
-.xfr.sfr{background:repeating-linear-gradient(45deg,#7BC043 0 11px,#FFF4C2 11px 22px,#F6A6C1 22px 33px,#FFF4C2 33px 44px);box-shadow:0 6px 18px rgba(78,154,42,.25)}
-.chd.xmas.spring{background:linear-gradient(135deg,#3E7D22 0%,#5DA832 60%,#F08FB0 140%)}.chd.xmas.spring .chi{background:#F6A6C1}
-.chw.xmas.spring{background-color:#F4FAEC;background-image:radial-gradient(rgba(78,154,42,.08) 1px,transparent 1.2px);padding-bottom:150px}
-.chw.xmas.spring .cm.me .bb{background:#4E9A2A;color:#fff}.chw.xmas.spring .cday span{background:#4E9A2A}
-.chw.xmas.spring::before{background:radial-gradient(circle at 7px 9px,#F6A6C1 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,radial-gradient(circle at 21px 9px,#FFD34D 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,radial-gradient(circle at 35px 9px,#7BC043 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,radial-gradient(circle at 49px 9px,#fff 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,linear-gradient(#4E9A2A,#4E9A2A) 0 4px/100% 1.5px no-repeat}
-.chw.xmas.spring::after,.chw.xmas.summer::after{display:none}
-.xfr.ufr{background:repeating-linear-gradient(45deg,#1E88C7 0 11px,#fff 11px 22px,#7FD3F7 22px 33px,#F3D9A4 33px 44px);box-shadow:0 6px 18px rgba(30,136,199,.25)}
-.chd.xmas.summer{background:linear-gradient(135deg,#0E5E8C 0%,#1E88C7 60%,#F3C969 140%)}.chd.xmas.summer .chi{background:#F3C969}
-.chw.xmas.summer{background-color:#EEF8FD;background-image:radial-gradient(rgba(30,136,199,.08) 1px,transparent 1.2px);padding-bottom:170px}
-.chw.xmas.summer .cm.me .bb{background:#1E88C7;color:#fff}.chw.xmas.summer .cday span{background:#1E88C7}
-.chw.xmas.summer::before{background:radial-gradient(circle at 7px 9px,#1E88C7 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,radial-gradient(circle at 21px 9px,#F3C969 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,radial-gradient(circle at 35px 9px,#7FD3F7 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,radial-gradient(circle at 49px 9px,#fff 3.5px,transparent 4.5px) 0 0/56px 14px repeat-x,linear-gradient(#1E88C7,#1E88C7) 0 4px/100% 1.5px no-repeat}
-#spring,#summer{position:fixed;left:max(14px,calc((100vw - 640px)/2 + 14px));right:max(14px,calc((100vw - 640px)/2 + 14px));bottom:calc(var(--cbh,0px) + 2px);z-index:1;pointer-events:none}
-#spring{height:150px}
-#spring .soil{position:absolute;left:0;right:0;bottom:0;height:12px;border-radius:8px 8px 0 0;background:linear-gradient(#8A5A34,#6B4423)}
-#spring .sprouts i{position:absolute;bottom:8px;width:22px;height:30px;transform-origin:50% 100%;animation:sgrow 14s ease-out infinite;transform:scale(var(--s))}
-#spring .sprouts svg{display:block;width:100%;height:100%;transform-origin:50% 100%;animation:ssway 3s ease-in-out infinite alternate}
-@keyframes sgrow{0%{transform:scale(0)}18%{transform:scale(calc(var(--s)*1.05))}24%,92%{transform:scale(var(--s))}100%{transform:scale(0)}}
-@keyframes ssway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
-#spring .farm{position:absolute;right:0;bottom:8px;width:236px;height:134px}
-#spring .sox{position:absolute;right:0;bottom:0;width:176px;height:auto;filter:drop-shadow(0 3px 3px rgba(60,40,20,.25));transform-origin:70% 100%;animation:sbreath 4s ease-in-out infinite}
-#spring .tuft{position:absolute;left:52px;bottom:0;width:44px;height:44px;transform-origin:50% 100%;animation:ssway 2.4s ease-in-out infinite alternate}
-#spring .rope{position:absolute;left:44px;bottom:14px;width:40px;height:30px;overflow:visible}
-#spring .sboy{position:absolute;left:0;bottom:0;transform-origin:50% 100%;animation:sboy 3.4s ease-in-out infinite alternate}
-@keyframes sbreath{0%,100%{transform:scale(1)}50%{transform:scale(1.012,1.02)}}
-@keyframes sboy{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
-#summer{height:var(--seah,150px)}
-#summer{--seah:max(120px,calc((100vh - var(--cbh,0px) - 180px)*.24))}
-#summer .wv{position:absolute;left:-100%;width:300%;height:34px}
-#summer .w1{bottom:calc(var(--seah) - 40px);animation:swave 14s linear infinite}
-#summer .w2{bottom:calc(var(--seah) - 62px);animation:swave 9s linear infinite reverse;z-index:3}
-#summer .deep{position:absolute;left:0;right:0;bottom:0;height:calc(var(--seah) - 34px);background:linear-gradient(#2E9BDA,#0E6BA8);border-radius:0 0 12px 12px;opacity:.9;z-index:2}
-#summer .swim{position:absolute;bottom:calc(var(--seah) - 84px);left:calc(100% - 120px);width:120px;z-index:2;animation:sswim 46s ease-in-out infinite}
-#summer .swim img{display:block;width:100%;height:auto;animation:sface2 46s linear infinite,sbob2 2.6s ease-in-out infinite alternate}
-@keyframes swave{from{transform:translateX(0)}to{transform:translateX(33.333%)}}
+@keyframes seawave{from{transform:translateX(0)}to{transform:translateX(33.333%)}}
 @keyframes sswim{0%,3%{left:calc(100% - 120px)}47%,53%{left:0}97%,100%{left:calc(100% - 120px)}}
 @keyframes sface2{0%,49.9%{transform:scaleX(1)}50%,100%{transform:scaleX(-1)}}
 @keyframes sbob2{from{translate:0 0;rotate:-2deg}to{translate:0 6px;rotate:2deg}}
@@ -357,7 +273,7 @@ body.xmas .chd,body.xmas .cm,body.xmas .cday,body.xmas #m>.card{position:relativ
 <header><img src="icon-192.png" alt="" data-club="short"><div><h1 data-club="name"></h1><small id="who">연결 중…</small></div><button data-th="1" class="sec" title="화면 모드" style="margin-left:auto;color:#ffc400;border-color:#ffc400;padding:6px 10px">🌓</button><button id="lg" class="sec" style="color:#ffc400;border-color:#ffc400">관리자</button><nav><button data-t="b" class="on">알림장</button><button data-t="c" data-club="tab"></button><button data-t="n">빛바랜 앨범</button><button data-t="k" id="chb">🖍️ 담벼락 낙서<i id="chn" hidden></i></button><button data-t="p">📷 지금 우리는…</button><button data-t="m" id="tm">친구들</button><button data-t="l">모임살림</button><button data-t="s" id="smsb" hidden title="회원에게 문자 보내기 (관리자만 보임)" style="white-space:nowrap">☎️ 공중전화</button></nav></header>
 <main id="m"></main>
 <div id="snow" aria-hidden="true"></div><div id="cbar" hidden><div class="in"><div id="emj" hidden></div><div class="row"><button type="button" class="eb" id="ceb" title="이모티콘">😊</button><textarea id="ct" maxlength="500" rows="1" placeholder="친구들에게 한마디…"></textarea><button type="button" class="sb" id="csend" title="보내기">➤</button></div></div></div>
-<div id="ft" class="mut" style="text-align:center;font-size:11px;padding:8px">앱 버전 82 <button data-th="1" data-thl="1" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">화면 모드: 자동</button> <button id="dg" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">연결 점검</button></div>
+<div id="ft" class="mut" style="text-align:center;font-size:11px;padding:8px">앱 버전 83 <button data-th="1" data-thl="1" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">화면 모드: 자동</button> <button id="dg" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">연결 점검</button></div>
 <div id="toast" hidden></div>
 <div id="lgm" hidden><form id="lgf" autocomplete="on"><b>관리자 로그인</b><div class="row" style="margin:8px 0"><button type="button" data-lm="mail" class="sec" style="flex:1">총괄 관리자<br>(이메일)</button><button type="button" data-lm="id" class="sec" style="flex:1"><span data-club="staffRole"></span><br>(아이디)</button></div><input id="le" name="username" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="이메일" required><div style="position:relative"><input id="lp" name="password" type="password" autocomplete="current-password" placeholder="비밀번호" required style="padding-right:70px"><button type="button" id="lv" class="sec" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:4px 10px;font-size:12px">보기</button></div><div id="lerr" style="color:var(--red);font-size:13px;min-height:18px;margin:4px 0"></div><div class="row"><button type="submit">로그인</button><button type="button" id="lx" class="sec">취소</button></div><div id="lhint" class="mut" style="font-size:12px;line-height:1.5;margin-top:8px"></div><button type="button" id="lr" class="sec" style="width:100%;margin-top:10px;font-size:13px">처음이거나 비밀번호를 잊었어요 (재설정 메일 받기)</button></form></div>
 <div id="ov" hidden><div id="obar"><button type="button" id="ob1">← 돌아가기</button><button type="button" id="ob2">✕ 닫기</button></div><img alt=""><div id="oc"></div></div>
