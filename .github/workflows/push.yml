@@ -1,7 +1,7 @@
 name: 공지 알림 보내기
 on:
   schedule:
-    - cron: '7 * * * *'   # 매시 7분 (GitHub 사정으로 늦어질 수 있음)
+    - cron: '2,17,32,47 * * * *'   # 15분마다 확인 → 새 공지는 15분 안에 첫 알림, 같은 휴대폰에는 50분 간격 (GitHub 사정으로 늦어질 수 있음)
   workflow_dispatch: {}
 permissions:
   contents: read
