@@ -11,6 +11,8 @@ export const CLUB = {
   name: "교동초 41회 동창회",
   // 채팅방, 통산 성적, 로고 설명 등에 쓰는 짧은 이름
   short: "교동41회",
+  // 앱이 닫혀 있을 때 공지 알림(웹 푸시)을 받을 때 쓰는 공개 키. 짝이 되는 비밀 키는 GitHub 비밀 저장소에만 있음
+  vapid: "BAQilYkIFV4bOIsQ72uvtSQrj8ePxs6ky63Ws26lsVIZmbMxLjJHj5SZlzYBaIDjwhmKl-38kotF7jeMmJuTb50",
   teachers: { 1: "이성웅", 2: "윤종대", 3: "안영길", 4: "심규섭", 5: "정도헌", 6: "이상옥" },
   bank: { name: "농협", no: "352-2341-1071-53", owner: "이중영" },
   // 메뉴 탭 이름 (소개·조직도·회칙이 들어 있는 탭)

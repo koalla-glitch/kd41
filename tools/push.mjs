@@ -1,0 +1,66 @@
+// 확인하지 않은 공지(알림장·애경사·공지) 알림 보내기 — GitHub Actions가 1시간마다 실행
+// 필요한 비밀 값(GitHub 저장소 Settings > Secrets): FIREBASE_SA(서비스 계정 JSON), VAPID_PRIVATE
+// 공개 키는 club.js의 vapid 값을 읽는다.
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+
+const PROJECT = 'kd41-alumni';
+const APP_NAME = '교동초 41회 동창회';
+const QUIET_FROM = 22, QUIET_TO = 8;      // 그 휴대폰 시간으로 밤 10시~아침 8시에는 보내지 않음
+const GAP = 50 * 60 * 1000;                // 같은 휴대폰에는 50분 안에 다시 보내지 않음
+const LOOKBACK = 7 * 864e5;                // 알림 받기를 켜기 7일 전부터 올라온 공지까지만
+
+const SA = process.env.FIREBASE_SA, VPRIV = process.env.VAPID_PRIVATE;
+if (!SA || !VPRIV) { console.log('비밀 값(FIREBASE_SA, VAPID_PRIVATE)이 아직 없어서 건너뜀'); process.exit(0); }
+const webpush = (await import('web-push')).default;
+const VPUB = (fs.readFileSync(new URL('../club.js', import.meta.url), 'utf8').match(/vapid:\s*"([^"]+)"/) || [])[1];
+webpush.setVapidDetails('https://koalla-glitch.github.io/kd41/', VPUB, VPRIV);
+
+const b64u = b => Buffer.from(b).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+async function token() {
+  const k = JSON.parse(SA), now = Math.floor(Date.now() / 1000);
+  const head = b64u(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+  const body = b64u(JSON.stringify({ iss: k.client_email, scope: 'https://www.googleapis.com/auth/datastore', aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 }));
+  const sig = b64u(crypto.sign('RSA-SHA256', Buffer.from(head + '.' + body), k.private_key));
+  const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: head + '.' + body + '.' + sig }) });
+  const j = await r.json(); if (!j.access_token) throw new Error('토큰 실패: ' + JSON.stringify(j)); return j.access_token;
+}
+const BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/`;
+const val = f => !f ? undefined : 'stringValue' in f ? f.stringValue : 'integerValue' in f ? Number(f.integerValue) : 'doubleValue' in f ? f.doubleValue
+  : 'booleanValue' in f ? f.booleanValue : 'arrayValue' in f ? (f.arrayValue.values || []).map(val) : null;
+const plain = d => ({ id: d.name.split('/').pop(), ...Object.fromEntries(Object.entries(d.fields || {}).map(([k, f]) => [k, val(f)])) });
+
+(async () => {
+  const T = await token(), H = { authorization: 'Bearer ' + T };
+  const list = async (c, mask) => { const out = []; let p = '';
+    do { const q = new URLSearchParams({ pageSize: '300' }); (mask || []).forEach(m => q.append('mask.fieldPaths', m)); if (p) q.set('pageToken', p);
+      const r = await (await fetch(BASE + c + '?' + q, { headers: H })).json(); if (r.error) throw new Error(c + ': ' + r.error.message);
+      out.push(...(r.documents || []).map(plain)); p = r.nextPageToken || ''; } while (p);
+    return out; };
+  // 앱의 확인 표시와 같은 열쇠: 공지 id(+#수정번호), 알림장·애경사는 b:id(+#수정번호)
+  const items = [
+    ...(await list('notices', ['title', 'createdAt', 'rev'])).map(n => ({ key: n.id + (n.rev ? '#' + n.rev : ''), title: n.title || '공지', at: n.createdAt || 0 })),
+    ...(await list('board', ['title', 'createdAt', 'rev'])).map(p => ({ key: 'b:' + p.id + (p.rev ? '#' + p.rev : ''), title: p.title || '알림장', at: p.createdAt || 0 })),
+  ].sort((a, b) => b.at - a.at);
+  const subs = await list('push');
+  const now = Date.now(); let sent = 0, skipped = 0, gone = 0;
+  for (const s of subs) {
+    try {
+      let h = 12; try { h = Number(new Intl.DateTimeFormat('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: s.tz || 'Asia/Seoul' }).format(now)); } catch {}
+      if (h >= QUIET_FROM || h < QUIET_TO) { skipped++; continue; }
+      if (s.lastSent && now - s.lastSent < GAP) { skipped++; continue; }
+      const reads = new Set(s.reads || []), from = (s.subAt || now) - LOOKBACK;
+      const un = items.filter(i => i.at >= from && !reads.has(i.key));
+      if (!un.length) continue;
+      const payload = JSON.stringify({ title: `${APP_NAME} 확인하지 않은 공지 ${un.length}건`, body: un[0].title + (un.length > 1 ? ` 외 ${un.length - 1}건` : '') + ' — 눌러서 확인해 주세요', url: './' });
+      await webpush.sendNotification(JSON.parse(s.sub), payload, { TTL: 3000 });
+      await fetch(BASE + 'push/' + s.id + '?updateMask.fieldPaths=lastSent', { method: 'PATCH', headers: { ...H, 'content-type': 'application/json' }, body: JSON.stringify({ fields: { lastSent: { integerValue: String(now) } } }) });
+      sent++;
+    } catch (e) {
+      if (e.statusCode === 404 || e.statusCode === 410) { await fetch(BASE + 'push/' + s.id, { method: 'DELETE', headers: H }); gone++; }
+      else console.log('보내기 실패', s.id.slice(0, 6), e.statusCode || '', (e.body || e.message || '').toString().slice(0, 120));
+    }
+  }
+  console.log(`등록된 휴대폰 ${subs.length}대 · 보냄 ${sent} · 쉬는 시간/간격으로 건너뜀 ${skipped} · 끊긴 등록 지움 ${gone}`);
+})().catch(e => { console.error(e.message || e); process.exit(1); });

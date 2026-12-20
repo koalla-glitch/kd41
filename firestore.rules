@@ -20,6 +20,16 @@ service cloud.firestore {
     match /names/{id}      { allow read: if request.auth != null; allow write: if isAdmin(); }
     // 읽기 횟수를 줄이려고 관리자 앱이 묶어 저장하는 목록 (names: 이름만, members/contacts: 회원만)
     match /bundle/{id}     { allow read: if (id == 'names' && request.auth != null) || canSee(); allow write: if isAdmin(); }
+    // 공지 푸시 알림 등록: 휴대폰마다 무작위 id(36자)로 저장. id를 아는 그 휴대폰만 읽고 쓰고, 목록 보기는 아무도 못 함(발송은 GitHub 예약 실행이 서버 열쇠로 읽음)
+    match /push/{id} {
+      allow get, delete: if request.auth != null && id.size() >= 24;
+      allow create, update: if request.auth != null && id.size() >= 24
+        && request.resource.data.keys().hasOnly(['sub', 'reads', 'tz', 'subAt', 'updatedAt', 'lastSent'])
+        && request.resource.data.sub is string && request.resource.data.sub.size() < 2000
+        && request.resource.data.reads is list && request.resource.data.reads.size() <= 1500
+        && request.resource.data.tz is string && request.resource.data.tz.size() <= 60
+        && request.resource.data.updatedAt is number;
+    }
     match /memberKeys/{id} { allow read, write: if isAdmin(); }
     match /files/{id} {
       allow read: if isAdmin();
