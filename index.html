@@ -236,7 +236,7 @@ nav #chb{line-height:1.1;padding-top:4px!important;padding-bottom:4px!important}
 nav #chb .chs{display:block;font-size:13px;font-weight:800;color:#ffe14a;letter-spacing:.5px;margin-top:2px}
 nav #chb.on .chs{color:#b3261e}
 .gyai{text-align:center;margin:4px 0 8px;font-size:15px;font-weight:700;color:#6b4423;letter-spacing:.3px}
-.gybs{display:flex;gap:6px}.gybs button{flex:1;font-size:16px;padding:13px 2px;white-space:nowrap}.gybs button.stop{background:#b3261e;border-color:#b3261e;color:#fff}
+.gybs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.gybs button{flex:1;font-size:16px;padding:13px 2px;white-space:nowrap}.gybs button.stop{background:#b3261e;border-color:#b3261e;color:#fff}
 .gyl{position:relative;margin:18px 0 6px;padding:50px 30px 46px;text-align:center;color:#3f2a17;font-family:'Nanum Myeongjo','Noto Serif KR','Noto Serif CJK KR','Batang','바탕',serif;transform:rotate(-.6deg);
 background:radial-gradient(circle at 28px 36px,#160a02 0 12px,rgba(60,28,5,.9) 14px,rgba(110,60,15,.45) 21px,transparent 30px),
 radial-gradient(circle at calc(100% - 20px) 44%,#160a02 0 9px,rgba(60,28,5,.85) 11px,rgba(110,60,15,.35) 17px,transparent 25px),
@@ -460,7 +460,7 @@ details.thb .thg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 <header><img src="icon-192.png" alt="" data-club="short"><div><h1 data-club="name"></h1><small id="who">연결 중…</small></div><button data-th="1" class="sec" title="화면 모드" style="margin-left:auto;color:#ffc400;border-color:#ffc400;padding:6px 10px">🌓</button><button id="lg" class="sec" style="color:#ffc400;border-color:#ffc400">관리자</button><nav><button data-t="b" class="on">알림장</button><button data-t="c" data-club="tab"></button><button data-t="n">빛바랜 앨범</button><button data-t="k" id="chb">🖍️ 담벼락 낙서<small class="chs">(채팅방)</small><i id="chn" hidden></i></button><button data-t="p">📷 지금 우리는…</button><button data-t="m" id="tm">친구들</button><button data-t="l">모임살림</button><button data-t="s" id="smsb" hidden title="회원에게 문자 보내기 (관리자만 보임)" style="white-space:nowrap">☎️ 공중전화</button></nav></header>
 <main id="m"></main>
 <div id="snow" aria-hidden="true"></div><div id="cbar" hidden><div class="in"><div id="emj" hidden></div><div id="cedit" hidden><span>✏️ 메시지 수정 중</span><button type="button" class="sec" id="cedx">취소</button></div><div id="cpm" hidden><button type="button" class="sec" id="cpcam"><b>📷</b>사진 찍기</button><button type="button" class="sec" id="cpgal"><b>🖼️</b>앨범에서 고르기</button><input type="file" id="ccam" accept="image/*" capture="environment" hidden><input type="file" id="cgal" accept="image/*" multiple hidden></div><div class="row"><button type="button" class="eb" id="cplus" title="사진 보내기" aria-label="사진 보내기">➕</button><button type="button" class="eb" id="ceb" title="이모티콘">😊</button><textarea id="ct" maxlength="500" rows="1" placeholder="친구들에게 한마디…"></textarea><button type="button" class="sb" id="csend" title="보내기">➤</button></div></div></div>
-<div id="ft" class="mut" style="text-align:center;font-size:11px;padding:8px">앱 버전 106 <button data-th="1" data-thl="1" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">화면 모드: 자동</button> <button id="dg" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">연결 점검</button></div>
+<div id="ft" class="mut" style="text-align:center;font-size:11px;padding:8px">앱 버전 107 <button data-th="1" data-thl="1" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">화면 모드: 자동</button> <button id="dg" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">연결 점검</button></div>
 <div id="toast" hidden></div><div id="civ" hidden><img alt="채팅 사진"><div class="bar"><a href="#" download>💾 저장</a><button type="button" id="civx">닫기</button></div></div><div id="cmenu" hidden><div class="in"></div></div>
 <div id="lgm" hidden><form id="lgf" autocomplete="on"><b>관리자 로그인</b><div class="row" style="margin:8px 0"><button type="button" data-lm="mail" class="sec" style="flex:1">총괄 관리자<br>(이메일)</button><button type="button" data-lm="id" class="sec" style="flex:1"><span data-club="staffRole"></span><br>(아이디)</button></div><input id="le" name="username" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="이메일" required><div style="position:relative"><input id="lp" name="password" type="password" autocomplete="current-password" placeholder="비밀번호" required style="padding-right:70px"><button type="button" id="lv" class="sec" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:4px 10px;font-size:12px">보기</button></div><div id="lerr" style="color:var(--red);font-size:13px;min-height:18px;margin:4px 0"></div><div class="row"><button type="submit">로그인</button><button type="button" id="lx" class="sec">취소</button></div><div id="lhint" class="mut" style="font-size:12px;line-height:1.5;margin-top:8px"></div><button type="button" id="lr" class="sec" style="width:100%;margin-top:10px;font-size:13px">처음이거나 비밀번호를 잊었어요 (재설정 메일 받기)</button></form></div>
 <div id="ov" hidden><div id="obar"><button type="button" id="ob1">← 돌아가기</button><button type="button" id="ob2">✕ 닫기</button></div><img alt=""><div id="oc"></div></div>
@@ -739,7 +739,7 @@ const GYS=['F4:2 F4:1 D5:1 C5:.5 Bb4:1 G4:.5 F4:2 D4:1.5 C4:.5 Bb3:1 G4:1 F4:3 0
  GYR=['우리는 이 나라의 꽃봉오리들','아름답게 피어나는 우리의 자랑'],
  GYL=[['우암산 산기슭에 자리를 잡고','우뚝이 솟아 있는 배움에 전당','손잡고 모여드는 교동 어린이','전통을 자랑하는 우리들 학교',...GYR],
   ['선생님 가르치심 가슴에 안고','마음껏 가다듬어 힘써 배우고','정답게 소리 맞춰 노래 부르며','착하고 슬기롭게 자라는 우리',...GYR]],
- GYI=[['p','🎹','피아노'],['t','🎺','트럼펫'],['g','🪕','가야금']],GYT=106,
+ GYI=[['p','🎹','피아노'],['t','🎺','트럼펫'],['g','🪕','가야금'],['o','🎻','오케스트라']],GYT=106,
  GY={on:false,ins:'',ctx:null,t:[],v:-1,ln:-1,kb:{}};
 const gyHz=n=>{const m=n.match(/^([A-G])(b?)(\d)$/);return 440*2**(({C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]-(m[2]?1:0)+12*(+m[3]+1)-69)/12)};
 const gyPiano=(c,hz,t,d)=>{const g=c.createGain(),o=c.createOscillator(),o2=c.createOscillator(),g2=c.createGain(),e=Math.max(d*.92,.15);
@@ -750,7 +750,7 @@ const gyPiano=(c,hz,t,d)=>{const g=c.createGain(),o=c.createOscillator(),o2=c.cr
 const gyTrumpet=(c,hz,t,d)=>{const e=Math.max(d*.9,.14),o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain();
  o.type='sawtooth';o.frequency.value=hz;l.frequency.value=5.5;lg.gain.setValueAtTime(0,t);lg.gain.setValueAtTime(0,t+Math.min(.25,e*.5));lg.gain.linearRampToValueAtTime(hz*.012,t+e);l.connect(lg);lg.connect(o.frequency);
  f.type='lowpass';f.Q.value=3;f.frequency.setValueAtTime(hz*1.2,t);f.frequency.linearRampToValueAtTime(hz*6,t+.05);f.frequency.setTargetAtTime(hz*3.5,t+.06,.12);
- o.connect(f);f.connect(g);g.connect(c.destination);
+ o.connect(f);f.connect(g);g.connect(c.dst||c.destination);
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.26,t+.035);g.gain.setTargetAtTime(.18,t+.05,.1);g.gain.setValueAtTime(.18,t+e-.05);g.gain.linearRampToValueAtTime(0,t+e);
  o.start(t);l.start(t);o.stop(t+e+.05);l.stop(t+e+.05)};
 // 가야금: 줄을 퉁기는 소리(카플러스-스트롱 방식)를 한 옥타브 낮게, 길게 끄는 음은 농현(떨어 주기)
@@ -761,7 +761,29 @@ const gyGayageum=(c,hz,t,d)=>{const h=hz/2,s=c.createBufferSource(),g=c.createGa
  f.type='lowpass';f.frequency.value=h*8;s.connect(f);f.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.7,t);g.gain.setValueAtTime(.7,end-.12);g.gain.linearRampToValueAtTime(0,end);
  if(d>=.9){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=4.5;lg.gain.setValueAtTime(0,t);lg.gain.setValueAtTime(0,t+.3);lg.gain.linearRampToValueAtTime(.02,t+d);l.connect(lg);lg.connect(s.playbackRate);l.start(t);l.stop(end)}
  s.start(t);s.stop(end)};
-const GYF={p:gyPiano,t:gyTrumpet,g:gyGayageum};
+// 오케스트라: 현악 합주로 가락(트럼펫 겹침) + 마디별 화음·베이스 + 팀파니·심벌 + 연주회장 울림
+const GYC=['Bb Bb Eb Bb Gm Eb F F','Gm Gm Eb Bb Eb F Bb Bb','F Gm Bb Bb F Gm F F','Bb Bb Bb Eb Cm F Bb Bb','Gm Gm Eb Cm Cm F D D','Gm Eb Bb Bb Cm F Bb Bb'],
+ GYCH={Bb:[10,2,5],Eb:[3,7,10],F:[5,9,0],Gm:[7,10,2],Cm:[0,3,7],D:[2,6,9]};
+const gyMz=m=>440*2**((m-69)/12),gyIn=(pc,lo)=>lo+((pc-lo)%12+12)%12;
+const gyNoise=c=>{if(c._nz)return c._nz;const L=c.sampleRate*3,b=c.createBuffer(1,L,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<L;i++)d[i]=Math.random()*2-1;return c._nz=b};
+const gyBus=c=>{const comp=c.createDynamicsCompressor(),m=c.createGain(),wet=c.createGain(),cv=c.createConvolver(),sr=c.sampleRate,L=Math.floor(sr*2),ir=c.createBuffer(2,L,sr);
+ for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*(1-i/L)**3}
+ cv.buffer=ir;m.gain.value=.8;wet.gain.value=.35;m.connect(comp);m.connect(cv);cv.connect(wet);wet.connect(comp);comp.connect(c.destination);c.dst=m};
+const gyStr=(c,hz,t,d,v,att)=>{const g=c.createGain(),f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=Math.min(hz*4,3800);f.Q.value=.6;f.connect(g);g.connect(c.dst);
+ [-8,0,7].forEach(dt=>{const o=c.createOscillator();o.type='sawtooth';o.frequency.value=hz;o.detune.value=dt;o.connect(f);o.start(t);o.stop(t+d+.6)});
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.setValueAtTime(v,t+Math.max(d,att));g.gain.linearRampToValueAtTime(0,t+Math.max(d,att)+.5)};
+const gyTimp=(c,hz,t,v)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(hz*1.4,t);o.frequency.exponentialRampToValueAtTime(hz,t+.08);o.connect(g);g.connect(c.dst);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+1.3);o.start(t);o.stop(t+1.4);
+ const n=c.createBufferSource(),ng=c.createGain(),nf=c.createBiquadFilter();n.buffer=gyNoise(c);nf.type='lowpass';nf.frequency.value=500;n.connect(nf);nf.connect(ng);ng.connect(c.dst);ng.gain.setValueAtTime(v*.5,t);ng.gain.exponentialRampToValueAtTime(.001,t+.2);n.start(t);n.stop(t+.25)};
+const gyCrash=(c,t,v)=>{const n=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter();n.buffer=gyNoise(c);f.type='highpass';f.frequency.value=4500;n.connect(f);f.connect(g);g.connect(c.dst);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+2.6);n.start(t);n.stop(t+2.7)};
+const gyOrch=(c,hz,t,d)=>{gyStr(c,hz,t,d*.96,.08,.05);gyStr(c,hz/2,t,d*.96,.045,.06);gyTrumpet(c,hz,t,d)};
+const gyAcc=(c,i,v,st,B)=>{const ch=GYC[i].split(' '),last=v===1&&i===5;let k=0;
+ while(k<8){let n=1;while(k+n<8&&ch[k+n]===ch[k])n++;const tt=st+k*2*B,dd=n*2*B+(last&&k+n===8?2*B:0),T=GYCH[ch[k]];
+  T.forEach(pc=>gyStr(c,gyMz(gyIn(pc,55)),tt,dd,.04,.25));gyStr(c,gyMz(gyIn(T[0],40)),tt,dd,.07,.05);k+=n}
+ for(let m=0;m<4;m++)gyTimp(c,gyMz(gyIn(GYCH[ch[m*2]][0],41)),st+m*4*B,m===0?.55:.35);
+ if(i===0||i===4)gyCrash(c,st,.1);
+ if(i===5){for(let j=0;j<8;j++)gyTimp(c,gyMz(gyIn(GYCH[ch[6]][0],41)),st+11*B+j*B/8,.15+j*.04);gyCrash(c,st+12*B,.14)}};
+const GYF={p:gyPiano,t:gyTrumpet,g:gyGayageum,o:gyOrch};
 const gyLbl=k=>{const x=GYI.find(i=>i[0]===k);return GY.on&&GY.ins===k?'■ 멈추기':x[1]+' '+x[2]};
 const gyPg=()=>GY.on&&GY.v>=0?GY.v:(GY.pg||0);
 const gyFlip=()=>{const g=gyPg();document.querySelectorAll('.gyw>.gyl').forEach(e=>{const v=+e.dataset.pg;e.classList.toggle('cur',v===g);e.classList.toggle('gone',v<g)});document.querySelectorAll('[data-gpg]').forEach(b=>b.classList.toggle('on',+b.dataset.gpg===g))};
@@ -769,10 +791,10 @@ const gyUI=()=>{if(GY.on&&GY.v>=0)GY.pg=GY.v;gyFlip();document.querySelectorAll(
  document.querySelectorAll('[data-gl]').forEach(p=>p.classList.toggle('on',GY.on&&p.dataset.gl===GY.v+'-'+GY.ln))};
 const gyStop=()=>{GY.on=false;GY.t.forEach(clearTimeout);GY.t=[];if(GY.ctx){GY.ctx.close().catch(()=>{});GY.ctx=null}GY.v=GY.ln=-1;gyUI()};
 const gyPlay=ins=>{gyStop();const AC=window.AudioContext||window.webkitAudioContext;if(!AC){alert('이 휴대폰에서는 소리를 낼 수 없어요.');return}
- const c=GY.ctx=new AC(),play=GYF[ins]||gyPiano;if(c.resume)c.resume();GY.on=true;GY.ins=ins;GY.pg=0;const B=60/GYT,now=c.currentTime;let t=now+.4;
- [0,1].forEach(v=>{GYS.forEach((ln,i)=>{const st=t;GY.t.push(setTimeout(()=>{GY.v=v;GY.ln=i;gyUI()},(st-now)*1000));
+ const c=GY.ctx=new AC(),play=GYF[ins]||gyPiano;if(c.resume)c.resume();if(ins==='o')gyBus(c);GY.on=true;GY.ins=ins;GY.pg=0;const B=60/GYT,now=c.currentTime;let t=now+.4;
+ [0,1].forEach(v=>{GYS.forEach((ln,i)=>{const st=t;if(ins==='o')gyAcc(c,i,v,st,B);GY.t.push(setTimeout(()=>{GY.v=v;GY.ln=i;gyUI()},(st-now)*1000));
   ln.split(' ').forEach(x=>{const [n,b]=x.split(':'),d=+b*B;if(n!=='0')play(c,gyHz(n),t,d);t+=d})});t+=B});
- GY.t.push(setTimeout(gyStop,(t-now+.5)*1000));gyUI()};
+ GY.t.push(setTimeout(gyStop,(t-now+(ins==='o'?3.5:.5))*1000));gyUI()};
 const gyCard=()=>`<div class="card"><b style="font-size:17px">🎵 교동초등학교 교가</b><img src="photos/gyoga.gif" data-big="gy" alt="교동초등학교 교가 악보" style="display:block;width:100%;max-width:420px;margin:10px auto 10px;border-radius:10px"><p class="gyai">Ai가 위 악보를 보고 연주합니다</p><div class="gybs">${GYI.map(([k])=>`<button data-gy="${k}"${GY.on&&GY.ins===k?' class="stop"':''}>${gyLbl(k)}</button>`).join('')}</div><div class="gyw">${GYL.map((L,v)=>`<div class="gyl${gyPg()===v?' cur':gyPg()>v?' gone':''}" data-pg="${v}"><b>～ ${v+1}절 ～</b>${L.map((s,i)=>`<p data-gl="${v}-${i}"${GY.on&&GY.v===v&&GY.ln===i?' class="on"':''}>${H(s)}</p>`).join('')}<i class="gyno">- ${v+1} -</i></div>`).join('')}</div><div class="gypg">${GYL.map((L,v)=>`<button data-gpg="${v}" class="${gyPg()===v?'on':''}">${v?'2절 ▶':'◀ 1절'}</button>`).join('<span>책장을 넘기듯 옆으로 밀어도 돼요</span>')}</div></div>`;
 const aboutView=()=>{const yrs=[...new Set(HIST.map(h=>h[0]))],P=ABOUT.paras,nl=s=>H(s).replace(/\n/g,'<br>');return `<div class="card intro"><div class="intro-band"><small>${H(ABOUT.title)}</small><h2>${nl(ABOUT.head)}</h2></div><div class="intro-body"><div style="text-align:center;margin:0 0 6px">${CLUB.values.map(w=>`<span class="intro-chip" style="background:${w[1]}">${w[0]}</span>`).join('')}</div>${P.slice(0,-1).map(p=>`<p>${nl(p)}</p>`).join('')}<div class="intro-q">${nl(P[P.length-1])}</div></div></div>${gyCard()}<div class="card"><b style="font-size:17px">📜 연혁</b><div class="hist">${yrs.map(y=>`<div class="hy"><div class="hd"></div><div class="hyr">${H(y)}<small>년</small></div>${HIST.filter(h=>h[0]===y).map(h=>`<div class="hi${h[2]?' f':/우승/.test(h[1])?' w':''}"><span class="hic">${h[3]?H(h[3]):h[2]?H(CLUB.emoji):'🏆'}</span><span>${H(h[1])}</span></div>`).join('')}</div>`).join('')}<div class="hy"><div class="hd" style="background:#aab2bd"></div><div class="hi m"><span class="hic">🥈</span><span>${H(HIST_MORE)}</span></div></div></div></div>`};
 const shrinkURL=(u,mx=420,q=.65)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const r=Math.min(1,mx/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.width*r));c.height=Math.max(1,Math.round(i.height*r));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',q))};i.onerror=()=>no(new Error('사진을 읽지 못했어요'));i.src=u});
