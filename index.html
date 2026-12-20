@@ -503,7 +503,7 @@ details.thb .thg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 <header><img src="icon-192.png" alt="" data-club="short"><div><h1 data-club="name"></h1><small id="who">연결 중…</small></div><button data-th="1" class="sec" title="화면 모드" style="margin-left:auto;color:#ffc400;border-color:#ffc400;padding:6px 10px">🌓</button><button id="lg" class="sec" style="color:#ffc400;border-color:#ffc400">관리자</button><nav><button data-t="b" class="on">알림장</button><button data-t="c" data-club="tab"></button><button data-t="n">빛바랜 앨범</button><button data-t="k" id="chb">🖍️ 담벼락 낙서<small class="chs">(채팅방)</small><i id="chn" hidden></i></button><button data-t="g">🎲 추억의 골목놀이</button><button data-t="p">📷 지금 우리는…</button><button data-t="m" id="tm">친구들</button><button data-t="l">모임살림</button><button data-t="s" id="smsb" hidden title="회원에게 문자 보내기 (관리자만 보임)" style="white-space:nowrap">☎️ 공중전화</button></nav></header>
 <main id="m"></main>
 <div id="snow" aria-hidden="true"></div><div id="cbar" hidden><div class="in"><div id="emj" hidden></div><div id="cedit" hidden><span>✏️ 메시지 수정 중</span><button type="button" class="sec" id="cedx">취소</button></div><div id="cpm" hidden><button type="button" class="sec" id="cpcam"><b>📷</b>사진 찍기</button><button type="button" class="sec" id="cpgal"><b>🖼️</b>앨범에서 고르기</button><input type="file" id="ccam" accept="image/*" capture="environment" hidden><input type="file" id="cgal" accept="image/*" multiple hidden></div><div class="row"><button type="button" class="eb" id="cplus" title="사진 보내기" aria-label="사진 보내기">➕</button><button type="button" class="eb" id="ceb" title="이모티콘">😊</button><textarea id="ct" maxlength="500" rows="1" placeholder="친구들에게 한마디…"></textarea><button type="button" class="sb" id="csend" title="보내기">➤</button></div></div></div>
-<div id="ft" class="mut" style="text-align:center;font-size:11px;padding:8px">앱 버전 121 <button data-th="1" data-thl="1" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">화면 모드: 자동</button> <button id="dg" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">연결 점검</button></div>
+<div id="ft" class="mut" style="text-align:center;font-size:11px;padding:8px">앱 버전 122 <button data-th="1" data-thl="1" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">화면 모드: 자동</button> <button id="dg" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">연결 점검</button></div>
 <div id="toast" hidden></div><div id="civ" hidden><img alt="채팅 사진"><div class="bar"><a href="#" download>💾 저장</a><button type="button" id="civx">닫기</button></div></div><div id="cmenu" hidden><div class="in"></div></div>
 <div id="lgm" hidden><form id="lgf" autocomplete="on"><b>관리자 로그인</b><div class="row" style="margin:8px 0"><button type="button" data-lm="mail" class="sec" style="flex:1">총괄 관리자<br>(이메일)</button><button type="button" data-lm="id" class="sec" style="flex:1"><span data-club="staffRole"></span><br>(아이디)</button></div><input id="le" name="username" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="이메일" required><div style="position:relative"><input id="lp" name="password" type="password" autocomplete="current-password" placeholder="비밀번호" required style="padding-right:70px"><button type="button" id="lv" class="sec" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:4px 10px;font-size:12px">보기</button></div><div id="lerr" style="color:var(--red);font-size:13px;min-height:18px;margin:4px 0"></div><div class="row"><button type="submit">로그인</button><button type="button" id="lx" class="sec">취소</button></div><div id="lhint" class="mut" style="font-size:12px;line-height:1.5;margin-top:8px"></div><button type="button" id="lr" class="sec" style="width:100%;margin-top:10px;font-size:13px">처음이거나 비밀번호를 잊었어요 (재설정 메일 받기)</button></form></div>
 <div id="ov" hidden><div id="obar"><button type="button" id="ob1">← 돌아가기</button><button type="button" id="ob2">✕ 닫기</button></div><img alt=""><div id="oc"></div></div>
@@ -900,7 +900,8 @@ const futureView=()=>{const op=capOpen(),dd=Math.ceil((CAP_OPEN-Date.now())/864e
  if(L.length)h+=`<div class="card"><b>📮 내가 넣은 편지 (${L.length}통)</b>${L.map(c=>`<div class="capl"><div class="capm">🔒 ${capDate(c.at)} 봉인${c.edited?' · 고침':''}</div><p>${H(c.text).replace(/\n/g,'<br>')}</p><div class="row"><button class="sec" data-cap="edit" data-cid="${H(c.id)}">고치기</button><button class="sec" data-cap="del" data-cid="${H(c.id)}">꺼내서 버리기</button></div></div>`).join('')}</div>`;
  return h};
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
- if(t.dataset.go){const [tab,nt]=t.dataset.go.split(':');S.tab=tab;if(nt)S.nt=nt;S.album=null;history.replaceState({tab,album:null},'');sync();render();scrollTo(0,0);return}
+ if(t.dataset.go){const [tab,nt]=t.dataset.go.split(':');history.replaceState({tab:S.tab,album:null,cs:S.cs||null,nt:S.nt||null,y:scrollY},'');S.goBack={tab:S.tab,cs:S.cs,y:scrollY};S.tab=tab;if(nt)S.nt=nt;S.album=null;history.pushState({tab,album:null,nt:nt||null},'');sync();render();scrollTo(0,0);return}
+ if(t.dataset.goback!==undefined){history.back();return}
  const k=t.dataset.cap;if(!k)return;
  if(k==='retry'){S.capL=0;render();return}
  if(k==='cancel'){S.capEdit=null;S.noKeep=true;render();return}
@@ -1491,7 +1492,7 @@ function render(){
  }else if(S.tab==='b'){
   h+=boardView();
  }else if(S.tab==='n'){
-  {const nt=S.nt||'g';h+=`<div class="row" style="margin:0 0 12px;gap:6px">${[['g','🎓 졸업앨범'],['o','🎒 추억의 물건'],['h','🖼️ 옛 홈페이지 앨범']].map(([k,l])=>`<button class="${nt===k?'':'sec'}" data-nt="${k}" style="flex:1;min-width:0;padding:11px 2px;font-size:14.5px;font-weight:700;line-height:1.3;word-break:keep-all">${l}</button>`).join('')}</div>`+(nt==='o'?memView():nt==='h'?storyView():thenView())}
+  {const nt=S.nt||'g';h+=`<div class="row" style="margin:0 0 12px;gap:6px">${[['g','🎓 졸업앨범'],['o','🎒 추억의 물건'],['h','🖼️ 옛 홈페이지 앨범']].map(([k,l])=>`<button class="${nt===k?'':'sec'}" data-nt="${k}" style="flex:1;min-width:0;padding:11px 2px;font-size:14.5px;font-weight:700;line-height:1.3;word-break:keep-all">${l}</button>`).join('')}</div>`+(S.goBack&&S.goBack.cs==='p'?'<button class="sec" data-goback style="width:100%;margin:0 0 10px;font-size:16px">← 그때로 돌아가기</button>':'')+(nt==='o'?memView():nt==='h'?storyView():thenView())}
  }else if(S.tab==='l'&&!S.admin&&!S.vis){
   h+=lockView('모임살림');
  }else if(S.tab==='l'){
@@ -1555,7 +1556,7 @@ document.addEventListener('click',async e=>{
  if(t.id==='cedx'){endEdit();return}
  if(t.id==='apmore'){S.apN=(S.apN||30)+30;t.disabled=true;t.textContent='불러오는 중…';try{await loadChatAlbum()}catch(err){alert('사진을 불러오지 못했어요: '+(err.message||err))}render();return}
  if(t.dataset.cmd){if(Date.now()-cmAt<400)return;if(t.dataset.c!=='1'){t.dataset.c='1';t.textContent='🗑 정말 삭제할까요? 한 번 더 누르세요';return}const id=t.dataset.cmd,cm=S.chat.find(x=>x.id===id);closeCm();if(S.chatEdit===id)endEdit();try{await deleteDoc(doc(db,'chat',id));if(cm&&cm.img){try{if(cm.img.startsWith('chat_')){await deleteDoc(doc(db,'albumPhotos',cm.img));await updateDoc(doc(db,'albums','chat'),{count:increment(-1),updatedAt:Date.now()})}else await deleteDoc(doc(db,'chatimg',cm.img))}catch(x){}}}catch(err){alert('지우지 못했어요: '+(err.code||err.message))}return}
- if(t.dataset.t){S.tab=t.dataset.t;S.album=null;history.replaceState({tab:S.tab,album:null},'');sync();return render()}
+ if(t.dataset.t){S.tab=t.dataset.t;S.album=null;S.goBack=null;history.replaceState({tab:S.tab,album:null},'');sync();return render()}
  try{
  if(t.id==='lg'){if(S.admin){S.switching=true;await signOut(auth)}else{openLogin()}}
  else if(t.id==='ea'){const es=$('#es'),date=$('#ed').value,end=$('#ee').value,name=$('#en').value.trim(),host=$('#eh').value.trim(),place=$('#ep').value.trim(),f=$('#ef').files[0];let link=$('#el').value.trim();if(!date||!name){es.textContent='대회명과 기간(시작일)을 입력해 주세요';return}if(end&&end<date){es.textContent='종료일이 시작일보다 빨라요';return}
@@ -1751,7 +1752,7 @@ addEventListener('popstate',e=>{const s=e.state||{};
   if(S.tab!=='b'||S.album){S.tab='b';S.album=null;history.pushState({tab:'b',album:null},'');sync();render();return}
   if(Date.now()-lastBack<2000){history.back();return}
   lastBack=Date.now();toast('한 번 더 누르면 앱이 종료돼요');history.pushState({tab:'b',album:null},'');return}
- S.tab=s.tab||'b';S.album=null;sync();
- if(s.album)openAlbum(s.album,true);else render()});
+ S.tab=s.tab||'b';S.album=null;if(s.cs)S.cs=s.cs;if(s.nt)S.nt=s.nt;if(S.goBack&&S.tab===S.goBack.tab&&s.y==null)S.goBack=null;sync();
+ if(s.album)openAlbum(s.album,true);else{render();if(s.y!=null){S.goBack=null;requestAnimationFrame(()=>scrollTo(0,s.y))}}});
 setHH();addEventListener('resize',setHH);setTimeout(setHH,400);applyTheme();sync();render();
 </script></body></html>
