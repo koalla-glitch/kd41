@@ -460,7 +460,7 @@ details.thb .thg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 <header><img src="icon-192.png" alt="" data-club="short"><div><h1 data-club="name"></h1><small id="who">연결 중…</small></div><button data-th="1" class="sec" title="화면 모드" style="margin-left:auto;color:#ffc400;border-color:#ffc400;padding:6px 10px">🌓</button><button id="lg" class="sec" style="color:#ffc400;border-color:#ffc400">관리자</button><nav><button data-t="b" class="on">알림장</button><button data-t="c" data-club="tab"></button><button data-t="n">빛바랜 앨범</button><button data-t="k" id="chb">🖍️ 담벼락 낙서<small class="chs">(채팅방)</small><i id="chn" hidden></i></button><button data-t="p">📷 지금 우리는…</button><button data-t="m" id="tm">친구들</button><button data-t="l">모임살림</button><button data-t="s" id="smsb" hidden title="회원에게 문자 보내기 (관리자만 보임)" style="white-space:nowrap">☎️ 공중전화</button></nav></header>
 <main id="m"></main>
 <div id="snow" aria-hidden="true"></div><div id="cbar" hidden><div class="in"><div id="emj" hidden></div><div id="cedit" hidden><span>✏️ 메시지 수정 중</span><button type="button" class="sec" id="cedx">취소</button></div><div id="cpm" hidden><button type="button" class="sec" id="cpcam"><b>📷</b>사진 찍기</button><button type="button" class="sec" id="cpgal"><b>🖼️</b>앨범에서 고르기</button><input type="file" id="ccam" accept="image/*" capture="environment" hidden><input type="file" id="cgal" accept="image/*" multiple hidden></div><div class="row"><button type="button" class="eb" id="cplus" title="사진 보내기" aria-label="사진 보내기">➕</button><button type="button" class="eb" id="ceb" title="이모티콘">😊</button><textarea id="ct" maxlength="500" rows="1" placeholder="친구들에게 한마디…"></textarea><button type="button" class="sb" id="csend" title="보내기">➤</button></div></div></div>
-<div id="ft" class="mut" style="text-align:center;font-size:11px;padding:8px">앱 버전 107 <button data-th="1" data-thl="1" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">화면 모드: 자동</button> <button id="dg" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">연결 점검</button></div>
+<div id="ft" class="mut" style="text-align:center;font-size:11px;padding:8px">앱 버전 108 <button data-th="1" data-thl="1" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">화면 모드: 자동</button> <button id="dg" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">연결 점검</button></div>
 <div id="toast" hidden></div><div id="civ" hidden><img alt="채팅 사진"><div class="bar"><a href="#" download>💾 저장</a><button type="button" id="civx">닫기</button></div></div><div id="cmenu" hidden><div class="in"></div></div>
 <div id="lgm" hidden><form id="lgf" autocomplete="on"><b>관리자 로그인</b><div class="row" style="margin:8px 0"><button type="button" data-lm="mail" class="sec" style="flex:1">총괄 관리자<br>(이메일)</button><button type="button" data-lm="id" class="sec" style="flex:1"><span data-club="staffRole"></span><br>(아이디)</button></div><input id="le" name="username" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="이메일" required><div style="position:relative"><input id="lp" name="password" type="password" autocomplete="current-password" placeholder="비밀번호" required style="padding-right:70px"><button type="button" id="lv" class="sec" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:4px 10px;font-size:12px">보기</button></div><div id="lerr" style="color:var(--red);font-size:13px;min-height:18px;margin:4px 0"></div><div class="row"><button type="submit">로그인</button><button type="button" id="lx" class="sec">취소</button></div><div id="lhint" class="mut" style="font-size:12px;line-height:1.5;margin-top:8px"></div><button type="button" id="lr" class="sec" style="width:100%;margin-top:10px;font-size:13px">처음이거나 비밀번호를 잊었어요 (재설정 메일 받기)</button></form></div>
 <div id="ov" hidden><div id="obar"><button type="button" id="ob1">← 돌아가기</button><button type="button" id="ob2">✕ 닫기</button></div><img alt=""><div id="oc"></div></div>
@@ -1010,15 +1010,16 @@ const loadChatAlbum=async()=>{const n=S.apN||30,s=await getDocs(query(collection
 const sendPhotos=async fl=>{const fs=[...fl].filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|heic|heif|webp|gif)$/i.test(f.name)).slice(0,5);if(!fs.length)return;
  const name=chatCanPost()?myChatName():'';
  if(!name){alert('먼저 본인 확인(이름 선택 + 전화번호 뒷 4자리)을 해 주세요');return}
- if(S.admin&&S.chatLinked!==S.me.id){if(!(await ensureLink(true))){alert('본인 확인 정보를 연결하지 못했어요. 채팅방 위쪽에서 이름과 뒷 4자리로 다시 본인 확인을 해 주세요.');return}S.chatLinked=S.me.id}
+ if(S.admin&&S.chatLinked!==S.uid+'|'+S.me.id){if(!(await ensureLink(true))){alert('본인 확인 정보를 연결하지 못했어요. 채팅방 위쪽에서 이름과 뒷 4자리로 다시 본인 확인을 해 주세요.');return}S.chatLinked=S.uid+'|'+S.me.id}
  if(fl.length>5)toast('사진은 한 번에 5장까지 보내요');
+ let rt=false;
  for(let i=0;i<fs.length;i++){toast(fs.length>1?`사진 보내는 중 ${i+1}/${fs.length}…`:'사진 보내는 중…');
   try{let img=await shrink(fs[i],1280,.72);if(img.length>900000)img=await shrink(fs[i],960,.6);if(img.length>900000)throw new Error('사진이 너무 커요');
    const id=uid(),now=Date.now(),pid='chat_'+(9e12-now).toString(36).padStart(9,'0')+Math.random().toString(36).slice(2,6);cimg[pid]=img;
    await setDoc(doc(db,'albumPhotos',pid),{albumId:'chat',order:now,img,uid:S.uid,memberId:S.me.id,createdAt:now});
    S.chatJump=true;await setDoc(doc(db,'chat',id),{text:'',img:pid,uid:S.uid,memberId:S.me.id,name,createdAt:now});
    await chatAlbumAdd(pid,fs[i],now)}
-  catch(e){S.chatJump=false;alert(e.code==='permission-denied'?'사진을 보낼 수 없어요. 본인 확인이 풀렸을 수 있으니 다시 확인해 주세요.':'사진을 보내지 못했어요: '+(e.message||e));return}}
+  catch(e){if(e.code==='permission-denied'&&!rt){rt=true;if(await relink()){i--;continue}}S.chatJump=false;alert(e.code==='permission-denied'?'사진을 보낼 수 없어요. 본인 확인이 풀렸을 수 있으니 다시 확인해 주세요.':'사진을 보내지 못했어요: '+(e.message||e));return}}
  toast(fs.length>1?`사진 ${fs.length}장을 보냈어요`:'사진을 보냈어요')};
 document.addEventListener('change',e=>{const t=e.target;if(t.id!=='ccam'&&t.id!=='cgal')return;const fl=[...(t.files||[])];t.value='';$('#cpm').hidden=true;padC();sendPhotos(fl)});
 const openCiv=id=>{const v=$('#civ');if(!v||!cimg[id])return;v.querySelector('img').src=cimg[id];v.querySelector('a').href=cimg[id];v.querySelector('a').download=CLUB.short+'-채팅사진-'+id+'.jpg';if(v.hidden){v.hidden=false;history.pushState({tab:S.tab,album:S.album||null,civ:1},'')}};
@@ -1044,14 +1045,16 @@ addEventListener('scroll',()=>{clearTimeout(lpT);lpT=null},{passive:true});
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#cmenu')){e.preventDefault();return}const b=e.target.closest&&e.target.closest('[data-cid]');if(!b)return;e.preventDefault();clearTimeout(lpT);lpT=null;if(!$('#cmenu').hidden)return;lpOpen=e.pointerType==='touch';chatMenu(b.dataset.cid)});
 document.addEventListener('selectstart',e=>{const n=e.target&&e.target.nodeType===3?e.target.parentElement:e.target;if(n&&n.closest&&n.closest('#cmenu,[data-cid]'))e.preventDefault()});
 document.addEventListener('click',e=>{if(e.target.id==='cmenu'&&Date.now()-cmAt>400)closeCm()});
+// 로그인 계정이 바뀌었거나 연결 기록이 없어 거절되면, 이름·뒷 4자리로 지금 계정을 다시 연결
+const relink=async()=>{if(S.me&&await ensureLink(true)){S.chatLinked=S.uid+'|'+S.me.id;return true}return false};
 const sendChat=async(stk)=>{const ta=$('#ct'),tx=stk?`::${stk}::`:ta.value.trim();if(!tx)return;
  if(S.chatEdit&&!stk){const id=S.chatEdit,c=S.chat.find(x=>x.id===id);endEdit();if(!c||tx===c.text)return;try{await updateDoc(doc(db,'chat',id),{text:tx.slice(0,500),editedAt:Date.now()})}catch(e){alert(e.code==='permission-denied'?'고칠 수 없어요. 본인 확인이 풀렸을 수 있으니 다시 확인해 주세요.':'고치지 못했어요: '+(e.message||e))}return}
  const name=chatCanPost()?myChatName():'';
  if(!name){alert('먼저 본인 확인(이름 선택 + 전화번호 뒷 4자리)을 해 주세요');return}
- if(S.admin&&S.chatLinked!==S.me.id){if(!(await ensureLink(true))){alert('본인 확인 정보를 연결하지 못했어요. 채팅방 위쪽에서 이름과 뒷 4자리로 다시 본인 확인을 해 주세요.');return}S.chatLinked=S.me.id}
+ if(S.admin&&S.chatLinked!==S.uid+'|'+S.me.id){if(!(await ensureLink(true))){alert('본인 확인 정보를 연결하지 못했어요. 채팅방 위쪽에서 이름과 뒷 4자리로 다시 본인 확인을 해 주세요.');return}S.chatLinked=S.uid+'|'+S.me.id}
  const data={text:tx.slice(0,500),uid:S.uid,memberId:S.me.id,name,createdAt:Date.now()};
  if(!stk){ta.value='';ta.style.height=''}S.chatJump=true;$('#emj').hidden=true;padC();
- try{await setDoc(doc(db,'chat',uid()),data)}catch(e){S.chatJump=false;if(!stk)ta.value=tx;alert(e.code==='permission-denied'?'메시지를 보낼 수 없어요. 본인 확인이 풀렸을 수 있으니 다시 확인해 주세요.':'보내지 못했어요: '+(e.message||e))}};
+ try{await setDoc(doc(db,'chat',uid()),data)}catch(e){if(e.code==='permission-denied'&&await relink()){try{await setDoc(doc(db,'chat',uid()),data);return}catch(e2){e=e2}}S.chatJump=false;if(!stk)ta.value=tx;alert(e.code==='permission-denied'?'메시지를 보낼 수 없어요. 본인 확인이 풀렸을 수 있으니 다시 확인해 주세요.':'보내지 못했어요: '+(e.message||e))}};
 const openChat=()=>{if(S.tab!=='k'){S.tab='k';S.album=null;history.pushState({tab:'k',album:null},'');sync()}render();scrollChatEnd();markSeen();chatUI()};
 document.addEventListener('keydown',e=>{if(e.target.id!=='ct'||e.key!=='Enter'||e.shiftKey||e.isComposing||e.keyCode===229)return;if(matchMedia('(pointer:coarse)').matches)return;e.preventDefault();sendChat()});
 document.addEventListener('input',e=>{if(e.target.id==='ct'){const t=e.target;t.style.height='42px';t.style.height=Math.min(120,t.scrollHeight)+'px';padC()}});
