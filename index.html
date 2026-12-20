@@ -284,6 +284,12 @@ clip-path:polygon(0 3%,4% 1%,9% 2.5%,13% 0,20% 1.8%,27% .5%,31% 2.8%,36% 1%,44% 
 .gmwait{background:#fff8d8;border:2px solid #1a1a1a;border-radius:10px;padding:10px;font-size:15px;line-height:1.5;text-align:center}.gmwait button{display:block;margin:8px auto 0;padding:8px 16px}
 .gmvs{text-align:center;font-size:15px;margin:0 0 8px;background:#fff8d8;border-radius:10px;padding:8px}
 #gminv{position:fixed;left:10px;right:10px;bottom:16px;z-index:40;background:#ffd84a;color:#1a1a1a;border:3px solid #1a1a1a;border-radius:16px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.4);font-size:16px;line-height:1.5;text-align:center;animation:gmpop .35s ease-out;max-width:480px;margin:0 auto}#gminv .row{justify-content:center;gap:8px;margin-top:10px}#gminv button{padding:11px 18px;font-size:16px}
+.ttbn{position:relative;background:#e9c98f;border:3px solid #1a1a1a;border-bottom:0;border-radius:12px 12px 0 0;text-align:center;padding:8px 6px 6px}.ttbn .gmt{font-size:34px}.ttbn small{position:absolute;right:10px;top:9px;font-size:12px;font-weight:800;color:#6b4423}
+.ttbw{background:#b98a5a}#ttc{display:block;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.ttbar{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--mut)}.ttf{display:inline-flex;gap:6px}.ttf i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f2f2ee,#8a8b87);border:1px solid #555}.ttf i.used{opacity:.2}
+.ttmsg{text-align:center;font-size:16px;line-height:1.5;min-height:48px;margin:6px 0}
+.ttcard{background:#e9c98f;margin-top:14px}.gmvis{display:block;width:100%;margin-top:6px;padding:10px;font-size:15px;border-radius:12px;border:2px dashed #1a1a1a;background:#fff;color:#1a1a1a;font-weight:700;cursor:pointer}.gmvis.off{background:#eee;color:#777}
+.gmnone{text-align:center;padding:30px 10px;color:var(--mut);line-height:1.6}
 </style></head><body>
 <style>
 @media(max-width:480px){header{column-gap:8px}#chb,#lg{padding:7px 10px;font-size:14px}}
@@ -484,7 +490,7 @@ details.thb .thg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 <header><img src="icon-192.png" alt="" data-club="short"><div><h1 data-club="name"></h1><small id="who">연결 중…</small></div><button data-th="1" class="sec" title="화면 모드" style="margin-left:auto;color:#ffc400;border-color:#ffc400;padding:6px 10px">🌓</button><button id="lg" class="sec" style="color:#ffc400;border-color:#ffc400">관리자</button><nav><button data-t="b" class="on">알림장</button><button data-t="c" data-club="tab"></button><button data-t="n">빛바랜 앨범</button><button data-t="k" id="chb">🖍️ 담벼락 낙서<small class="chs">(채팅방)</small><i id="chn" hidden></i></button><button data-t="g">🎲 추억의 골목놀이</button><button data-t="p">📷 지금 우리는…</button><button data-t="m" id="tm">친구들</button><button data-t="l">모임살림</button><button data-t="s" id="smsb" hidden title="회원에게 문자 보내기 (관리자만 보임)" style="white-space:nowrap">☎️ 공중전화</button></nav></header>
 <main id="m"></main>
 <div id="snow" aria-hidden="true"></div><div id="cbar" hidden><div class="in"><div id="emj" hidden></div><div id="cedit" hidden><span>✏️ 메시지 수정 중</span><button type="button" class="sec" id="cedx">취소</button></div><div id="cpm" hidden><button type="button" class="sec" id="cpcam"><b>📷</b>사진 찍기</button><button type="button" class="sec" id="cpgal"><b>🖼️</b>앨범에서 고르기</button><input type="file" id="ccam" accept="image/*" capture="environment" hidden><input type="file" id="cgal" accept="image/*" multiple hidden></div><div class="row"><button type="button" class="eb" id="cplus" title="사진 보내기" aria-label="사진 보내기">➕</button><button type="button" class="eb" id="ceb" title="이모티콘">😊</button><textarea id="ct" maxlength="500" rows="1" placeholder="친구들에게 한마디…"></textarea><button type="button" class="sb" id="csend" title="보내기">➤</button></div></div></div>
-<div id="ft" class="mut" style="text-align:center;font-size:11px;padding:8px">앱 버전 113 <button data-th="1" data-thl="1" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">화면 모드: 자동</button> <button id="dg" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">연결 점검</button></div>
+<div id="ft" class="mut" style="text-align:center;font-size:11px;padding:8px">앱 버전 114 <button data-th="1" data-thl="1" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">화면 모드: 자동</button> <button id="dg" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">연결 점검</button></div>
 <div id="toast" hidden></div><div id="civ" hidden><img alt="채팅 사진"><div class="bar"><a href="#" download>💾 저장</a><button type="button" id="civx">닫기</button></div></div><div id="cmenu" hidden><div class="in"></div></div>
 <div id="lgm" hidden><form id="lgf" autocomplete="on"><b>관리자 로그인</b><div class="row" style="margin:8px 0"><button type="button" data-lm="mail" class="sec" style="flex:1">총괄 관리자<br>(이메일)</button><button type="button" data-lm="id" class="sec" style="flex:1"><span data-club="staffRole"></span><br>(아이디)</button></div><input id="le" name="username" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="이메일" required><div style="position:relative"><input id="lp" name="password" type="password" autocomplete="current-password" placeholder="비밀번호" required style="padding-right:70px"><button type="button" id="lv" class="sec" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:4px 10px;font-size:12px">보기</button></div><div id="lerr" style="color:var(--red);font-size:13px;min-height:18px;margin:4px 0"></div><div class="row"><button type="submit">로그인</button><button type="button" id="lx" class="sec">취소</button></div><div id="lhint" class="mut" style="font-size:12px;line-height:1.5;margin-top:8px"></div><button type="button" id="lr" class="sec" style="width:100%;margin-top:10px;font-size:13px">처음이거나 비밀번호를 잊었어요 (재설정 메일 받기)</button></form></div>
 <div id="ov" hidden><div id="obar"><button type="button" id="ob1">← 돌아가기</button><button type="button" id="ob2">✕ 닫기</button></div><img alt=""><div id="oc"></div></div>
@@ -1085,6 +1091,9 @@ const openChat=()=>{if(S.tab!=='k'){S.tab='k';S.album=null;history.pushState({ta
 document.addEventListener('keydown',e=>{if(e.target.id!=='ct'||e.key!=='Enter'||e.shiftKey||e.isComposing||e.keyCode===229)return;if(matchMedia('(pointer:coarse)').matches)return;e.preventDefault();sendChat()});
 document.addEventListener('input',e=>{if(e.target.id==='ct'){const t=e.target;t.style.height='42px';t.style.height=Math.min(120,t.scrollHeight)+'px';padC()}});
 // ── 추억의 골목놀이: 뱀주사위놀이. 컴퓨터 짝꿍과, 또는 지금 접속한 친구와 둘이서. 판 그림과 칸 내용은 이 앱을 위해 새로 만든 것 ──
+// 놀이마다 회원에게 보일지는 settings/main.games 에서 이메일 관리자만 정함. 새 놀이는 처음엔 숨김
+const GM_GAMES=[['snake','뱀주사위놀이'],['tt','땅따먹기']],GM_DEF={snake:true};
+const gmShown=k=>(S.games||GM_DEF)[k]===true,gmOn=k=>!!(S.sup||gmShown(k)),gmAny=()=>GM_GAMES.some(([k])=>gmOn(k));
 const GM_L={3:[22,'할머니 심부름을 잘했어요'],8:[30,'숙제를 다 했어요'],20:[41,'운동회 달리기 1등!'],28:[55,'받아쓰기 100점!'],36:[57,'청소 당번을 열심히 했어요'],51:[72,'반장 선거에 당선!'],63:[84,'소풍날 보물찾기 성공!'],71:[92,'개근상을 받았어요']};
 const GM_S={17:[4,'복도에서 뛰다 걸렸어요'],33:[12,'도시락을 까먹었어요'],47:[26,'구구단을 못 외웠어요'],62:[19,'숙제 안 해서 벌섰어요'],69:[48,'교실 유리창을 깨뜨렸어요'],87:[58,'군것질하다 엄마한테 걸렸어요'],93:[73,'수업 시간에 졸다 걸렸어요'],98:[79,'시험지 숨기다 들켰어요']};
 const GM_IC={3:'🧺',8:'📒',20:'🏃',28:'💯',36:'🧹',51:'🙋',63:'🎁',71:'🏅',17:'🚸',33:'🍱',47:'✖️',62:'🙇',69:'🪟',87:'🍭',93:'😴',98:'📝'},
@@ -1171,15 +1180,15 @@ const gmReset=()=>{cancelAnimationFrame(G.raf);Object.assign(G,{pos:[0,0],tp:[nu
  if(G.net){if(G.net.state==='play'&&G.me===0)updateDoc(doc(db,'gm',G.net.id),{pos:[0,0],turn:0,win:-1,seq:0,mv:null,at:Date.now()}).catch(()=>{});else if(G.me===1){gmSay('친구가 새 판을 열 때까지 기다려 주세요');return}}
  else G.nm=[gmMyName(),'컴퓨터'];G.msg=G.net?'':'내 차례예요. 주사위를 던지세요!';render()};
 // ── 지금 접속한 친구: 본인 확인된 회원이 앱을 보고 있으면 2분마다 play/{uid}에 '접속 중' 표시 (읽기는 골목놀이 화면에서만) ──
-const gmHB=()=>{if(!S.uid||!meOk()||document.visibilityState!=='visible')return;setDoc(doc(db,'play',S.uid),{name:myChatName(),memberId:S.me.id,at:Date.now()}).catch(()=>{})};
+const gmHB=()=>{if(!gmOn('snake')||!S.uid||!meOk()||document.visibilityState!=='visible')return;setDoc(doc(db,'play',S.uid),{name:myChatName(),memberId:S.me.id,at:Date.now()}).catch(()=>{})};
 setInterval(gmHB,120000);setTimeout(gmHB,6000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')gmHB()});
 addEventListener('pagehide',()=>{if(G.net&&G.net.state!=='end')updateDoc(doc(db,'gm',G.net.id),{state:'end',left:G.me,at:Date.now()}).catch(()=>{})});
 const gmSub=()=>{ // 화면에 따라 듣기 켜고 끄기
- const want=S.tab==='g'&&meOk()&&!!S.uid;
+ const want=S.tab==='g'&&meOk()&&!!S.uid&&gmOn('snake');
  if(want&&!G.on.pl){G.on.pl=onSnapshot(query(collection(db,'play'),where('at','>',Date.now()-6*60000)),s=>{G.pl=s.docs.map(d=>({id:d.id,...d.data()}));gmFr()},()=>{})}
  if(!want&&G.on.pl){G.on.pl();G.on.pl=null}
  // 초대 받기: 앱 어디에 있든 (본인 확인된 회원만)
- const iw=meOk()&&!!S.uid;if(iw&&G.on.invU!==S.uid){if(G.on.inv)G.on.inv();G.on.invU=S.uid;G.on.inv=onSnapshot(query(collection(db,'gm'),where('guest','==',S.uid)),s=>{G.inv=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.state==='invite'&&Date.now()-r.at<10*60000);gmInvBar()},()=>{})}
+ const iw=meOk()&&!!S.uid&&gmOn('snake');if(iw&&G.on.invU!==S.uid){if(G.on.inv)G.on.inv();G.on.invU=S.uid;G.on.inv=onSnapshot(query(collection(db,'gm'),where('guest','==',S.uid)),s=>{G.inv=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.state==='invite'&&Date.now()-r.at<10*60000);gmInvBar()},()=>{})}
  if(!iw&&G.on.inv){G.on.inv();G.on.inv=null;G.on.invU=null}};
 const gmFr=()=>{const e=document.getElementById('gmfr');if(e)e.innerHTML=gmFrHtml()};
 const gmFrHtml=()=>{if(!meOk())return '<p class="mut">친구와 같이 하려면 먼저 본인 확인을 해 주세요. (담벼락 낙서에서 할 수 있어요)</p>';
@@ -1217,11 +1226,15 @@ const gmNetRoll=async()=>{const r=G.net;if(!r||G.busy||G.turn!==G.me||G.win>=0)r
  try{await updateDoc(doc(db,'gm',r.id),{mv:{p:G.me,d,from},pos,turn,win,seq:(G.seq||0)+1,at:Date.now()})}catch(e){G.busy=false;gmBtn();alert('주사위를 보내지 못했어요. 인터넷 연결을 확인해 주세요.')}};
 const gmLeave=()=>{if(G.net){const id=G.net.id;if(G.net.state!=='end')updateDoc(doc(db,'gm',id),{state:'end',left:G.me,at:Date.now()}).catch(()=>{});setTimeout(()=>deleteDoc(doc(db,'gm',id)).catch(()=>{}),3000)}
  if(G.on.room){G.on.room();G.on.room=null}G.net=null;G.wait=null;G.me=0;Object.assign(G,{pos:[0,0],tp:[null,null],turn:0,busy:false,win:-1,pop:null,seq:0,msg:''});G.nm=[gmMyName(),'컴퓨터']};
-const gmView=()=>{if(!G.open)return `<div class="gmh"><b>🏘️ 추억의 골목놀이</b><p>어릴 적 골목길에서 하던 놀이를 휴대폰으로 다시 해 봐요.</p></div>
- <div class="gmcard"><span class="gmt"><em style="color:#e2252b">뱀</em><em style="color:#2e8b2e">주</em><em style="color:#1f6fd0">사</em><em style="color:#e07a00">위</em><em style="color:#8a3fb5">놀이</em></span><span class="gmsub">뱀에 물리면 내려가고, 사다리를 타면 올라가요</span>
+const gmView=()=>{if(G.open==='tt'&&gmOn('tt'))return ttView();if(G.open&&(G.open==='tt'||(!gmOn('snake')&&!G.net)))G.open=false;
+ if(!G.open)return `<div class="gmh"><b>🏘️ 추억의 골목놀이</b><p>어릴 적 골목길에서 하던 놀이를 휴대폰으로 다시 해 봐요.</p>${S.sup?'<p class="mut" style="font-size:13px">🔑 총괄 관리자에게는 숨긴 놀이도 보여요. 아래 단추로 회원에게 보일지 정하세요.</p>':''}</div>
+ ${gmAny()?'':'<p class="gmnone">아직 열린 놀이가 없어요.<br>곧 하나씩 열릴 거예요!</p>'}
+ ${gmOn('snake')?`<div class="gmcard"><span class="gmt"><em style="color:#e2252b">뱀</em><em style="color:#2e8b2e">주</em><em style="color:#1f6fd0">사</em><em style="color:#e07a00">위</em><em style="color:#8a3fb5">놀이</em></span><span class="gmsub">뱀에 물리면 내려가고, 사다리를 타면 올라가요</span>
  <button class="gmgo" data-gm="snake">🤖 컴퓨터와 한 판</button>
- <div class="gmfr"><b>👫 지금 접속한 친구와 한 판</b><div id="gmfr">${gmFrHtml()}</div></div></div>
- <div class="gmsoon">${['🪨 공기놀이','🃏 딱지치기','⚫ 오목','🏃 땅따먹기'].map(x=>`<span>${x}<small>곧 나와요</small></span>`).join('')}</div>`;
+ <div class="gmfr"><b>👫 지금 접속한 친구와 한 판</b><div id="gmfr">${gmFrHtml()}</div></div></div>${S.sup?`<button class="gmvis${gmShown('snake')?'':' off'}" data-gmvis="snake">${gmShown('snake')?'👀 회원에게 보이는 중 · 누르면 숨겨요':'🙈 회원에게 숨김 · 누르면 보여요'}</button>`:''}`:''}
+ ${gmOn('tt')?`<div class="gmcard ttcard"><span class="gmt"><em style="color:#7a4a1e">땅</em><em style="color:#e2252b">따</em><em style="color:#2f6fd6">먹</em><em style="color:#3d8b2f">기</em></span><span class="gmsub">돌을 세 번 튕겨 집으로 돌아오면 그만큼 내 땅!</span>
+ <button class="gmgo" data-gm="tt">🤖 컴퓨터와 한 판</button></div>${S.sup?`<button class="gmvis${gmShown('tt')?'':' off'}" data-gmvis="tt">${gmShown('tt')?'👀 회원에게 보이는 중 · 누르면 숨겨요':'🙈 회원에게 숨김 · 누르면 보여요'}</button>`:''}`:''}
+ <div class="gmsoon">${['🪨 공기놀이','🃏 딱지치기','⚫ 오목','🔵 구슬치기'].map(x=>`<span>${x}<small>곧 나와요</small></span>`).join('')}</div>`;
  if(!G.net)G.nm=[gmMyName(),'컴퓨터'];if(!G.msg)G.msg=G.net?(G.turn===G.me?'내 차례예요. 주사위를 던지세요!':`${G.nm[G.turn]}님 차례예요`):'내 차례예요. 주사위를 던지세요!';
  return `<div class="gmtop"><button class="sec" data-gm="list">← ${G.net?'그만하고 나가기':'골목놀이'}</button><button class="sec" data-gm="snd">${G.snd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>
  ${G.net?`<div class="gmvs">👫 <b style="color:${GM_PC[0]}">${H(G.nm[0])}</b> 대 <b style="color:${GM_PC[1]}">${H(G.nm[1])}</b> — 친구와 함께</div>`:''}
@@ -1232,9 +1245,10 @@ const gmView=()=>{if(!G.open)return `<div class="gmh"><b>🏘️ 추억의 골�
  <button class="sec" id="gmn" data-gm="new" style="width:100%;margin-top:8px"${G.win>=0?'':' hidden'}>🔄 새 판</button>
  <p class="mut gmrule">규칙: 6이 나오면 한 번 더 던져요. 100번을 넘으면 넘은 만큼 뒤로 돌아와요.</p>`};
 const gmPl=()=>{const pl=document.querySelector('.gmpl');if(pl)pl.innerHTML=[0,1].map(p=>`<span style="color:${GM_PC[p]}">● ${H(G.nm[p])} <b>${G.pos[p]||'출발'}</b></span>`).join('')};
-const gmAfter=()=>{gmDraw();gmBtn();gmPl()};
+const gmAfter=()=>{if(G.open==='tt'){ttAfter();return}gmDraw();gmBtn();gmPl()};
 const gmClick=async t=>{const k=t.dataset.gm;
  if(k==='snake'){gmLeave();G.open=true;render();scrollTo(0,0)}
+ else if(k==='tt'){gmLeave();G.open='tt';ttNew();render();scrollTo(0,0)}
  else if(k==='list'){if(G.net&&G.net.state==='play'&&G.win<0&&!confirm('친구와 하던 판을 그만할까요?'))return;gmLeave();G.open=false;render();scrollTo(0,0)}
  else if(k==='snd'){G.snd=!G.snd;t.textContent=G.snd?'🔊 소리 켬':'🔇 소리 끔'}
  else if(k==='new')gmReset();
@@ -1243,8 +1257,132 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.dataset.gmi){if(G.wait)return;gmInvite(t.dataset.gmi,t.dataset.gmn)}
  else if(t.dataset.gma){const id=t.dataset.gma;const r=(G.inv||[]).find(x=>x.id===id);G.inv=[];gmInvBar();gmLeave();
   const nm=r&&r.names?[r.names[0],myChatName()]:null;updateDoc(doc(db,'gm',id),{state:'play',...(nm?{names:nm}:{}),at:Date.now()}).then(()=>gmWatch(id,1)).catch(()=>toast('초대가 끝났어요'))}
+ else if(t.dataset.gmvis){if(!S.sup)return;const k=t.dataset.gmvis,cur={...GM_DEF,...(S.games||{})};cur[k]=!cur[k];const pv=S.games;S.games=cur;render();setDoc(doc(db,'settings','main'),{games:cur},{merge:true}).then(()=>toast(cur[k]?'회원에게 보이게 했어요':'회원에게 숨겼어요')).catch(e=>{S.games=pv;render();alert('저장하지 못했어요: '+(e.code||e.message||e))})}
  else if(t.dataset.gmd){const id=t.dataset.gmd;G.inv=(G.inv||[]).filter(x=>x.id!==id);gmInvBar();updateDoc(doc(db,'gm',id),{state:'no',at:Date.now()}).catch(()=>{})}});
 addEventListener('resize',()=>{const cv=document.getElementById('gmc');if(cv){cv.width=0;gmDraw()}});
+// ── 땅따먹기: 흙바닥 판에서 내 땅의 돌을 세 번 안에 튕겨 다시 내 땅으로 돌아오면, 돌이 지나온 자리가 내 땅이 됨 ──
+const TT={W:10,H:12,N:8,R:2.6,MAX:5.5,own:null,stone:null,path:[],flick:0,turn:0,round:1,rounds:8,busy:false,over:false,aim:null,last:[null,null],nm:['나','컴퓨터'],dirt:null,img:null,dirty:true,flash:null};
+const TT_C=[[226,37,43],[47,111,214]],TT_HOME=[{x:0,y:12},{x:10,y:0}],TT_ST=[{x:1.5,y:10.5},{x:8.5,y:1.5}];
+const ttCols=()=>TT.W*TT.N,ttRows=()=>TT.H*TT.N;
+const ttIdx=(x,y)=>{const c=Math.floor(x*TT.N),r=Math.floor(y*TT.N);return c<0||r<0||c>=ttCols()||r>=ttRows()?-1:r*ttCols()+c};
+const ttOwn=(x,y)=>{const i=ttIdx(x,y);return i<0?-2:TT.own[i]}; // -2 판 밖, -1 빈 땅, 0 나, 1 컴퓨터
+const ttInPoly=(x,y,P)=>{let a=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const p=P[i],q=P[j];if((p.y>y)!==(q.y>y)&&x<(q.x-p.x)*(y-p.y)/(q.y-p.y)+p.x)a=!a}return a};
+// 다각형 안의 빈 땅 칸 수(do=true면 실제로 내 땅으로 칠함)
+const ttFill=(P,p,doit)=>{let x0=99,x1=-1,y0=99,y1=-1;P.forEach(q=>{x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);y0=Math.min(y0,q.y);y1=Math.max(y1,q.y)});
+ const C=ttCols(),c0=Math.max(0,Math.floor(x0*TT.N)),c1=Math.min(C-1,Math.ceil(x1*TT.N)),r0=Math.max(0,Math.floor(y0*TT.N)),r1=Math.min(ttRows()-1,Math.ceil(y1*TT.N));let n=0;
+ for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const i=r*C+c;if(TT.own[i]!==-1)continue;if(ttInPoly((c+.5)/TT.N,(r+.5)/TT.N,P)){n++;if(doit)TT.own[i]=p}}
+ if(doit&&n)TT.dirty=true;return n};
+const ttCount=()=>{const k=[0,0,0];TT.own.forEach(v=>k[v+1]++);const T=TT.own.length;return {free:k[0]/T,me:k[1]/T,cpu:k[2]/T}};
+const ttPct=v=>Math.round(v*100);
+const ttNew=()=>{TT.own=new Int8Array(ttCols()*ttRows()).fill(-1);const C=ttCols();
+ for(let r=0;r<ttRows();r++)for(let c=0;c<C;c++){const x=(c+.5)/TT.N,y=(r+.5)/TT.N;TT_HOME.forEach((h,p)=>{if(Math.hypot(x-h.x,y-h.y)<TT.R)TT.own[r*C+c]=p})}
+ Object.assign(TT,{turn:0,round:1,flick:0,busy:false,over:false,aim:null,last:[null,null],dirty:true,flash:null,nm:[gmMyName(),'컴퓨터']});ttStart(0);G.pop=null;G.msg='내 땅(빨간 곳)에 있는 돌을 뒤로 당겼다 놓아 튕기세요'};
+const ttStart=p=>{const l=TT.last[p];TT.stone=l&&ttOwn(l.x,l.y)===p?{...l}:{...TT_ST[p]};TT.path=[{...TT.stone}];TT.flick=0};
+// 흙바닥 그림은 한 번만 만들어 둠
+const ttDirt=()=>{if(TT.dirt)return TT.dirt;const c=document.createElement('canvas');c.width=300;c.height=360;const g=c.getContext('2d');
+ g.fillStyle='#b98a5a';g.fillRect(0,0,300,360);let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<5200;i++){const v=rnd();g.fillStyle=v<.45?'rgba(90,58,30,.22)':v<.8?'rgba(232,200,150,.22)':'rgba(60,40,20,.35)';const r=rnd()*1.6+.3;g.beginPath();g.arc(rnd()*300,rnd()*360,r,0,7);g.fill()}
+ for(let i=0;i<70;i++){g.fillStyle=`rgba(${120+rnd()*60|0},${110+rnd()*50|0},${100+rnd()*40|0},.85)`;g.beginPath();g.ellipse(rnd()*300,rnd()*360,1.5+rnd()*2.5,1+rnd()*1.8,rnd()*3,0,7);g.fill()}
+ return TT.dirt=c};
+const ttLand=()=>{if(TT.img&&!TT.dirty)return TT.img;const C=ttCols(),R=ttRows(),c=TT.img||document.createElement('canvas');c.width=C;c.height=R;const g=c.getContext('2d'),d=g.createImageData(C,R);
+ TT.own.forEach((v,i)=>{if(v<0)return;const k=TT_C[v];d.data[i*4]=k[0];d.data[i*4+1]=k[1];d.data[i*4+2]=k[2];d.data[i*4+3]=150});g.putImageData(d,0,0);TT.dirty=false;return TT.img=c};
+const ttDraw=()=>{const cv=document.getElementById('ttc');if(!cv||!TT.own)return;const W=cv.clientWidth;if(!W)return;const dpr=Math.min(2,devicePixelRatio||1),H=W*TT.H/TT.W;
+ if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+'px'}
+ const g=cv.getContext('2d'),u=W/TT.W;g.setTransform(dpr,0,0,dpr,0,0);g.imageSmoothingEnabled=true;g.drawImage(ttDirt(),0,0,W,H);
+ g.drawImage(ttLand(),0,0,W,H);g.setTransform(dpr*u,0,0,dpr*u,0,0);
+ const F=(w,s)=>`${w} ${s}px "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif`;
+ // 막대기로 그은 판 테두리
+ g.strokeStyle='rgba(70,42,18,.8)';g.lineWidth=.09;g.lineJoin='round';g.beginPath();g.moveTo(.12,.15);g.lineTo(9.86,.1);g.lineTo(9.9,11.86);g.lineTo(.1,11.9);g.closePath();g.stroke();
+ g.strokeStyle='rgba(245,225,190,.35)';g.lineWidth=.03;g.stroke();
+ // 처음 집 줄(반달)
+ TT_HOME.forEach((h,p)=>{g.strokeStyle=`rgba(${TT_C[p]},.9)`;g.lineWidth=.06;g.setLineDash([.15,.08]);g.beginPath();g.arc(h.x,h.y,TT.R,p?Math.PI/2:-Math.PI/2,p?Math.PI:0);g.stroke();g.setLineDash([])});
+ // 땅 이름표
+ const ct=[0,1].map(()=>({x:0,y:0,n:0})),C=ttCols();for(let i=0;i<TT.own.length;i+=3){const v=TT.own[i];if(v<0)continue;ct[v].x+=(i%C+.5)/TT.N;ct[v].y+=(Math.floor(i/C)+.5)/TT.N;ct[v].n++}
+ const k=ttCount();[0,1].forEach(p=>{const c=ct[p];if(!c.n)return;let x=c.x/c.n,y=c.y/c.n;x=Math.min(8.8,Math.max(1.2,x));y=Math.min(11.3,Math.max(.7,y));if(TT.stone&&Math.hypot(x-TT.stone.x,y-TT.stone.y)<1.1)y+=p?.9:-.9;
+  g.font=F('900',.42);g.textAlign='center';g.textBaseline='middle';g.lineWidth=.1;g.strokeStyle='rgba(255,255,255,.85)';const t=`${TT.nm[p]} ${ttPct(p?k.cpu:k.me)}%`;g.strokeText(t,x,y);g.fillStyle=`rgb(${TT_C[p]})`;g.fillText(t,x,y)});
+ // 이번에 넓힌 땅 반짝
+ if(TT.flash){g.fillStyle=`rgba(255,240,120,${TT.flash.a})`;g.beginPath();TT.flash.P.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();g.fill()}
+ // 돌이 지나온 길
+ if(TT.path.length&&TT.stone){g.strokeStyle='rgba(40,24,10,.75)';g.lineWidth=.06;g.setLineDash([.18,.12]);g.beginPath();TT.path.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.lineTo(TT.stone.x,TT.stone.y);g.stroke();g.setLineDash([]);
+  TT.path.slice(1).forEach(q=>{g.fillStyle='rgba(40,24,10,.6)';g.beginPath();g.arc(q.x,q.y,.08,0,7);g.fill()})}
+ // 조준: 당긴 줄과 날아갈 방향 화살표
+ if(TT.aim&&TT.stone){const s=TT.stone,dx=s.x-TT.aim.x,dy=s.y-TT.aim.y,L=Math.hypot(dx,dy),pw=Math.min(1,L/2.4),ux=dx/(L||1),uy=dy/(L||1),len=.6+pw*2.6;
+  g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=.05;g.beginPath();g.moveTo(s.x,s.y);g.lineTo(s.x-ux*Math.min(L,2.4),s.y-uy*Math.min(L,2.4));g.stroke();
+  const ex=s.x+ux*len,ey=s.y+uy*len;g.strokeStyle=`rgba(255,${220-pw*170|0},40,.95)`;g.lineWidth=.12;g.lineCap='round';g.beginPath();g.moveTo(s.x+ux*.35,s.y+uy*.35);g.lineTo(ex,ey);g.stroke();
+  g.fillStyle=g.strokeStyle;g.beginPath();g.moveTo(ex+ux*.3,ey+uy*.3);g.lineTo(ex-uy*.22,ey+ux*.22);g.lineTo(ex+uy*.22,ey-ux*.22);g.closePath();g.fill();
+  g.fillStyle='#fff';g.font=F('800',.32);g.textAlign='center';g.fillText(`힘 ${Math.round(pw*100)}`,s.x-ux*Math.min(L,2.4)-uy*.0,s.y-uy*Math.min(L,2.4)-.35)}
+ // 돌(납작한 조약돌)
+ if(TT.stone){const s=TT.stone;g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(s.x+.06,s.y+.09,.3,.2,0,0,7);g.fill();
+  const gr=g.createRadialGradient(s.x-.1,s.y-.1,.03,s.x,s.y,.32);gr.addColorStop(0,'#f2f2ee');gr.addColorStop(.55,'#a9aaa5');gr.addColorStop(1,'#6a6b67');g.fillStyle=gr;g.beginPath();g.ellipse(s.x,s.y,.3,.24,.3,0,7);g.fill();
+  g.strokeStyle=`rgb(${TT_C[TT.turn]})`;g.lineWidth=.06;g.stroke();
+  if(!TT.busy&&!TT.over&&TT.turn===0&&!TT.aim){const t=performance.now()/400;g.strokeStyle=`rgba(255,255,255,${.4+.3*Math.sin(t)})`;g.lineWidth=.04;g.beginPath();g.arc(s.x,s.y,.5+.06*Math.sin(t),0,7);g.stroke()}}};
+const ttLoop=()=>{if(!document.getElementById('ttc'))return;if(!TT.busy&&!TT.over&&TT.turn===0&&!TT.aim)ttDraw();TT.raf=setTimeout(()=>requestAnimationFrame(ttLoop),120)};
+const ttMoveAnim=(a,b,ms)=>new Promise(ok=>{const t0=performance.now();const st=now=>{const t=Math.min(1,(now-t0)/ms),e=1-(1-t)**3;TT.stone={x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e};ttDraw();
+ if(t<1&&document.getElementById('ttc'))requestAnimationFrame(st);else{TT.stone={...b};ok()}};requestAnimationFrame(st);setTimeout(()=>{TT.stone={...b};ok()},ms+1200)});
+const ttFlash=async P=>{TT.flash={P,a:.75};for(let i=0;i<10;i++){TT.flash.a=.75*(1-i/10);ttDraw();await gmWait(60)}TT.flash=null;ttDraw()};
+const ttInfo=()=>{const e=document.getElementById('ttpl');if(!e)return;const k=ttCount();
+ e.innerHTML=`<span style="color:rgb(${TT_C[0]})">● ${H(TT.nm[0])} <b>${ttPct(k.me)}%</b></span><span class="mut">${Math.min(TT.round,TT.rounds)}/${TT.rounds}판</span><span style="color:rgb(${TT_C[1]})">● ${H(TT.nm[1])} <b>${ttPct(k.cpu)}%</b></span>`;
+ const f=document.getElementById('ttf');if(f)f.innerHTML=[0,1,2].map(i=>`<i class="${i<TT.flick?'used':''}"></i>`).join('')};
+// 돌 한 번 튕기기. 손가락이라 조금씩 빗나감
+const ttGo=async(p,vx,vy)=>{TT.busy=true;ttBtn();gmUnpop();let L=Math.hypot(vx,vy);if(L>TT.MAX){vx*=TT.MAX/L;vy*=TT.MAX/L;L=TT.MAX}
+ const ang=Math.atan2(vy,vx)+(Math.random()-.5)*.09,d=L*(1+(Math.random()-.5)*.1),a={...TT.stone},b={x:a.x+Math.cos(ang)*d,y:a.y+Math.sin(ang)*d};
+ gmBeep(320,.06,'square',.05);await ttMoveAnim(a,b,380+d*90);gmBeep(180,.05,'triangle',.05);TT.flick++;ttInfo();
+ const at=ttOwn(b.x,b.y),who=p?'컴퓨터':'';
+ if(at===-2)return ttFail(p,'돌이 판 밖으로 나갔어요');
+ if(at===1-p)return ttFail(p,`${TT.nm[1-p]} 땅에 들어갔어요`);
+ if(at===p){if(TT.path.length>=3){const P=[...TT.path,b],n=ttFill(P,p,true);TT.last[p]={...b};
+   if(n){gmPop(`🎉 ${p?'컴퓨터가':'내'} 땅이 넓어졌어요!<br><b>+${Math.max(1,ttPct(n/TT.own.length))}%</b>`,p?'#2f6fd6':'#c97a00');[523,659,784].forEach((f,i)=>setTimeout(()=>gmBeep(f,.15,'triangle',.07),i*110));await ttFlash(P)}
+   else gmPop('집에 돌아왔지만 새로 넓힌 땅이 없어요','#666');return ttEnd(p,1100)}
+  TT.path=[{...b}];gmSay(`${who?'컴퓨터: ':''}벌써 집 안이에요. 여기서 다시 튕겨요 (${3-TT.flick}번 남음)`);if(TT.flick>=3)return ttFail(p,'세 번을 다 썼어요');TT.busy=false;ttBtn();return}
+ TT.path.push({...b});if(TT.flick>=3)return ttFail(p,'세 번 안에 집에 돌아오지 못했어요');
+ gmSay(`${who?'컴퓨터: ':''}${TT.flick}번 튕겼어요. ${3-TT.flick}번 안에 ${p?'파란':'빨간'} 땅으로 돌아와야 해요`);TT.busy=false;ttBtn()};
+const ttFail=async(p,why)=>{gmBeep(260,.35,'sawtooth',.04,110);gmPop(`😝 ${why}<br><b>이번 차례는 꽝!</b>`,'#7a4a1e');await gmWait(1200);TT.path=[];return ttEnd(p,200)};
+const ttEnd=async(p,ms)=>{await gmWait(ms);gmUnpop();if(p===1)TT.round++;const k=ttCount();
+ if(TT.round>TT.rounds||k.free<.03){TT.over=true;TT.busy=false;const w=k.me>k.cpu?0:k.cpu>k.me?1:-1;
+  gmPop(w===0?`🏆 내가 이겼어요!<br><b>${ttPct(k.me)}% 대 ${ttPct(k.cpu)}%</b>`:w===1?`😅 컴퓨터가 이겼어요<br><b>${ttPct(k.me)}% 대 ${ttPct(k.cpu)}%</b>`:`🤝 비겼어요!<br><b>${ttPct(k.me)}% 대 ${ttPct(k.cpu)}%</b>`,w===0?'#d98a00':'#555');
+  if(w===0)[523,659,784,1047].forEach((f,i)=>setTimeout(()=>gmBeep(f,.22,'triangle',.08),i*150));gmSay('아래 "새 판"을 눌러 다시 할 수 있어요');ttInfo();ttBtn();return}
+ TT.turn=1-p;ttStart(TT.turn);ttInfo();ttDraw();
+ if(TT.turn===1)return ttAI();TT.busy=false;gmSay('내 차례예요. 빨간 땅의 돌을 뒤로 당겼다 놓으세요');ttBtn()};
+// 컴퓨터: 여러 길을 시험해 보고 가장 넓게 따는 길을 고름 (손가락처럼 조금 빗나감)
+const ttPlan=p=>{const C=ttCols(),own=[],deep=[];for(let i=0;i<TT.own.length;i++){if(TT.own[i]!==p)continue;const c=i%C,r=Math.floor(i/C),x=(c+.5)/TT.N,y=(r+.5)/TT.N;
+  let b=false,dp=true;for(const[dc,dr]of[[1,0],[-1,0],[0,1],[0,-1]]){const v=TT.own[(r+dr)*C+c+dc];if(v!==p)b=true}
+  for(const[dc,dr]of[[4,0],[-4,0],[0,4],[0,-4],[3,3],[-3,-3],[3,-3],[-3,3]]){const cc=c+dc,rr=r+dr;if(cc<0||rr<0||cc>=C||rr>=ttRows()||TT.own[rr*C+cc]!==p){dp=false;break}}
+  if(b)own.push({x,y});if(dp)deep.push({x,y})}
+ if(!own.length||!deep.length)return null;let best=null;const R=()=>Math.random();
+ for(let s=0;s<22;s++){const st=own[R()*own.length|0],sx=st.x+(TT_ST[p].x-st.x)*.05,sy=st.y+(TT_ST[p].y-st.y)*.05;
+  for(let t=0;t<34;t++){const k=R()<.55?2:3,pts=[];let q={x:sx,y:sy},ok=true;
+   for(let j=0;j<k-1;j++){const a=R()*Math.PI*2,d=1.5+R()*(TT.MAX*.85-1.5),n={x:q.x+Math.cos(a)*d,y:q.y+Math.sin(a)*d};if(ttOwn(n.x,n.y)!==-1||n.x<.4||n.y<.4||n.x>TT.W-.4||n.y>TT.H-.4){ok=false;break}pts.push(n);q=n}
+   if(!ok)continue;const cand=[];for(let j=0;j<8;j++){const z=deep[R()*deep.length|0];if(Math.hypot(z.x-q.x,z.y-q.y)<TT.MAX*.85)cand.push(z)}if(!cand.length)continue;
+   const z=cand.sort((a,b)=>Math.hypot(a.x-q.x,a.y-q.y)-Math.hypot(b.x-q.x,b.y-q.y))[0];pts.push(z);
+   const g=ttFill([{x:sx,y:sy},...pts],p,false);if(!best||g>best.g)best={g,start:{x:sx,y:sy},pts}}}
+ return best};
+const ttAI=async()=>{TT.busy=true;ttBtn();gmSay('컴퓨터가 어디로 튕길지 생각해요…');await gmWait(700);const pl=ttPlan(1);
+ if(pl){TT.stone={...pl.start};TT.path=[{...pl.start}];ttDraw()}await gmWait(400);
+ const pts=pl?pl.pts:[{x:TT.stone.x-1.5,y:TT.stone.y+1.5}];
+ for(const q of pts){if(TT.turn!==1||TT.over)return;const s=TT.stone;TT.aim={x:s.x-(q.x-s.x)*.42,y:s.y-(q.y-s.y)*.42};ttDraw();await gmWait(550);TT.aim=null;
+  const t0=TT.flick;await ttGo(1,q.x-s.x,q.y-s.y);if(TT.turn!==1||TT.flick===t0)return;await gmWait(450)}};
+const ttBtn=()=>{const b=document.getElementById('ttn');if(b)b.hidden=!TT.over;const c=document.getElementById('ttc');if(c)c.style.cursor=TT.turn===0&&!TT.busy&&!TT.over?'grab':'default'};
+const ttView=()=>{if(!TT.own)ttNew();TT.nm[0]=gmMyName();
+ return `<div class="gmtop"><button class="sec" data-gm="list">← 골목놀이</button><button class="sec" data-gm="snd">${G.snd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>
+ <div class="ttbn"><span class="gmt"><em style="color:#7a4a1e">땅</em><em style="color:#e2252b">따</em><em style="color:#2f6fd6">먹</em><em style="color:#3d8b2f">기</em></span><small>돌 세 번 튕기기</small></div>
+ <div class="gmbw ttbw"><canvas id="ttc"></canvas><div id="gmp"${G.pop?` style="background:${G.pop.c}"`:' hidden'}>${G.pop?G.pop.t:''}</div></div>
+ <div class="gmpl" id="ttpl"></div>
+ <div class="ttbar"><span>남은 튕기기</span><span id="ttf" class="ttf"></span></div>
+ <p id="gms" class="ttmsg">${G.msg||''}</p>
+ <button class="sec" id="ttn" data-tt="new" style="width:100%;margin-top:6px"${TT.over?'':' hidden'}>🔄 새 판</button>
+ <p class="mut gmrule">하는 법: 내 땅 안의 돌을 손가락으로 <b>뒤로 당겼다 놓으면</b> 반대쪽으로 날아가요. 세 번 안에 내 땅으로 돌아오면 돌이 지나온 자리가 내 땅이 돼요. 판 밖이나 남의 땅에 멈추면 꽝! 첫 번째 튕기기 전에는 내 땅 안을 눌러 돌 자리를 옮길 수 있어요. ${TT.rounds}판 뒤에 땅이 넓은 사람이 이겨요.</p>`};
+const ttAfter=()=>{const cv=document.getElementById('ttc');if(!cv)return;ttDraw();ttInfo();ttBtn();clearTimeout(TT.raf);ttLoop();
+ const pt=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*TT.W,y:(e.clientY-r.top)/r.height*TT.H}};
+ cv.onpointerdown=e=>{if(TT.busy||TT.over||TT.turn!==0)return;const p=pt(e),s=TT.stone;
+  if(Math.hypot(p.x-s.x,p.y-s.y)<1.1){TT.aim=p;try{cv.setPointerCapture(e.pointerId)}catch(x){}ttDraw();e.preventDefault();return}
+  if(TT.flick===0&&ttOwn(p.x,p.y)===0){TT.stone=p;TT.path=[{...p}];gmBeep(400,.04,'triangle',.04);ttDraw()}
+  else if(TT.flick===0)gmSay('돌은 내 땅(빨간 곳) 안에만 놓을 수 있어요')};
+ cv.onpointermove=e=>{if(!TT.aim)return;TT.aim=pt(e);ttDraw();e.preventDefault()};
+ const up=e=>{if(!TT.aim)return;const p=pt(e),s=TT.stone;TT.aim=null;const dx=s.x-p.x,dy=s.y-p.y,L=Math.hypot(dx,dy);ttDraw();
+  if(L<.3){gmSay('조금 더 길게 당겼다 놓아 보세요');return}const pw=Math.min(1,L/2.4),d=.5+pw*(TT.MAX-.5);ttGo(0,dx/L*d,dy/L*d)};
+ cv.onpointerup=up;cv.onpointercancel=()=>{TT.aim=null;ttDraw()}};
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(t&&t.dataset.tt==='new'){ttNew();render()}});
+addEventListener('resize',()=>{const cv=document.getElementById('ttc');if(cv){cv.width=0;ttDraw()}});
 function render(){
  const m=$('#m'),u=unreadN();let h='';const ksc={};m.querySelectorAll('[data-ksc]').forEach(el=>{ksc[el.id]=el.scrollTop});const fis=['ef','pf','lf','xf','af','vf'].map(i=>document.getElementById(i)),keep={},op=[...m.querySelectorAll('details')].map(d=>d.open);m.querySelectorAll('[id]').forEach(el=>{if(el.type==='file')return;if('value'in el)keep[el.id]=el.type==='checkbox'?el.checked:el.value});if(S.noKeep){for(const k in keep)delete keep[k];fis.fill(null);S.noKeep=false}
  if(!S.ready&&!['c','n','e'].includes(S.tab)){m.innerHTML='<div class="card">불러오는 중…</div>';return}
@@ -1283,7 +1421,7 @@ function render(){
  for(const k in ksc){const el=document.getElementById(k);if(el)el.scrollTop=ksc[k]}
  m.querySelectorAll('details').forEach((d,i)=>{if(op[i])d.open=true});for(const k in keep){const el=document.getElementById(k);if(el){if(el.type==='checkbox')el.checked=keep[k];else el.value=keep[k]}}
  ['ef','_pf','lf','xf','af','vf'].forEach((i,k)=>{const nf=document.getElementById(i),f=fis[k];if(f&&nf&&f.files.length)nf.replaceWith(f)});
- chatUI();loadCimg();gmSub();if(S.tab==='g')gmAfter();
+ chatUI();loadCimg();{const nb=document.querySelector('nav [data-t="g"]');if(nb)nb.hidden=!gmAny()}gmSub();if(S.tab==='g')gmAfter();
 }
 document.addEventListener('click',async e=>{
  const bt=e.target.closest('[data-bt]');if(bt){const id=bt.dataset.bt,p=S.board.find(x=>x.id===id);S.openB[id]=!S.openB[id];if(S.openB[id]&&p&&!S.read.has(bk(p))){if(!S.admin)setDoc(doc(db,'board',id),{views:increment(1)},{merge:true}).catch(()=>{});S.read.add(bk(p));saveReads()}render();return}
@@ -1498,8 +1636,8 @@ const ensureLink=async force=>{ensureLink.code='';if(!S.me||!S.me.l4||!S.uid)ret
 const sub=(c,k,o,n)=>subs.push(onSnapshot(query(collection(db,c),orderBy(o,'desc'),...(n?[limit(n)]:[])),s=>{S[k]=s.docs.map(d=>({id:d.id,...d.data()}));S.ready=true;render();if(k==='notices')ping(false)},err=>{if(S.switching||!auth.currentUser)return;$('#m').innerHTML='<div class="card">데이터를 불러오지 못했어요: '+H(err.message)+'</div>'}));
 onAuthStateChanged(auth,u=>{
  if(!u){gOn=false;gUn=[];if(chatUn){chatUn();chatUn=null}S.chat=[];S.vis=false;cOn=false;dOn=false;fOn=false;S.sheet=null;S.sheetPrev=null;S.contacts={};S.switching=true;subs.splice(0).forEach(f=>f());subbed=false;if(keyUnsub){keyUnsub();keyUnsub=null}S.keys={};signInAnonymously(auth).catch(e=>{$('#m').innerHTML='<div class="card">접속 실패: '+H(e.message)+'</div>'});return}
- S.switching=false;S.uid=u.uid;recordVisit(u);pushSoon();S.admin=!u.isAnonymous;if(S.admin){S.vis=true;ensureGated()}else{const lost=()=>{S.vis=false;S.gFail=true;if(S.me){S.me=null;ls.s('me','null')}render()};if(!S.me)render();else{ensureLink(false).then(ok=>{if(ok)ensureGated();else if(ensureLink.code==='permission-denied')lost();else gateLater()});setTimeout(()=>{if(!S.admin&&!S.vis&&!S.gFail&&S.me){S.gWait=true;render()}},9000)}}if(S.admin&&!keyUnsub)keyUnsub=onSnapshot(collection(db,'memberKeys'),s=>{S.keys={};s.docs.forEach(d=>{S.keys[d.id]=d.data()});S.kready=true;bundleSoon();render()},()=>{});if(!S.admin){if(keyUnsub){keyUnsub();keyUnsub=null}S.keys={};}$('#who').textContent=S.admin?(isIdUser(u)?CLUB.staffRole+' · 아이디 '+idOf(u):'총괄 관리자 · '+(u.email||'')):'회원';if(S.admin){ensureDays();ensureFiles()}$('#lg').textContent=S.admin?'로그아웃':'관리자';
- if(!subbed){subbed=true;sub('notices','notices','createdAt');sub('board','board','createdAt');subs.push(onSnapshot(doc(db,'stats','total'),s=>{S.stats=s.exists()?s.data():null;render()},()=>{}));subs.push(onSnapshot(doc(db,'visitDays',ymd()),s=>{S.today=s.exists()?s.data():null;render()},()=>{}));subs.push(onSnapshot(doc(db,'settings','main'),s=>{const sv=s.exists()&&s.data().method;S.chatTheme=s.exists()&&s.data().chatTheme||'auto';S.method=S.admin?(sv||ls.g('method')||'cb'):(ls.g('method')||sv||'cb');render()},()=>{}));{let nfb=null;const nfall=()=>{if(!nfb)nfb=onSnapshot(collection(db,'names'),sn=>{S.names=sn.docs.map(d=>({id:d.id,name:d.data().name||''}));S.nready=true;if(S.admin)syncNames();render()},()=>{})};subs.push(onSnapshot(doc(db,'bundle','names'),s=>{const d=s.exists()&&s.data();if(d&&d.map){if(nfb){nfb();nfb=null}S.names=Object.entries(d.map).map(([id,name])=>({id,name:name||''}));S.nready=true;render()}else nfall()},nfall));subs.push(()=>{if(nfb){nfb();nfb=null}})}sub('events','events','createdAt')}
+ S.switching=false;S.uid=u.uid;recordVisit(u);pushSoon();S.admin=!u.isAnonymous;if(S.admin){S.vis=true;ensureGated()}else{const lost=()=>{S.vis=false;S.gFail=true;if(S.me){S.me=null;ls.s('me','null')}render()};if(!S.me)render();else{ensureLink(false).then(ok=>{if(ok)ensureGated();else if(ensureLink.code==='permission-denied')lost();else gateLater()});setTimeout(()=>{if(!S.admin&&!S.vis&&!S.gFail&&S.me){S.gWait=true;render()}},9000)}}if(S.admin&&!keyUnsub)keyUnsub=onSnapshot(collection(db,'memberKeys'),s=>{S.keys={};s.docs.forEach(d=>{S.keys[d.id]=d.data()});S.kready=true;bundleSoon();render()},()=>{});if(!S.admin){if(keyUnsub){keyUnsub();keyUnsub=null}S.keys={};}S.sup=!!(S.admin&&u&&!isIdUser(u));$('#who').textContent=S.admin?(isIdUser(u)?CLUB.staffRole+' · 아이디 '+idOf(u):'총괄 관리자 · '+(u.email||'')):'회원';if(S.admin){ensureDays();ensureFiles()}$('#lg').textContent=S.admin?'로그아웃':'관리자';
+ if(!subbed){subbed=true;sub('notices','notices','createdAt');sub('board','board','createdAt');subs.push(onSnapshot(doc(db,'stats','total'),s=>{S.stats=s.exists()?s.data():null;render()},()=>{}));subs.push(onSnapshot(doc(db,'visitDays',ymd()),s=>{S.today=s.exists()?s.data():null;render()},()=>{}));subs.push(onSnapshot(doc(db,'settings','main'),s=>{const sv=s.exists()&&s.data().method;S.chatTheme=s.exists()&&s.data().chatTheme||'auto';S.games=s.exists()&&s.data().games||null;S.method=S.admin?(sv||ls.g('method')||'cb'):(ls.g('method')||sv||'cb');render()},()=>{}));{let nfb=null;const nfall=()=>{if(!nfb)nfb=onSnapshot(collection(db,'names'),sn=>{S.names=sn.docs.map(d=>({id:d.id,name:d.data().name||''}));S.nready=true;if(S.admin)syncNames();render()},()=>{})};subs.push(onSnapshot(doc(db,'bundle','names'),s=>{const d=s.exists()&&s.data();if(d&&d.map){if(nfb){nfb();nfb=null}S.names=Object.entries(d.map).map(([id,name])=>({id,name:name||''}));S.nready=true;render()}else nfall()},nfall));subs.push(()=>{if(nfb){nfb();nfb=null}})}sub('events','events','createdAt')}
  render();
 });
 (()=>{const hs=history.state;if(hs&&hs.tab!==undefined){S.tab=hs.tab||'b';history.replaceState({tab:S.tab,album:null},'')}else{history.replaceState({root:1},'');history.pushState({tab:'b',album:null},'')}})();
