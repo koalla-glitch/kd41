@@ -40,8 +40,9 @@ const plain = d => ({ id: d.name.split('/').pop(), ...Object.fromEntries(Object.
     return out; };
   // 앱의 확인 표시와 같은 열쇠: 공지 id(+#수정번호), 알림장·애경사는 b:id(+#수정번호)
   const items = [
-    ...(await list('notices', ['title', 'createdAt', 'rev'])).map(n => ({ key: n.id + (n.rev ? '#' + n.rev : ''), title: n.title || '공지', at: n.createdAt || 0 })),
-    ...(await list('board', ['title', 'createdAt', 'rev'])).map(p => ({ key: 'b:' + p.id + (p.rev ? '#' + p.rev : ''), title: p.title || '알림장', at: p.createdAt || 0 })),
+    // '수정 내용을 회원에게 다시 알림'으로 수정번호(rev)가 오르면 열쇠가 바뀌어 다시 '확인 안 함'이 되고, 기준 시각은 수정한 때
+    ...(await list('notices', ['title', 'createdAt', 'updatedAt', 'rev'])).map(n => ({ key: n.id + (n.rev ? '#' + n.rev : ''), title: (n.rev ? '[수정] ' : '') + (n.title || '공지'), at: n.rev ? Math.max(n.createdAt || 0, n.updatedAt || 0) : (n.createdAt || 0) })),
+    ...(await list('board', ['title', 'createdAt', 'updatedAt', 'rev'])).map(p => ({ key: 'b:' + p.id + (p.rev ? '#' + p.rev : ''), title: (p.rev ? '[수정] ' : '') + (p.title || '알림장'), at: p.rev ? Math.max(p.createdAt || 0, p.updatedAt || 0) : (p.createdAt || 0) })),
   ].sort((a, b) => b.at - a.at);
   const subs = await list('push');
   const now = Date.now(); let sent = 0, skipped = 0, gone = 0;
