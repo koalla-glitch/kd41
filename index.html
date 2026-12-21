@@ -303,6 +303,13 @@ clip-path:polygon(0 3%,4% 1%,9% 2.5%,13% 0,20% 1.8%,27% .5%,31% 2.8%,36% 1%,44% 
 .caph{text-align:center;background:linear-gradient(160deg,#20384a,#2f5a6e);color:#f4f6f1;border:0;line-height:1.7}.capjar{font-size:54px;line-height:1.1}.capt{display:block;font-size:24px;margin:4px 0}.caph p{margin:6px 0}.capd{font-size:18px;margin-top:6px}.capd b{color:#ffd84a;font-size:24px}.capn{margin-top:4px;opacity:.9;font-size:14px}
 .capw textarea{width:100%;box-sizing:border-box;font-size:16px;line-height:1.6;padding:10px;border-radius:10px}.capl{border-top:1px dashed #0003;padding:10px 0 4px;margin-top:8px}.capm{font-size:13px;color:var(--mut);font-weight:700}.capl p{margin:6px 0;line-height:1.6;white-space:normal}
 .ab2qr summary{cursor:pointer;font-size:16px}
+.aerg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aert{padding:0;border:1px solid #0002;border-radius:10px;overflow:hidden;background:#222;color:#fff;text-align:left;display:block}.aert img{display:block;width:100%;aspect-ratio:1344/1084;object-fit:cover;filter:sepia(.25)}.aert span{display:block;padding:6px 8px;font-size:13.5px;line-height:1.3;background:#2b2b2b}.aert b{color:#ffd84a}
+#aer{position:fixed;inset:0;z-index:60;background:#111;display:flex;flex-direction:column;color:#fff}#aer[hidden]{display:none}
+.aert2{display:flex;gap:8px;padding:10px;padding-top:max(10px,env(safe-area-inset-top));background:#000}.aert2 select{flex:1;font-size:16px;padding:8px;border-radius:8px}.aerx{background:#444;color:#fff;padding:8px 12px;font-size:16px;white-space:nowrap}
+.aerv{position:relative;flex:1;overflow:hidden;touch-action:none;cursor:grab}#aerimg{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-select:none;filter:sepia(.2) contrast(1.05)}
+#aerpin{position:absolute;transform:translate(-50%,-100%);font-size:34px;line-height:1;pointer-events:none;text-align:center;filter:drop-shadow(0 2px 3px #000)}#aerpin small{display:block;font-size:12px;background:#d33;color:#fff;border-radius:6px;padding:1px 5px;margin-top:-4px;font-weight:700}
+.aerhint{text-align:center;font-size:14px;padding:6px;background:#000c;color:#ffd84a}
+.aerb{display:flex;gap:8px;padding:10px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:#000}.aerb button{flex:1;font-size:17px;padding:12px 4px}.aerb button:nth-child(-n+2){flex:0 0 56px;font-size:22px}.aerb button.on{background:#d33;color:#fff}
 </style></head><body>
 <style>
 @media(max-width:480px){header{column-gap:8px}#chb,#lg{padding:7px 10px;font-size:14px}}
@@ -503,7 +510,7 @@ details.thb .thg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 <header><img src="icon-192.png" alt="" data-club="short"><div><h1 data-club="name"></h1><small id="who">연결 중…</small></div><button data-th="1" class="sec" title="화면 모드" style="margin-left:auto;color:#ffc400;border-color:#ffc400;padding:6px 10px">🌓</button><button id="lg" class="sec" style="color:#ffc400;border-color:#ffc400">관리자</button><nav><button data-t="b" class="on">알림장</button><button data-t="c" data-club="tab"></button><button data-t="n">빛바랜 앨범</button><button data-t="k" id="chb">🖍️ 담벼락 낙서<small class="chs">(채팅방)</small><i id="chn" hidden></i></button><button data-t="g">🎲 추억의 골목놀이</button><button data-t="p">📷 지금 우리는…</button><button data-t="m" id="tm">친구들</button><button data-t="l">모임살림</button><button data-t="s" id="smsb" hidden title="회원에게 문자 보내기 (관리자만 보임)" style="white-space:nowrap">☎️ 공중전화</button></nav></header>
 <main id="m"></main>
 <div id="snow" aria-hidden="true"></div><div id="cbar" hidden><div class="in"><div id="emj" hidden></div><div id="cedit" hidden><span>✏️ 메시지 수정 중</span><button type="button" class="sec" id="cedx">취소</button></div><div id="cpm" hidden><button type="button" class="sec" id="cpcam"><b>📷</b>사진 찍기</button><button type="button" class="sec" id="cpgal"><b>🖼️</b>앨범에서 고르기</button><input type="file" id="ccam" accept="image/*" capture="environment" hidden><input type="file" id="cgal" accept="image/*" multiple hidden></div><div class="row"><button type="button" class="eb" id="cplus" title="사진 보내기" aria-label="사진 보내기">➕</button><button type="button" class="eb" id="ceb" title="이모티콘">😊</button><textarea id="ct" maxlength="500" rows="1" placeholder="친구들에게 한마디…"></textarea><button type="button" class="sb" id="csend" title="보내기">➤</button></div></div></div>
-<div id="ft" class="mut" style="text-align:center;font-size:11px;padding:8px">앱 버전 125 <button data-th="1" data-thl="1" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">화면 모드: 자동</button> <button id="dg" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">연결 점검</button></div>
+<div id="ft" class="mut" style="text-align:center;font-size:11px;padding:8px">앱 버전 126 <button data-th="1" data-thl="1" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">화면 모드: 자동</button> <button id="dg" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">연결 점검</button></div>
 <div id="toast" hidden></div><div id="civ" hidden><img alt="채팅 사진"><div class="bar"><a href="#" download>💾 저장</a><button type="button" id="civx">닫기</button></div></div><div id="cmenu" hidden><div class="in"></div></div>
 <div id="lgm" hidden><form id="lgf" autocomplete="on"><b>관리자 로그인</b><div class="row" style="margin:8px 0"><button type="button" data-lm="mail" class="sec" style="flex:1">총괄 관리자<br>(이메일)</button><button type="button" data-lm="id" class="sec" style="flex:1"><span data-club="staffRole"></span><br>(아이디)</button></div><input id="le" name="username" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="이메일" required><div style="position:relative"><input id="lp" name="password" type="password" autocomplete="current-password" placeholder="비밀번호" required style="padding-right:70px"><button type="button" id="lv" class="sec" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:4px 10px;font-size:12px">보기</button></div><div id="lerr" style="color:var(--red);font-size:13px;min-height:18px;margin:4px 0"></div><div class="row"><button type="submit">로그인</button><button type="button" id="lx" class="sec">취소</button></div><div id="lhint" class="mut" style="font-size:12px;line-height:1.5;margin-top:8px"></div><button type="button" id="lr" class="sec" style="width:100%;margin-top:10px;font-size:13px">처음이거나 비밀번호를 잊었어요 (재설정 메일 받기)</button></form></div>
 <div id="ov" hidden><div id="obar"><button type="button" id="ob1">← 돌아가기</button><button type="button" id="ob2">✕ 닫기</button></div><img alt=""><div id="oc"></div></div>
@@ -862,6 +869,50 @@ const mapCard=()=>{if(!(S.sup||gmShown('schoolmap')))return '';const [a,o]=SCH_L
 <p class="mut" style="font-size:12px;margin:8px 0 0">자료: 위키백과·나무위키(교동초등학교), 디지털청주문화대전</p>
 ${S.sup?`<button class="gmvis${gmShown('schoolmap')?'':' off'}" data-gmvis="schoolmap">${gmShown('schoolmap')?'👀 회원에게 보이는 중 · 누르면 숨겨요':'🙈 회원에게 숨김 · 누르면 보여요'}</button>`:''}</div>`};
 // ── 새 "교동41회는.." 구성: 그때·지금·앞으로·조직·회칙. 회원에게 보일지는 settings/main.games.about2 (총괄 관리자만 바꿈), 처음엔 숨김 ──
+// ── 하늘에서 본 우리 동네 (국토지리정보원 항공사진, 촬영 청주시): 손가락으로 크게 보고 옛날 우리 집에 📍 표시 (표시는 이 휴대폰에만 저장) ──
+// 회원에게 보일지는 settings/main.games.aerial (총괄 관리자만 바꿈), 처음엔 숨김
+const AER=[['a69_6','1969년 4월','수동 일대'],['a69_7','1969년 4월','수동 아래쪽'],['a69_8','1969년 4월','문화동 일대'],['a73_11','1973년 12월','수동 일대'],['a73_12','1973년 12월','수동 동쪽'],['a76_22','1976년 9월','우암산 쪽']],
+ AV={id:null,sc:1,tx:0,ty:0,W:1344,H:1084,pin:false,pt:new Map(),g:null};
+const aerOn=()=>!!(S.sup||gmShown('aerial'));
+const aerPins=()=>{try{return JSON.parse(ls.g('aerpins')||'{}')}catch(e){return {}}};
+const aerCard=()=>{if(!aerOn())return '';const P=aerPins();
+ return `<div class="card aerc"><b style="font-size:17px">🛩️ 하늘에서 본 우리 동네</b><p style="margin:6px 0 10px;line-height:1.65">우리가 학교 다니던 때 비행기에서 찍은 청주 사진이에요. 사진을 눌러 연 다음, <b>손가락 두 개로 벌리면</b> 크게 보여요. 옛날 우리 집을 찾으면 <b>📍 우리 집 표시</b>를 눌러 꽂아 두세요.</p>
+<div class="aerg">${AER.map(([k,y,a])=>`<button class="aert" data-aer="${k}"><img src="photos/aer/${k}_s.jpg" alt="${y} ${a} 항공사진" loading="lazy"><span><b>${y}</b> ${a}${P[k]?' 📍':''}</span></button>`).join('')}</div>
+<p class="mut" style="font-size:12.5px;margin:10px 0 0">출처: 국토지리정보원 항공사진 (촬영 청주시). 📍 표시는 내 휴대폰에만 저장돼요.</p>${S.sup?`<button class="gmvis${gmShown('aerial')?'':' off'}" data-gmvis="aerial" style="margin:10px 0 0">${gmShown('aerial')?'👀 회원에게 보이는 중 · 누르면 숨겨요':'🙈 회원에게 숨김(지금은 회장님만 보여요) · 누르면 보여요'}</button>`:''}</div>`};
+const aerEl=()=>{let o=$('#aer');if(o)return o;o=document.createElement('div');o.id='aer';o.hidden=true;
+ o.innerHTML=`<div class="aert2"><select id="aersel" aria-label="사진 고르기">${AER.map(([k,y,a])=>`<option value="${k}">${y} · ${a}</option>`).join('')}</select><button class="aerx" data-aerc="x" aria-label="닫기">✕ 닫기</button></div>
+<div class="aerv"><img id="aerimg" alt="항공사진" draggable="false"><div id="aerpin" hidden>📍<small>우리 집</small></div></div>
+<div class="aerhint" id="aerhint"></div>
+<div class="aerb"><button data-aerc="in" aria-label="크게">＋</button><button data-aerc="out" aria-label="작게">－</button><button data-aerc="pin" id="aerpb">📍 우리 집 표시</button><button data-aerc="del" id="aerdb" class="sec">지우기</button></div>`;
+ document.body.appendChild(o);const v=o.querySelector('.aerv');
+ o.querySelector('#aersel').addEventListener('change',e=>aerLoad(e.target.value));
+ o.addEventListener('click',e=>{const b=e.target.closest('[data-aerc]');if(!b)return;const k=b.dataset.aerc,r=v.getBoundingClientRect();
+  if(k==='x')history.back();else if(k==='in'||k==='out')aerZoom(k==='in'?1.6:1/1.6,r.width/2,r.height/2);
+  else if(k==='pin'){AV.pin=!AV.pin;aerUI()}else if(k==='del'){const P=aerPins();delete P[AV.id];ls.s('aerpins',JSON.stringify(P));AV.pin=false;aerUI();toast('표시를 지웠어요')}});
+ v.addEventListener('pointerdown',e=>{try{v.setPointerCapture(e.pointerId)}catch(_){}AV.pt.set(e.pointerId,{x:e.clientX,y:e.clientY});AV.g=aerG(v);AV.mv=0});
+ v.addEventListener('pointermove',e=>{if(!AV.pt.has(e.pointerId))return;AV.pt.set(e.pointerId,{x:e.clientX,y:e.clientY});const g0=AV.g,g=aerG(v);if(!g0)return;
+  AV.mv=Math.max(AV.mv,Math.hypot(g.x-g0.x,g.y-g0.y),Math.abs(g.d-g0.d));
+  if(g.n!==g0.n){AV.g=g;return}const sc=aerCl(g0.sc*(g0.n>1&&g0.d>0?g.d/g0.d:1)),px=(g0.x-g0.tx)/g0.sc,py=(g0.y-g0.ty)/g0.sc;AV.sc=sc;AV.tx=g.x-px*sc;AV.ty=g.y-py*sc;aerFix(v);aerDraw()});
+ const up=e=>{if(!AV.pt.has(e.pointerId))return;const one=AV.pt.size===1;AV.pt.delete(e.pointerId);
+  if(one&&AV.mv<8&&AV.pin){const r=v.getBoundingClientRect(),x=(e.clientX-r.left-AV.tx)/AV.sc/AV.W,y=(e.clientY-r.top-AV.ty)/AV.sc/AV.H;
+   if(x>=0&&x<=1&&y>=0&&y<=1){const P=aerPins();P[AV.id]=[+x.toFixed(4),+y.toFixed(4)];ls.s('aerpins',JSON.stringify(P));AV.pin=false;aerUI();toast('우리 집을 표시했어요 📍')}}
+  AV.g=AV.pt.size?aerG(v):null};
+ v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
+ v.addEventListener('wheel',e=>{e.preventDefault();const r=v.getBoundingClientRect();aerZoom(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+ addEventListener('resize',()=>{if(!o.hidden)aerFit()});return o};
+const aerG=v=>{const r=v.getBoundingClientRect(),a=[...AV.pt.values()],n=a.length;if(!n)return null;const x=a.reduce((s,p)=>s+p.x,0)/n-r.left,y=a.reduce((s,p)=>s+p.y,0)/n-r.top,d=n>1?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0;return {n,x,y,d,sc:AV.sc,tx:AV.tx,ty:AV.ty}};
+const aerMin=()=>{const v=$('#aer .aerv');return Math.min(v.clientWidth/AV.W,v.clientHeight/AV.H)};
+const aerCl=s=>Math.max(aerMin(),Math.min(aerMin()*10,s));
+const aerFix=v=>{const w=AV.W*AV.sc,h=AV.H*AV.sc,vw=v.clientWidth,vh=v.clientHeight;AV.tx=w<=vw?(vw-w)/2:Math.min(0,Math.max(vw-w,AV.tx));AV.ty=h<=vh?(vh-h)/2:Math.min(0,Math.max(vh-h,AV.ty))};
+const aerZoom=(f,cx,cy)=>{const sc=aerCl(AV.sc*f),px=(cx-AV.tx)/AV.sc,py=(cy-AV.ty)/AV.sc;AV.sc=sc;AV.tx=cx-px*sc;AV.ty=cy-py*sc;aerFix($('#aer .aerv'));aerDraw()};
+const aerFit=c=>{const v=$('#aer .aerv');AV.sc=c?Math.min(aerMin()*10,Math.max(v.clientWidth/AV.W,v.clientHeight/AV.H)):aerMin();AV.tx=(v.clientWidth-AV.W*AV.sc)/2;AV.ty=(v.clientHeight-AV.H*AV.sc)/2;aerFix(v);aerDraw()};
+const aerDraw=()=>{const im=$('#aerimg');im.style.transform=`translate(${AV.tx}px,${AV.ty}px) scale(${AV.sc})`;const p=aerPins()[AV.id],pe=$('#aerpin');pe.hidden=!p;if(p){pe.style.left=(AV.tx+p[0]*AV.W*AV.sc)+'px';pe.style.top=(AV.ty+p[1]*AV.H*AV.sc)+'px'}};
+const aerUI=()=>{const has=!!aerPins()[AV.id];$('#aerpb').textContent=AV.pin?'✋ 취소':has?'📍 다시 표시':'📍 우리 집 표시';$('#aerpb').classList.toggle('on',AV.pin);$('#aerdb').hidden=!has;
+ $('#aerhint').textContent=AV.pin?'👆 우리 집 자리를 손가락으로 톡 눌러 주세요':'손가락 두 개로 벌리면 크게, 한 손가락으로 끌면 옮겨져요';aerDraw()};
+const aerLoad=k=>{const im=$('#aerimg');AV.id=k;AV.pin=false;$('#aersel').value=k;im.onload=()=>{AV.W=im.naturalWidth;AV.H=im.naturalHeight;im.style.width=AV.W+'px';im.style.height=AV.H+'px';aerFit(1);aerUI()};im.src=`photos/aer/${k}.jpg`;aerUI()};
+const aerOpen=k=>{const o=aerEl();o.hidden=false;document.body.style.overflow='hidden';history.pushState({tab:S.tab,album:S.album||null,aer:1},'');aerLoad(k)};
+const aerClose=()=>{const o=$('#aer');if(!o||o.hidden)return false;o.hidden=true;document.body.style.overflow='';AV.pt.clear();if(S.tab==='c')render();return true};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-aer]');if(b)aerOpen(b.dataset.aer)});
 const IPAK=[[1,'ipak_1968_1.jpg'],[3,'ipak_1968_3.jpg'],[4,'ipak_1968_4.jpg'],[5,'ipak_1968_5.jpg']];
 // 예전 구성(소개 및 연혁)에도 입학식 사진 칸
 const ipCard=()=>{const open=S.admin||S.vis;return `<div class="card"><b style="font-size:17px">🎒 1968년 3월 5일, 우리들의 입학식</b>${open?`<p style="margin:6px 0 0;line-height:1.6">가슴에 이름표와 손수건을 달고 운동장에 섰던 날이에요. 사진을 누르면 크게 보여요.</p><div class="ipg">${IPAK.map(([c,f])=>`<figure class="schp schpw"><img src="photos/${f}" data-big="ip${c}" data-cap="68년도 청주교동국민학교 입학기념 1-${c} (1968. 3. 5.)" alt="1학년 ${c}반 입학 기념 사진" loading="lazy"><figcaption>1학년 ${c}반</figcaption></figure>`).join('')}</div><p class="mut" style="font-size:13px;margin:8px 0 0">다른 반 입학 사진이 있으면 사무국장님께 보내 주세요.</p>`:'<p class="mut" style="margin:6px 0 0">🔒 입학 기념 사진은 동창 전용이에요. 담벼락 낙서에서 본인 확인을 하면 볼 수 있어요.</p>'}</div>`};
@@ -880,7 +931,7 @@ ${yr('1968~1970','그 시절 우리 학교',`<div class="schw">${fig('school_196
 ${yr('1971','4학년 때 새로 바뀐 학교',`<p>우리가 4학년이 되던 무렵, 학교가 새 건물로 바뀌었어요.</p>${fig('school_1971.jpg','s71','4학년 무렵 새로 바뀐 우리 학교','새로 바뀐 우리 학교','schpw')}`)}
 ${yr('1974. 2.','교동 41회 졸업식','<p>6년을 함께한 친구들, 선생님과 헤어지던 날이에요.</p><button class="sec" data-go="n:g" style="width:100%">🎓 졸업앨범 보러 가기</button>')}
 ${yr('1995. 3.','학교가 용암동으로 옮겨 가다','<p>교동초등학교는 용암동으로 옮겨 가고, 우리가 다니던 옛 자리에는 지금 <b>충청북도자연과학교육원</b>이 있어요.</p>')}
-</div>${gyCard()}${mapCard()}`};
+</div>${aerCard()}${gyCard()}${mapCard()}`};
 // 지금: 소개 글과 동창회 발자취, QR
 const nowView=()=>{const P=ABOUT.paras,nl=s=>H(s).replace(/\n/g,'<br>'),HN=HIST.filter(h=>+h[0]>=1975),yrs=[...new Set(HN.map(h=>h[0]))];
  return `<div class="card intro"><div class="intro-band"><small>${H(ABOUT.title)}</small><h2>${nl(ABOUT.head)}</h2></div><div class="intro-body"><div style="text-align:center;margin:0 0 6px">${CLUB.values.map(w=>`<span class="intro-chip" style="background:${w[1]}">${w[0]}</span>`).join('')}</div>${P.slice(0,-1).map(p=>`<p>${nl(p)}</p>`).join('')}<div class="intro-q">${nl(P[P.length-1])}</div></div></div>
@@ -917,7 +968,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
    else{await updateDoc(doc(db,'capsule',S.capEdit.id),{text:tx,edited:Date.now()});S.capEdit=null;toast('편지를 고쳤어요')}
    S.capL=0;S.noKeep=true;render()}catch(err){t.disabled=false;alert('넣지 못했어요: '+(err.code==='permission-denied'?'본인 확인이 풀렸을 수 있어요. 다시 확인해 주세요.':(err.code||err.message)))}return}
  if(k==='del'){if(!confirm('이 편지를 타임캡슐에서 꺼내 버릴까요? 되돌릴 수 없어요.'))return;try{const b=writeBatch(db);b.delete(doc(db,'capsule',t.dataset.cid));b.update(doc(db,'meta','capsule'),{n:increment(-1)});await b.commit();toast('편지를 꺼냈어요');S.capL=0;render()}catch(err){alert('꺼내지 못했어요: '+(err.code||err.message))}}});
-const aboutView=()=>{const yrs=[...new Set(HIST.map(h=>h[0]))],P=ABOUT.paras,nl=s=>H(s).replace(/\n/g,'<br>');return `<div class="card intro"><div class="intro-band"><small>${H(ABOUT.title)}</small><h2>${nl(ABOUT.head)}</h2></div><div class="intro-body"><div style="text-align:center;margin:0 0 6px">${CLUB.values.map(w=>`<span class="intro-chip" style="background:${w[1]}">${w[0]}</span>`).join('')}</div>${P.slice(0,-1).map(p=>`<p>${nl(p)}</p>`).join('')}<div class="intro-q">${nl(P[P.length-1])}</div></div></div>${ipCard()}${schoolCard()}${mapCard()}${gyCard()}<div class="card"><b style="font-size:17px">📜 연혁</b><div class="hist">${yrs.map(y=>`<div class="hy"><div class="hd"></div><div class="hyr">${H(y)}<small>년</small></div>${HIST.filter(h=>h[0]===y).map(h=>`<div class="hi${h[2]?' f':/우승/.test(h[1])?' w':''}"><span class="hic">${h[3]?H(h[3]):h[2]?H(CLUB.emoji):'🏆'}</span><span>${H(h[1])}</span></div>`).join('')}</div>`).join('')}<div class="hy"><div class="hd" style="background:#aab2bd"></div><div class="hi m"><span class="hic">🥈</span><span>${H(HIST_MORE)}</span></div></div></div></div>`};
+const aboutView=()=>{const yrs=[...new Set(HIST.map(h=>h[0]))],P=ABOUT.paras,nl=s=>H(s).replace(/\n/g,'<br>');return `<div class="card intro"><div class="intro-band"><small>${H(ABOUT.title)}</small><h2>${nl(ABOUT.head)}</h2></div><div class="intro-body"><div style="text-align:center;margin:0 0 6px">${CLUB.values.map(w=>`<span class="intro-chip" style="background:${w[1]}">${w[0]}</span>`).join('')}</div>${P.slice(0,-1).map(p=>`<p>${nl(p)}</p>`).join('')}<div class="intro-q">${nl(P[P.length-1])}</div></div></div>${ipCard()}${schoolCard()}${aerCard()}${mapCard()}${gyCard()}<div class="card"><b style="font-size:17px">📜 연혁</b><div class="hist">${yrs.map(y=>`<div class="hy"><div class="hd"></div><div class="hyr">${H(y)}<small>년</small></div>${HIST.filter(h=>h[0]===y).map(h=>`<div class="hi${h[2]?' f':/우승/.test(h[1])?' w':''}"><span class="hic">${h[3]?H(h[3]):h[2]?H(CLUB.emoji):'🏆'}</span><span>${H(h[1])}</span></div>`).join('')}</div>`).join('')}<div class="hy"><div class="hd" style="background:#aab2bd"></div><div class="hi m"><span class="hic">🥈</span><span>${H(HIST_MORE)}</span></div></div></div></div>`};
 const shrinkURL=(u,mx=420,q=.65)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const r=Math.min(1,mx/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.width*r));c.height=Math.max(1,Math.round(i.height*r));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',q))};i.onerror=()=>no(new Error('사진을 읽지 못했어요'));i.src=u});
 const setAs=s=>{S.as=s;const e=$('#as');if(e)e.textContent=s};
 const setHH=()=>{const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.getBoundingClientRect().height+'px')};
@@ -1749,6 +1800,7 @@ onAuthStateChanged(auth,u=>{
 (()=>{const hs=history.state;if(hs&&hs.tab!==undefined){S.tab=hs.tab||'b';history.replaceState({tab:S.tab,album:null},'')}else{history.replaceState({root:1},'');history.pushState({tab:'b',album:null},'')}})();
 let lastBack=0;
 addEventListener('popstate',e=>{const s=e.state||{};
+ if(aerClose())return;
  if(!$('#civ').hidden){$('#civ').hidden=true;return}
  if(!$('#cmenu').hidden){$('#cmenu').hidden=true;return}
  if(!$('#ov').hidden){$('#ov').hidden=true;return}
