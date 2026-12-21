@@ -114,6 +114,13 @@ service cloud.firestore {
     }
     // 추억의 골목놀이: 지금 접속 중 표시(자기 것만 쓰기)와 친구 둘이 하는 놀이판(그 두 사람만 읽고 쓰기)
     // 타임캡슐 "10년 뒤 우리에게": 2036-03-05(입학 68주년)까지는 쓴 본인만 자기 편지를 봄. 그 뒤엔 본인 확인 회원 모두 봄
+    match /homes/{id} {
+      allow read: if isSuper() || (isMember() && id == myMember());
+      allow create, update: if isMember() && id == myMember() && request.resource.data.memberId == id
+        && request.resource.data.keys().hasOnly(['memberId', 'name', 'pins', 'at'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 20
+        && request.resource.data.pins is map && request.resource.data.pins.size() <= 10 && request.resource.data.at is number;
+      allow delete: if isSuper() || (isMember() && id == myMember()); }
     match /capsule/{id} {
       allow read: if isMember() && (resource.data.memberId == myMember() || request.time >= timestamp.date(2036, 3, 5));
       allow create: if isMember() && request.resource.data.uid == request.auth.uid && request.resource.data.memberId == myMember()
