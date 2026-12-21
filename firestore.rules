@@ -43,8 +43,8 @@ service cloud.firestore {
     // settings: 관리자가 씀. 단 골목놀이를 회원에게 보일지(games)는 이메일 총괄 관리자만
     function isSuper() { return request.auth != null && request.auth.token.get('email', '') == 'koalla1207@gmail.com'; }
     match /settings/{id}   { allow read: if request.auth != null;
-      allow create: if isAdmin() && (isSuper() || !('games' in request.resource.data));
-      allow update: if isAdmin() && (isSuper() || !request.resource.data.diff(resource.data).affectedKeys().hasAny(['games']));
+      allow create: if isAdmin() && (isSuper() || (!('games' in request.resource.data) && !('aerl' in request.resource.data)));
+      allow update: if isAdmin() && (isSuper() || !request.resource.data.diff(resource.data).affectedKeys().hasAny(['games', 'aerl']));
       allow delete: if isSuper() || (isAdmin() && id != 'main'); }
     match /board/{id} {
       allow read: if request.auth != null;
