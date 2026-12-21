@@ -124,6 +124,12 @@ main{max-width:1180px;margin:0 auto;padding:40px 18px 80px}
 @media (max-width:600px){.lb-nav{background:transparent;width:44px}}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.scatter figure{opacity:1;transform:rotate(var(--r))}}
+#lbDel{background:#b3261e;color:#fff;border:0;border-radius:999px;padding:10px 16px;font:700 15px var(--sans);margin-left:auto;margin-right:6px}
+.hid{max-width:1180px;margin:0 auto 40px;padding:14px 16px;background:#fff;border:2px dashed #b3261e;border-radius:12px}
+.hid summary{font-weight:700;cursor:pointer;color:#b3261e}
+.hid-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:12px}
+.hid-g div{text-align:center}.hid-g img{width:100%;aspect-ratio:1;object-fit:cover;opacity:.6;border-radius:6px}
+.hid-g button{margin-top:6px;width:100%;border:1.5px solid var(--board);background:none;border-radius:999px;padding:7px 4px;font-size:14px}
 footer{text-align:center;color:var(--ink-2);font-size:14px;padding:0 20px 40px}
 </style>
 </head>
@@ -136,7 +142,7 @@ footer{text-align:center;color:var(--ink-2);font-size:14px;padding:0 20px 40px}
 <div id="app"></div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
-  <div class="lb-top"><span id="lbCount"></span>
+  <div class="lb-top"><span id="lbCount"></span><button type="button" id="lbDel" hidden>🗑️ 이 사진 지우기</button>
     <button class="lb-x" id="lbClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="lb-stage" id="lbStage">
     <img id="lbImg" alt="">
@@ -146,6 +152,23 @@ footer{text-align:center;color:var(--ink-2);font-size:14px;padding:0 20px 40px}
   <button class="lb-nav lb-next" id="lbNext" aria-label="다음 사진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
 
+<script type="module">
+import {cfg} from './firebase-config.js';
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,updateDoc,arrayUnion,arrayRemove} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+window.__albSave=(id,f,del)=>updateDoc(doc(db,'settings','main'),{['ahide.'+id]:del?arrayUnion(f):arrayRemove(f)});
+let seen=false;
+onAuthStateChanged(auth,async u=>{
+  if(!u){signInAnonymously(auth).catch(()=>{});return}
+  if(seen&&u.isAnonymous)return; seen=true;
+  const sup=(u.email||'')==='koalla1207@gmail.com';
+  let h=null;
+  try{const s=await getDoc(doc(db,'settings','main'));h=s.exists()&&s.data().ahide||{};localStorage.setItem('ahide',JSON.stringify(h))}catch(e){}
+  if(window.__alb)window.__alb.set(h,sup);
+});
+</script>
 <script src="album-data.js?v=20261218d"></script>
 <script>
 (() => {
@@ -156,8 +179,13 @@ albums.forEach(a => {
   const n = {}; a.photos.forEach(p => { if (p.c) n[p.c] = (n[p.c]||0) + 1; });
   a.photos.forEach(p => { if (n[p.c] > 3) p.c = ''; });
 });
+albums.forEach(a => { a._all = a.photos.slice(); });
+let HIDE = {}, SUP = false, curYear = '';
+try { HIDE = JSON.parse(localStorage.getItem('ahide') || '{}') || {}; } catch (e) {}
+let total = 0;
+function applyHide(){ total = 0; albums.forEach(a => { const h = HIDE[a.id] || []; a.photos = a._all.filter(p => !h.includes(p.f)); total += a.photos.length; }); }
+applyHide();
 const byId = Object.fromEntries(albums.map(a => [a.id, a]));
-const total = albums.reduce((n,a) => n + a.photos.length, 0);
 const app = document.getElementById('app');
 const src = (a,p,thumb) => `photos/${a.id}/${thumb ? 't/' : ''}${p.f}`;
 // 사진마다 늘 같은 기울기 (새로고침해도 그대로)
@@ -206,7 +234,7 @@ function home(){
 let cur = null, list = [], shown = 0;
 function album(id, year){
   const a = byId[id]; if (!a) return home();
-  cur = a;
+  cur = a; curYear = year || '';
   const years = [...new Set(a.photos.map(p => p.d.slice(0,4)).filter(Boolean))].sort();
   list = year ? a.photos.filter(p => p.d.startsWith(year)) : a.photos;
   const nextA = albums[(albums.indexOf(a)+1) % albums.length];
@@ -227,8 +255,32 @@ function album(id, year){
   app.querySelectorAll('.years button').forEach(b => b.onclick = () => album(id, b.dataset.y));
   shown = 0; more();
   document.getElementById('more').onclick = more;
+  hidBox();
   if (!year) window.scrollTo(0, 0);
 }
+function hidBox(){
+  const old = document.getElementById('hid'); if (old) old.remove();
+  if (!SUP || !cur) return;
+  const h = (HIDE[cur.id] || []), L = cur._all.filter(p => h.includes(p.f));
+  if (!L.length) return;
+  document.getElementById('more').insertAdjacentHTML('afterend', `<details class="hid" id="hid"><summary>🗑️ 지운 사진 ${L.length}장 (회장님만 보여요)</summary><div class="hid-g">${L.map(p => `<div><img loading="lazy" src="${src(cur,p,true)}" alt=""><button type="button" data-f="${esc(p.f)}">되살리기</button></div>`).join('')}</div></details>`);
+  document.querySelectorAll('#hid button[data-f]').forEach(b => b.onclick = () => save(cur.id, b.dataset.f, false));
+}
+function rerender(){
+  if (!cur || !location.hash.replace(/^#\/?/, '') || location.hash === '#/lotto') { if (!lb.classList.contains('open')) home(); return; }
+  const y = window.scrollY, f = lb.classList.contains('open') && list[li] ? list[li].f : null;
+  album(cur.id, curYear || undefined); while (shown < list.length && document.body.scrollHeight < y + innerHeight * 2) more(); window.scrollTo(0, y);
+  if (lb.classList.contains('open')) { if (!list.length) closeLb(); else { const k = f ? list.findIndex(p => p.f === f) : -1; showLb(k >= 0 ? k : Math.min(li, list.length - 1)); } }
+}
+function save(id, f, del){
+  const prev = JSON.stringify(HIDE);
+  const h = new Set(HIDE[id] || []); del ? h.add(f) : h.delete(f); HIDE = {...HIDE, [id]: [...h]};
+  try { localStorage.setItem('ahide', JSON.stringify(HIDE)); } catch (e) {}
+  applyHide(); rerender();
+  if (!window.__albSave) { alert('아직 서버에 연결되지 않았어요. 잠시 뒤 다시 해 주세요.'); HIDE = JSON.parse(prev); applyHide(); rerender(); return; }
+  window.__albSave(id, f, del).catch(() => { alert('저장하지 못했어요. 이메일 관리자로 로그인했는지 확인해 주세요.'); HIDE = JSON.parse(prev); try { localStorage.setItem('ahide', prev); } catch (e) {} applyHide(); rerender(); });
+}
+window.__alb = { set(h, sup){ const a = JSON.stringify(HIDE); SUP = !!sup; if (h) HIDE = h; document.getElementById('lbDel').hidden = !SUP; applyHide(); if (a !== JSON.stringify(HIDE) || SUP) rerender(); } };
 function more(){
   const box = document.getElementById('prints');
   const step = 48, end = Math.min(list.length, shown + step);
@@ -265,6 +317,7 @@ function showLb(i){
 }
 function closeLb(){ lb.classList.remove('open'); document.body.style.overflow=''; lbImg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
 document.getElementById('lbClose').onclick = closeLb;
+document.getElementById('lbDel').onclick = () => { const p = list[li]; if (!p || !SUP) return; if (!confirm('이 사진을 지울까요?\n회원 모두에게 안 보이게 됩니다.\n(앨범 맨 아래 "지운 사진"에서 되살릴 수 있어요)')) return; save(cur.id, p.f, true); };
 document.getElementById('lbPrev').onclick = () => showLb(li-1);
 document.getElementById('lbNext').onclick = () => showLb(li+1);
 lbStage.addEventListener('click', e => { if (e.target === lbStage) closeLb(); });
