@@ -289,6 +289,14 @@ clip-path:polygon(0 3%,4% 1%,9% 2.5%,13% 0,20% 1.8%,27% .5%,31% 2.8%,36% 1%,44% 
 .ttbar{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--mut)}.ttf{display:inline-flex;gap:6px}.ttf i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f2f2ee,#8a8b87);border:1px solid #555}.ttf i.used{opacity:.2}
 .ttmsg{text-align:center;font-size:16px;line-height:1.5;min-height:48px;margin:6px 0}
 .ttcard{background:#e9c98f;margin-top:14px}.gmvis{display:block;width:100%;margin-top:6px;padding:10px;font-size:15px;border-radius:12px;border:2px dashed #1a1a1a;background:#fff;color:#1a1a1a;font-weight:700;cursor:pointer}.gmvis.off{background:#eee;color:#777}
+.mbcard{background:#d8a866;margin-top:14px}.qzcard{background:#bfe0c4;margin-top:14px}.mbcard .gmgo{margin:4px}
+.mbw{border-top:3px solid #1a1a1a;border-radius:12px;background:#be8e52;aspect-ratio:600/760}#mbc{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.mbpl{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 8px;font-size:15px;font-weight:700}.mbpl span{flex:1;text-align:center;padding:8px 4px;border-radius:10px;border:3px solid transparent;background:var(--card);color:var(--tx)}.mbpl span.on{border-color:var(--c)}.mbpl span b{font-size:18px}.mbpl i{font-style:normal;font-size:13px;color:var(--mut);text-align:center;flex:0 0 64px;line-height:1.3}
+.qzh{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;color:var(--mut)}.qzh b{color:var(--tx);font-size:17px}.qzh b.hot{color:var(--red)}.qzp{height:8px;border-radius:9px;background:var(--bd);overflow:hidden;margin:8px 0 14px}.qzp i{display:block;height:100%;background:var(--grn)}
+.qzc{display:inline-block;font-size:14px;font-weight:700;padding:4px 12px;border-radius:99px;background:#ffd84a;color:#1a1a1a}.qzq{font-size:21px;font-weight:800;line-height:1.5;margin:10px 0 16px;word-break:keep-all}
+.qza{display:grid;gap:10px}#m .qza button{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin:0;padding:10px 14px;text-align:left;font-size:19px;font-weight:700;line-height:1.35;background:var(--card);color:var(--tx);border:2px solid var(--bd);border-radius:14px;opacity:1}.qza i{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16px;background:var(--bd);color:var(--tx)}#m .qza button.ok{border-color:#1b8a5a;background:#e4f5ea;color:#123d27}.qza .ok i{background:#1b8a5a;color:#fff}#m .qza button.no{border-color:#c4553a;background:#fdeae3;color:#5e2415}.qza .no i{background:#c4553a;color:#fff}#m .qza button.dim{opacity:.6}
+.qzf{margin:14px 0 12px;padding:14px;border-radius:14px;font-size:17px;line-height:1.55;word-break:keep-all}.qzf p{margin:4px 0 0}.qzf.ok{background:#e4f5ea;color:#123d27}.qzf.no{background:#fdeae3;color:#5e2415}
+.qzr{text-align:center}.qzm{font-size:56px;line-height:1.2}.qzs{font-size:44px;font-weight:900}.qzr p{font-size:17px;margin:6px 0 12px}.qzw{padding:12px 0;border-top:1px solid var(--bd);margin-top:10px;word-break:keep-all}.qzw p{margin:0 0 4px;font-size:16px;line-height:1.5}.qzw b{font-size:18px;color:var(--grn)}.qzw small{display:block;font-size:14px;color:var(--mut);line-height:1.5}
 .gmnone{text-align:center;padding:30px 10px;color:var(--mut);line-height:1.6}
 .gmlv{background:var(--card,#fff);border:1px solid #0002;border-radius:12px;padding:8px 10px;margin:0 0 8px;text-align:center}.gmlvb{display:flex;align-items:center;justify-content:center;gap:6px}.gmlvb span{font-weight:800;margin-right:4px}.gmlvb button{width:40px;height:40px;padding:0;border-radius:50%;font-size:17px;font-weight:800;background:#fff;color:#1a1a1a;border:2px solid #1a1a1a}.gmlvb button.on{background:#ffd84a;box-shadow:0 0 0 3px #1a1a1a33}.gmlv small{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:var(--mut)}
 .gmsoonh{text-align:center;font-weight:800;margin:18px 0 0;font-size:16px}.gmsoon span{background:#fffdf3}.gmsoon i{display:block;font-style:normal;font-size:28px;line-height:1.2;margin-bottom:2px}.gmsoon span{color:#666}.gmsoon em{display:inline-block;margin-top:6px;font-style:normal;font-size:12px;font-weight:800;color:#b3261e;border:1.5px solid #b3261e;border-radius:99px;padding:1px 8px}
@@ -511,7 +519,7 @@ details.thb .thg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 <header><img src="icon-192.png" alt="" data-club="short"><div><h1 data-club="name"></h1><small id="who">연결 중…</small></div><button data-th="1" class="sec" title="화면 모드" style="margin-left:auto;color:#ffc400;border-color:#ffc400;padding:6px 10px">🌓</button><button id="lg" class="sec" style="color:#ffc400;border-color:#ffc400">관리자</button><nav><button data-t="b" class="on">알림장</button><button data-t="c" data-club="tab"></button><button data-t="n">빛바랜 앨범</button><button data-t="k" id="chb">🖍️ 담벼락 낙서<small class="chs">(채팅방)</small><i id="chn" hidden></i></button><button data-t="g">🎲 추억의 골목놀이</button><button data-t="p">📷 지금 우리는…</button><button data-t="m" id="tm">친구들</button><button data-t="l">모임살림</button><button data-t="s" id="smsb" hidden title="회원에게 문자 보내기 (관리자만 보임)" style="white-space:nowrap">☎️ 공중전화</button></nav></header>
 <main id="m"></main>
 <div id="snow" aria-hidden="true"></div><div id="cbar" hidden><div class="in"><div id="emj" hidden></div><div id="cedit" hidden><span>✏️ 메시지 수정 중</span><button type="button" class="sec" id="cedx">취소</button></div><div id="cpm" hidden><button type="button" class="sec" id="cpcam"><b>📷</b>사진 찍기</button><button type="button" class="sec" id="cpgal"><b>🖼️</b>앨범에서 고르기</button><input type="file" id="ccam" accept="image/*" capture="environment" hidden><input type="file" id="cgal" accept="image/*" multiple hidden></div><div class="row"><button type="button" class="eb" id="cplus" title="사진 보내기" aria-label="사진 보내기">➕</button><button type="button" class="eb" id="ceb" title="이모티콘">😊</button><textarea id="ct" maxlength="500" rows="1" placeholder="친구들에게 한마디…"></textarea><button type="button" class="sb" id="csend" title="보내기">➤</button></div></div></div>
-<div id="ft" class="mut" style="text-align:center;font-size:11px;padding:8px">앱 버전 131 <button data-th="1" data-thl="1" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">화면 모드: 자동</button> <button id="dg" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">연결 점검</button></div>
+<div id="ft" class="mut" style="text-align:center;font-size:11px;padding:8px">앱 버전 132 <button data-th="1" data-thl="1" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">화면 모드: 자동</button> <button id="dg" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">연결 점검</button></div>
 <div id="toast" hidden></div><div id="civ" hidden><img alt="채팅 사진"><div class="bar"><a href="#" download>💾 저장</a><button type="button" id="civx">닫기</button></div></div><div id="cmenu" hidden><div class="in"></div></div>
 <div id="lgm" hidden><form id="lgf" autocomplete="on"><b>관리자 로그인</b><div class="row" style="margin:8px 0"><button type="button" data-lm="mail" class="sec" style="flex:1">총괄 관리자<br>(이메일)</button><button type="button" data-lm="id" class="sec" style="flex:1"><span data-club="staffRole"></span><br>(아이디)</button></div><input id="le" name="username" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="이메일" required><div style="position:relative"><input id="lp" name="password" type="password" autocomplete="current-password" placeholder="비밀번호" required style="padding-right:70px"><button type="button" id="lv" class="sec" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:4px 10px;font-size:12px">보기</button></div><div id="lerr" style="color:var(--red);font-size:13px;min-height:18px;margin:4px 0"></div><div class="row"><button type="submit">로그인</button><button type="button" id="lx" class="sec">취소</button></div><div id="lhint" class="mut" style="font-size:12px;line-height:1.5;margin-top:8px"></div><button type="button" id="lr" class="sec" style="width:100%;margin-top:10px;font-size:13px">처음이거나 비밀번호를 잊었어요 (재설정 메일 받기)</button></form></div>
 <div id="ov" hidden><div id="obar"><button type="button" id="ob1">← 돌아가기</button><button type="button" id="ob2">✕ 닫기</button></div><img alt=""><div id="oc"></div></div>
@@ -1258,12 +1266,12 @@ document.addEventListener('keydown',e=>{if(e.target.id!=='ct'||e.key!=='Enter'||
 document.addEventListener('input',e=>{if(e.target.id==='ct'){const t=e.target;t.style.height='42px';t.style.height=Math.min(120,t.scrollHeight)+'px';padC()}});
 // ── 추억의 골목놀이: 뱀주사위놀이. 컴퓨터 짝꿍과, 또는 지금 접속한 친구와 둘이서. 판 그림과 칸 내용은 이 앱을 위해 새로 만든 것 ──
 // 놀이마다 회원에게 보일지는 settings/main.games 에서 이메일 관리자만 정함. 새 놀이는 처음엔 숨김
-const GM_GAMES=[['snake','뱀주사위놀이'],['tt','땅따먹기']],GM_DEF={snake:true};
+const GM_GAMES=[['snake','뱀주사위놀이'],['tt','땅따먹기'],['marble','구슬치기'],['quiz','추억의 퀴즈']],GM_DEF={snake:true};
 // 골목놀이 전체 목록(만든 것 + 만들 것). 회원에게 안 열린 것은 "곧 나와요"로 보임
-const GM_ALL=[['snake','뱀주사위놀이','🐍','사다리 타고 100번까지'],['tt','땅따먹기','🪨','돌 튕겨 내 땅 넓히기'],['ttakji','딱지치기','🃏','딱지 쳐서 뒤집기'],['marble','구슬(다마)치기','🔵','구슬 맞히고 구멍 넣기'],['yut','윷놀이','🎋','윷 던져 말 넷 먼저 나기'],['omok','오목','⚫','다섯 알 먼저 잇기'],['gonu','고누','🔲','땅바닥 말판 놀이'],['gonggi','공기놀이','✊','다섯 알 꺾기까지']];
+const GM_ALL=[['snake','뱀주사위놀이','🐍','사다리 타고 100번까지'],['tt','땅따먹기','🪨','돌 튕겨 내 땅 넓히기'],['ttakji','딱지치기','🃏','딱지 쳐서 뒤집기'],['marble','구슬(다마)치기','🔵','세모 금 밖으로 쳐내기'],['quiz','추억의 퀴즈','✏️','그때 그 시절 알아맞히기'],['yut','윷놀이','🎋','윷 던져 말 넷 먼저 나기'],['omok','오목','⚫','다섯 알 먼저 잇기'],['gonu','고누','🔲','땅바닥 말판 놀이'],['gonggi','공기놀이','✊','다섯 알 꺾기까지']];
 const gmShown=k=>(S.games||GM_DEF)[k]===true,gmOn=k=>!!(S.sup||gmShown(k)),gmAny=()=>GM_GAMES.some(([k])=>gmOn(k));
 // 놀이 단계: 1 아주 쉬움 ~ 5 아주 어려움. 휴대폰마다 기억하고 처음에는 1단계
-const GM_LV=['아주 쉬움','쉬움','보통','어려움','아주 어려움'],GM_LVH={snake:['뱀을 잘 피하고 사다리를 잘 타요','뱀을 가끔 피해요','주사위가 공평해요','컴퓨터가 뱀을 가끔 피해요','컴퓨터가 뱀을 잘 피해요'],tt:['돌이 멈출 곳을 미리 보여 주고, 컴퓨터가 서툴러요','돌이 멈출 곳을 보여 주고, 컴퓨터가 조금 서툴러요','컴퓨터가 보통이에요','컴퓨터가 잘해요','컴퓨터가 아주 잘하고, 내 손이 조금 더 흔들려요']};
+const GM_LV=['아주 쉬움','쉬움','보통','어려움','아주 어려움'],GM_LVH={snake:['뱀을 잘 피하고 사다리를 잘 타요','뱀을 가끔 피해요','주사위가 공평해요','컴퓨터가 뱀을 가끔 피해요','컴퓨터가 뱀을 잘 피해요'],tt:['돌이 멈출 곳을 미리 보여 주고, 컴퓨터가 서툴러요','돌이 멈출 곳을 보여 주고, 컴퓨터가 조금 서툴러요','컴퓨터가 보통이에요','컴퓨터가 잘해요','컴퓨터가 아주 잘하고, 내 손이 조금 더 흔들려요'],marble:['구슬이 굴러갈 길과 맞은 구슬이 튈 쪽까지 보여 주고, 컴퓨터가 서툴러요','구슬이 굴러갈 길을 보여 주고, 컴퓨터가 조금 서툴러요','길을 절반 넘게 보여 줘요. 컴퓨터는 보통이에요','길을 조금만 보여 주고, 컴퓨터가 잘해요','길이 거의 안 보이고 손도 흔들려요. 컴퓨터가 아주 잘해요'],quiz:['쉬운 문제, 보기 2개 중에 골라요','쉬운 문제와 보통 문제, 보기 3개','골고루 나오고, 보기 4개','조금 어려운 문제, 한 문제에 30초','어려운 문제가 많고, 한 문제에 15초']};
 const gmLv=k=>{const v=+ls.g('gmlv_'+k);return v>=1&&v<=5?v:1};
 const gmLvHtml=k=>{const v=gmLv(k);return `<div class="gmlv" data-k="${k}"><div class="gmlvb"><span>단계</span>${[1,2,3,4,5].map(i=>`<button class="${i===v?'on':''}" data-gmlv="${k}:${i}">${i}</button>`).join('')}</div><small><b>${v}단계 ${GM_LV[v-1]}</b> · ${GM_LVH[k][v-1]}</small></div>`};
 const GM_L={3:[22,'할머니 심부름을 잘했어요'],8:[30,'숙제를 다 했어요'],20:[41,'운동회 달리기 1등!'],28:[55,'받아쓰기 100점!'],36:[57,'청소 당번을 열심히 했어요'],51:[72,'반장 선거에 당선!'],63:[84,'소풍날 보물찾기 성공!'],71:[92,'개근상을 받았어요']};
@@ -1401,7 +1409,7 @@ const gmNetRoll=async()=>{const r=G.net;if(!r||G.busy||G.turn!==G.me||G.win>=0)r
  try{await updateDoc(doc(db,'gm',r.id),{mv:{p:G.me,d,from},pos,turn,win,seq:(G.seq||0)+1,at:Date.now()})}catch(e){G.busy=false;gmBtn();alert('주사위를 보내지 못했어요. 인터넷 연결을 확인해 주세요.')}};
 const gmLeave=()=>{if(G.net){const id=G.net.id;if(G.net.state!=='end')updateDoc(doc(db,'gm',id),{state:'end',left:G.me,at:Date.now()}).catch(()=>{});setTimeout(()=>deleteDoc(doc(db,'gm',id)).catch(()=>{}),3000)}
  if(G.on.room){G.on.room();G.on.room=null}G.net=null;G.wait=null;G.me=0;Object.assign(G,{pos:[0,0],tp:[null,null],turn:0,busy:false,win:-1,pop:null,seq:0,msg:''});G.nm=[gmMyName(),'컴퓨터']};
-const gmView=()=>{if(G.open==='tt'&&gmOn('tt'))return ttView();if(G.open&&(G.open==='tt'||(!gmOn('snake')&&!G.net)))G.open=false;
+const gmView=()=>{if(G.open==='tt'&&gmOn('tt'))return ttView();if(G.open==='marble'&&gmOn('marble'))return mbView();if(G.open==='quiz'&&gmOn('quiz'))return qzView();if(G.open&&(G.open!==true||(!gmOn('snake')&&!G.net)))G.open=false;
  if(!G.open)return `<div class="gmh"><b>🏘️ 추억의 골목놀이</b><p>어릴 적 골목길에서 하던 놀이를 휴대폰으로 다시 해 봐요.</p>${S.sup?'<p class="mut" style="font-size:13px">🔑 총괄 관리자에게는 숨긴 놀이도 보여요. 아래 단추로 회원에게 보일지 정하세요.</p>':''}</div>
  ${gmAny()?'':'<p class="gmnone">아직 열린 놀이는 없어요.<br>아래 놀이들이 하나씩 열릴 거예요!</p>'}
  ${gmOn('snake')?`<div class="gmcard"><span class="gmt"><em style="color:#e2252b">뱀</em><em style="color:#2e8b2e">주</em><em style="color:#1f6fd0">사</em><em style="color:#e07a00">위</em><em style="color:#8a3fb5">놀이</em></span><span class="gmsub">뱀에 물리면 내려가고, 사다리를 타면 올라가요</span>
@@ -1409,6 +1417,10 @@ const gmView=()=>{if(G.open==='tt'&&gmOn('tt'))return ttView();if(G.open&&(G.ope
  <div class="gmfr"><b>👫 지금 접속한 친구와 한 판</b><div id="gmfr">${gmFrHtml()}</div></div></div>${S.sup?`<button class="gmvis${gmShown('snake')?'':' off'}" data-gmvis="snake">${gmShown('snake')?'👀 회원에게 보이는 중 · 누르면 숨겨요':'🙈 회원에게 숨김 · 누르면 보여요'}</button>`:''}`:''}
  ${gmOn('tt')?`<div class="gmcard ttcard"><span class="gmt"><em style="color:#7a4a1e">땅</em><em style="color:#e2252b">따</em><em style="color:#2f6fd6">먹</em><em style="color:#3d8b2f">기</em></span><span class="gmsub">돌을 세 번 튕겨 집으로 돌아오면 그만큼 내 땅!</span>
  <button class="gmgo" data-gm="tt">🤖 컴퓨터와 한 판</button></div>${S.sup?`<button class="gmvis${gmShown('tt')?'':' off'}" data-gmvis="tt">${gmShown('tt')?'👀 회원에게 보이는 중 · 누르면 숨겨요':'🙈 회원에게 숨김 · 누르면 보여요'}</button>`:''}`:''}
+ ${gmOn('marble')?`<div class="gmcard mbcard"><span class="gmt"><em style="color:#0288d1">구</em><em style="color:#e2252b">슬</em><em style="color:#fdd835">치</em><em style="color:#3d8b2f">기</em></span><span class="gmsub">왕구슬로 쳐서 세모 금 밖으로 내보내면 내 차지!</span>
+ <button class="gmgo" data-gm="marble">🤖 컴퓨터와 한 판</button><button class="gmgo" data-gm="marble2">👫 한 휴대폰으로 둘이서</button></div>${S.sup?`<button class="gmvis${gmShown('marble')?'':' off'}" data-gmvis="marble">${gmShown('marble')?'👀 회원에게 보이는 중 · 누르면 숨겨요':'🙈 회원에게 숨김 · 누르면 보여요'}</button>`:''}`:''}
+ ${gmOn('quiz')?`<div class="gmcard qzcard"><span class="gmt"><em style="color:#e07a00">추</em><em style="color:#e2252b">억</em><em style="color:#2f6fd6">퀴</em><em style="color:#3d8b2f">즈</em></span><span class="gmsub">그때 그 시절, 얼마나 기억나세요? 열 문제!</span>
+ <button class="gmgo" data-gm="quiz">✏️ 문제 풀기</button></div>${S.sup?`<button class="gmvis${gmShown('quiz')?'':' off'}" data-gmvis="quiz">${gmShown('quiz')?'👀 회원에게 보이는 중 · 누르면 숨겨요':'🙈 회원에게 숨김 · 누르면 보여요'}</button>`:''}`:''}
  ${GM_ALL.some(([k])=>!gmOn(k))?`<p class="gmsoonh">🚧 곧 나와요</p><div class="gmsoon">${GM_ALL.filter(([k])=>!gmOn(k)).map(([k,n,ic,ds])=>`<span><i>${ic}</i>${n}<small>${ds}</small><em>곧 나와요</em></span>`).join('')}</div>`:''}`;
  if(!G.net)G.nm=[gmMyName(),'컴퓨터'];if(!G.msg)G.msg=G.net?(G.turn===G.me?'내 차례예요. 주사위를 던지세요!':`${G.nm[G.turn]}님 차례예요`):'내 차례예요. 주사위를 던지세요!';
  return `<div class="gmtop"><button class="sec" data-gm="list">← ${G.net?'그만하고 나가기':'골목놀이'}</button><button class="sec" data-gm="snd">${G.snd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>
@@ -1420,11 +1432,15 @@ const gmView=()=>{if(G.open==='tt'&&gmOn('tt'))return ttView();if(G.open&&(G.ope
  <button class="sec" id="gmn" data-gm="new" style="width:100%;margin-top:8px"${G.win>=0?'':' hidden'}>🔄 새 판</button>
  <p class="mut gmrule">규칙: 6이 나오면 한 번 더 던져요. 100번을 넘으면 넘은 만큼 뒤로 돌아와요.</p>`};
 const gmPl=()=>{const pl=document.querySelector('.gmpl');if(pl)pl.innerHTML=[0,1].map(p=>`<span style="color:${GM_PC[p]}">● ${H(G.nm[p])} <b>${G.pos[p]||'출발'}</b></span>`).join('')};
-const gmAfter=()=>{if(G.open==='tt'){ttAfter();return}gmDraw();gmBtn();gmPl()};
+const gmAfter=()=>{if(G.open==='tt'){ttAfter();return}if(G.open==='marble'){mbAfter();return}if(G.open==='quiz')return;gmDraw();gmBtn();gmPl()};
 const gmClick=async t=>{const k=t.dataset.gm;
  if(k==='snake'){gmLeave();G.open=true;render();scrollTo(0,0)}
  else if(k==='tt'){gmLeave();G.open='tt';ttNew();render();scrollTo(0,0)}
- else if(k==='list'){if(G.net&&G.net.state==='play'&&G.win<0&&!confirm('친구와 하던 판을 그만할까요?'))return;gmLeave();G.open=false;render();scrollTo(0,0)}
+ else if(k==='marble'||k==='marble2'){gmLeave();G.open='marble';mbNew(k==='marble2');render();scrollTo(0,0)}
+ else if(k==='mbnew'){mbNew(MB.two);render()}
+ else if(k==='quiz'||k==='qznew'){gmLeave();G.open='quiz';qzNew();render();scrollTo(0,0)}
+ else if(k==='qznext')qzNext();
+ else if(k==='list'){MB.tok++;if(G.net&&G.net.state==='play'&&G.win<0&&!confirm('친구와 하던 판을 그만할까요?'))return;gmLeave();G.open=false;render();scrollTo(0,0)}
  else if(k==='snd'){G.snd=!G.snd;t.textContent=G.snd?'🔊 소리 켬':'🔇 소리 끔'}
  else if(k==='new')gmReset();
  else if(k==='cancel'){const w=G.wait;G.wait=null;if(G.on.room){G.on.room();G.on.room=null}if(w)deleteDoc(doc(db,'gm',w.id)).catch(()=>{});gmFr()}};
@@ -1433,7 +1449,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  else if(t.dataset.gma){const id=t.dataset.gma;const r=(G.inv||[]).find(x=>x.id===id);G.inv=[];gmInvBar();gmLeave();
   const nm=r&&r.names?[r.names[0],myChatName()]:null;updateDoc(doc(db,'gm',id),{state:'play',...(nm?{names:nm}:{}),at:Date.now()}).then(()=>gmWatch(id,1)).catch(()=>toast('초대가 끝났어요'))}
  else if(t.dataset.gmvis){if(!S.sup)return;const k=t.dataset.gmvis,cur={...GM_DEF,...(S.games||{})};cur[k]=!cur[k];const pv=S.games;S.games=cur;render();setDoc(doc(db,'settings','main'),{games:cur},{merge:true}).then(()=>toast(cur[k]?'회원에게 보이게 했어요':'회원에게 숨겼어요')).catch(e=>{S.games=pv;render();alert('저장하지 못했어요: '+(e.code||e.message||e))})}
- else if(t.dataset.gmlv){const [k,v]=t.dataset.gmlv.split(':');ls.s('gmlv_'+k,v);const b=t.closest('.gmlv');if(b)b.outerHTML=gmLvHtml(k);toast(v+'단계 '+GM_LV[v-1]+'(으)로 바꿨어요')}
+ else if(t.dataset.gmlv){const [k,v]=t.dataset.gmlv.split(':');ls.s('gmlv_'+k,v);const b=t.closest('.gmlv');if(b)b.outerHTML=gmLvHtml(k);if(k==='quiz'){qzNew();render()}toast(v+'단계 '+GM_LV[v-1]+'(으)로 바꿨어요')}
  else if(t.dataset.gmd){const id=t.dataset.gmd;G.inv=(G.inv||[]).filter(x=>x.id!==id);gmInvBar();updateDoc(doc(db,'gm',id),{state:'no',at:Date.now()}).catch(()=>{})}});
 addEventListener('resize',()=>{const cv=document.getElementById('gmc');if(cv){cv.width=0;gmDraw()}});
 // ── 땅따먹기: 흙바닥 판에서 내 땅의 돌을 세 번 안에 튕겨 다시 내 땅으로 돌아오면, 돌이 지나온 자리가 내 땅이 됨 ──
@@ -1565,6 +1581,110 @@ const ttAfter=()=>{const cv=document.getElementById('ttc');if(!cv)return;ttDraw(
  cv.onpointerup=up;cv.onpointercancel=()=>{TT.aim=null;ttDraw()}};
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(t&&t.dataset.tt==='new'){ttNew();render()}});
 addEventListener('resize',()=>{const cv=document.getElementById('ttc');if(cv){cv.width=0;ttDraw()}});
+// ── 구슬치기: 멀리 있는 세모 금 안의 구슬을 왕구슬로 쳐서 금 밖으로 내보내면 내 차지 (회장님이 만들어 온 "추억의 텡고 구슬치기"를 앱에 맞게 보완) ──
+const MB={W:600,H:760,D:900,T:[[0,900],[-230,555],[230,555]],LZ:55,ts:[],sh:null,pt:[],st:'aim',pl:0,sc:[0,0],two:false,got:0,shot:0,aim:null,drag:null,tok:0,raf:0,last:0,acc:0,dirt:null,nm:['나','컴퓨터'],fk:.975,ft:.955,v0:13,v1:12,e:.6,km:1.3,nz:[.3,.19,.15,.1,.04],pm:[.45,.5,.55,.65,.75]};
+const MB_PAL=[['#e53935','#ffcdd2','#7f0000','#ffeb3b'],['#8e24aa','#e1bee7','#4a148c','#80deea'],['#43a047','#c8e6c9','#1b5e20','#ffeb3b'],['#fb8c00','#ffe0b2','#a33c00','#fff'],['#00acc1','#b2ebf2','#006064','#ff8a80'],['#d81b60','#f8bbd0','#880e4f','#fff59d'],['#fdd835','#fffde7','#b28704','#e53935'],['#6d4c41','#d7ccc8','#3e2723','#ffab40'],['#546e7a','#cfd8dc','#263238','#80cbc4']],
+ MB_KING=[['#0288d1','#b3e5fc','#01579b','#fff59d'],['#d32f2f','#ffcdd2','#7f0000','#ffcc80']];
+const mbP=(x,z)=>{const k=MB.D/(MB.D+z);return {x:300+x*k,y:690-1175*(1-k),k}};
+const mbU=(sx,sy)=>{const k=Math.max(.3,1-(690-sy)/1175);return {x:(sx-300)/k,z:MB.D/k-MB.D}};
+const mbIn=(x,z)=>{const [a,b,c]=MB.T,s=(p,q)=>(q[0]-p[0])*(z-p[1])-(q[1]-p[1])*(x-p[0]),u=s(a,b),v=s(b,c),w=s(c,a);return (u>=0&&v>=0&&w>=0)||(u<=0&&v<=0&&w<=0)};
+const mbKing=()=>{MB.sh={x:0,z:MB.LZ,r:27,m:MB.km,vx:0,vz:0,a:0,c:MB_KING[MB.pl],king:true}};
+const mbNew=two=>{MB.tok++;Object.assign(MB,{two:!!two,st:'aim',pl:0,sc:[0,0],got:0,shot:0,aim:null,drag:null,pt:[],ts:[],nm:[two?'1번 친구':gmMyName(),two?'2번 친구':'컴퓨터']});
+ let n=0;[[1,800],[2,738],[3,676],[3,614]].forEach(([c,z])=>{for(let i=0;i<c;i++)MB.ts.push({x:(i-(c-1)/2)*66+(Math.random()-.5)*7,z:z+(Math.random()-.5)*6,r:24,m:1,vx:0,vz:0,a:Math.random()*6,c:MB_PAL[n++%9],f:1})});
+ mbKing();G.pop=null;G.msg=two?`${MB.nm[0]} 차례! 왕구슬을 뒤로 당겼다 놓으세요`:'왕구슬을 손가락으로 뒤로 당겼다 놓으세요'};
+const mbLeft=()=>MB.ts.filter(m=>!m.out);
+// 화면에서 당긴 방향을 흙바닥 위의 방향으로 바꿈. 점선과 실제 구슬 길이 꼭 같음
+const mbDir=(dx,dy)=>{const L=Math.hypot(dx,dy);if(L<1)return null;let ux=dx/L,uy=dy/L;if(uy>-.35){uy=-.35;ux=Math.sign(ux||1)*Math.sqrt(1-uy*uy)}
+ const p=mbP(MB.sh.x,MB.sh.z),q=mbU(p.x+ux*20,p.y+uy*20),vx=q.x-MB.sh.x,vz=q.z-MB.sh.z,l=Math.hypot(vx,vz);return {x:vx/l,z:vz/l}};
+const mbV=pw=>MB.v0+pw*MB.v1;
+// 그 방향으로 굴러가면 처음 맞는 구슬
+const mbHit=d=>{let b=null;mbLeft().forEach(t=>{const x=t.x-MB.sh.x,z=t.z-MB.sh.z,a=x*d.x+z*d.z,o=Math.abs(x*d.z-z*d.x),R=t.r+MB.sh.r;if(a<=0||o>=R)return;const s=a-Math.sqrt(R*R-o*o);if(!b||s<b.s)b={s,t}});return b};
+const mbShoot=(d,pw)=>{if(MB.st==='move')return;const lv=gmLv('marble'),sh=MB.pl===1&&!MB.two?0:[0,0,.012,.025,.045][lv-1],g=(Math.random()-.5)*2*sh,c=Math.cos(g),s=Math.sin(g),v=mbV(pw);
+ MB.sh.vx=(d.x*c-d.z*s)*v;MB.sh.vz=(d.x*s+d.z*c)*v;MB.aim=null;MB.got=0;MB.shot++;MB.st='move';gmUnpop();gmBeep(220,.1,'sine',.12,420);mbUI();mbRun()};
+const mbStep=()=>{const L=[MB.sh,...mbLeft()];
+ for(let q=0;q<4;q++){L.forEach(m=>{m.x+=m.vx/4;m.z+=m.vz/4});
+  for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j],dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz),R=a.r+b.r;if(!d||d>=R)continue;const nx=dx/d,nz=dz/d,o=R-d,M=a.m+b.m;
+   a.x-=nx*o*b.m/M;a.z-=nz*o*b.m/M;b.x+=nx*o*a.m/M;b.z+=nz*o*a.m/M;const v=(b.vx-a.vx)*nx+(b.vz-a.vz)*nz;if(v>0)continue;const J=-(1+MB.e)*v/(1/a.m+1/b.m);
+   a.vx-=J*nx/a.m;a.vz-=J*nz/a.m;b.vx+=J*nx/b.m;b.vz+=J*nz/b.m;if(-v>.7){const f=1900+Math.random()*550;gmBeep(f,.07,'sine',Math.min(.3,.04-v/60),f*.62);mbDust((a.x+b.x)/2,(a.z+b.z)/2,'#fff8e1',5)}}}
+ L.forEach(m=>{m.a+=Math.hypot(m.vx,m.vz)*.03;{const f=m.king?MB.fk:MB.ft;m.vx*=f;m.vz*=f}if(Math.hypot(m.vx,m.vz)<.45||Math.abs(m.x)>1200||m.z>2600||m.z<-60){m.vx=0;m.vz=0}});
+ MB.ts.forEach(m=>{if(m.out){m.x+=m.vx;m.z+=m.vz;m.vx*=.97;m.vz*=.97;m.f=Math.max(0,m.f-.022)}else if(MB.st==='move'&&!mbIn(m.x,m.z)){m.out=true;MB.sc[MB.pl]++;MB.got++;[523,659,784,1047].forEach((f,i)=>setTimeout(()=>gmBeep(f,.16,'sine',.1),i*55));mbDust(m.x,m.z,m.c[0],14);mbUI()}});
+ MB.pt.forEach(p=>{p.x+=p.vx;p.z+=p.vz;p.l-=.035});MB.pt=MB.pt.filter(p=>p.l>0)};
+const mbDust=(x,z,c,n)=>{for(let i=0;i<n;i++){const a=Math.random()*7,v=Math.random()*5+1.5;MB.pt.push({x,z,vx:Math.cos(a)*v,vz:Math.sin(a)*v,r:Math.random()*5+3,c,l:1})}};
+const mbMoving=()=>[MB.sh,...mbLeft()].some(m=>m.vx||m.vz);
+const mbRun=()=>{if(MB.raf)return;MB.last=0;MB.acc=0;const f=t=>{MB.raf=0;if(G.open!=='marble')return;const dt=MB.last?Math.min(100,t-MB.last):16;MB.last=t;MB.acc+=dt;while(MB.acc>=16.6){MB.acc-=16.6;mbStep()}mbDraw();
+  if(MB.st==='move'&&!mbMoving())mbEnd();if(MB.st==='move'||MB.pt.length||MB.ts.some(m=>m.out&&m.f>0))MB.raf=requestAnimationFrame(f)};MB.raf=requestAnimationFrame(f)};
+const mbLater=(ms,fn)=>{const k=MB.tok;setTimeout(()=>{if(k===MB.tok&&G.open==='marble')fn()},ms)};
+const mbEnd=()=>{const left=mbLeft().length;MB.aim=null;
+ if(!left||MB.shot>=40){MB.st='over';const [a,b]=MB.sc,w=a>b?0:b>a?1:-1;
+  gmPop(w<0?`🤝 비겼어요!<br><b>${a}개 대 ${b}개</b>`:MB.two?`🏆 ${MB.nm[w]} 승리!<br><b>${a}개 대 ${b}개</b>`:w===0?`🏆 내가 이겼어요!<br><b>${a}개 대 ${b}개</b>`:`😅 컴퓨터가 이겼어요<br><b>${a}개 대 ${b}개</b>`,w===0||(MB.two&&w>0)?'#d98a00':'#555');
+  if(w===0||(MB.two&&w>0))[523,659,784,1047].forEach((f,i)=>setTimeout(()=>gmBeep(f,.22,'triangle',.1),i*150));gmSay('아래 "새 판"을 눌러 다시 할 수 있어요');mbUI();return}
+ MB.st='wait';const more=MB.got>0;if(more)gmPop(`🎉 ${MB.pl===1&&!MB.two?'컴퓨터가 ':''}${MB.got}개 땄어요!<br><b>한 번 더!</b>`,MB.pl?'#b3261e':'#0277bd');else MB.pl=1-MB.pl;
+ mbLater(more?1100:500,()=>{gmUnpop();mbKing();const cpu=MB.pl===1&&!MB.two;gmSay(cpu?'컴퓨터가 겨누고 있어요…':MB.two?`${MB.nm[MB.pl]} 차례! 왕구슬을 뒤로 당겼다 놓으세요`:'내 차례예요. 왕구슬을 뒤로 당겼다 놓으세요');
+  if(cpu){MB.st='cpu';mbUI();mbDraw();mbLater(500,mbCpu)}else{MB.st='aim';mbUI();mbDraw()}})};
+// 컴퓨터: 단계가 높을수록 앞이 트인 구슬을 고르고 덜 빗나감
+const mbPlan=()=>{const lv=gmLv('marble'),A=mbLeft();const dir=t=>{const x=t.x-MB.sh.x,z=t.z-MB.sh.z,l=Math.hypot(x,z);return {x:x/l,z:z/l}};
+ let c=A;if(lv>=4||(lv===3&&Math.random()<.4)){const o=A.filter(t=>{const h=mbHit(dir(t));return h&&h.t===t});if(o.length)c=o}
+ const t=c[Math.random()*c.length|0],d=dir(t),e=(Math.random()+Math.random()-1)*MB.nz[lv-1],lo=MB.pm[lv-1],pw=lo+Math.random()*(1-lo);
+ return {d:{x:d.x*Math.cos(e)-d.z*Math.sin(e),z:d.x*Math.sin(e)+d.z*Math.cos(e)},pw}};
+const mbCpu=()=>{if(MB.st!=='cpu'||!mbLeft().length)return;const p=mbPlan();MB.aim=p;mbDraw();mbLater(750,()=>{if(MB.st==='cpu')mbShoot(p.d,p.pw)})};
+const mbDirt=()=>{if(MB.dirt)return MB.dirt;const c=document.createElement('canvas');c.width=600;c.height=760;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,760);[[0,'#d9b98b'],[.28,'#cfa46c'],[.7,'#be8e52'],[1,'#a06f3b']].forEach(s=>gr.addColorStop(...s));g.fillStyle=gr;g.fillRect(0,0,600,760);
+ let s=11;const R=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<2200;i++){const y=R()*760,d=y/760,r=(R()*2.2+.3)*(.4+d*.9),a=(R()*.22+.05)*(.45+d*.55);g.fillStyle=R()>.45?`rgba(82,54,42,${a})`:`rgba(255,244,224,${a})`;g.beginPath();g.ellipse(R()*600,y,r*1.2,r*.75,0,0,7);g.fill()}return MB.dirt=c};
+const mbDraw=()=>{const cv=document.getElementById('mbc');if(!cv||!MB.sh)return;const W=cv.clientWidth;if(!W)return;const dpr=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(W*dpr*MB.H/MB.W)}
+ const g=cv.getContext('2d'),u=cv.width/MB.W;g.setTransform(u,0,0,u,0,0);g.drawImage(mbDirt(),0,0);g.lineJoin='round';g.lineCap='round';
+ const T=MB.T.map(p=>mbP(...p)),tri=o=>{g.beginPath();T.forEach((p,i)=>i?g.lineTo(p.x+o,p.y+o):g.moveTo(p.x+o,p.y+o));g.closePath();g.stroke()};g.strokeStyle='rgba(70,42,18,.45)';g.lineWidth=7;tri(1.5);g.strokeStyle='rgba(255,250,235,.92)';g.lineWidth=4.5;tri(0);
+ const a=mbP(-330,MB.LZ),b=mbP(330,MB.LZ);g.setLineDash([16,12]);g.strokeStyle='rgba(255,245,215,.8)';g.lineWidth=4;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();g.setLineDash([]);
+ const lv=gmLv('marble');
+ if(MB.aim){const d=MB.aim.d,pw=MB.aim.pw,mine=MB.pl===0||MB.two,h=mbHit(d),reach=mbV(pw)/(1-MB.fk),full=Math.min(reach,h?h.s:900),len=full*(mine?[1,1,.75,.45,.25][lv-1]:.35),col=pw>.75?'#ff5252':pw>.4?'#ffd740':'#fff';
+  for(let s=50;s<len;s+=42){const p=mbP(MB.sh.x+d.x*s,MB.sh.z+d.z*s);g.fillStyle=col;g.globalAlpha=.9;g.beginPath();g.arc(p.x,p.y,7*p.k,0,7);g.fill()}g.globalAlpha=1;
+  if(mine&&lv<=2&&h&&reach>=h.s){const t=h.t,p=mbP(t.x,t.z);g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();g.arc(p.x,p.y,t.r*p.k+6,0,7);g.stroke();
+   if(lv===1){const cx=MB.sh.x+d.x*h.s,cz=MB.sh.z+d.z*h.s,l=Math.hypot(t.x-cx,t.z-cz),q=mbP(t.x+(t.x-cx)/l*110,t.z+(t.z-cz)/l*110);g.setLineDash([8,8]);g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);g.stroke();g.setLineDash([])}}}
+ if(MB.drag){const p=mbP(MB.sh.x,MB.sh.z),dx=MB.drag.dx,dy=MB.drag.dy,L=Math.hypot(dx,dy)||1,k=Math.min(L,130)/L;g.strokeStyle='rgba(255,245,224,.75)';g.lineWidth=5;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x+dx*k,p.y+dy*k);g.stroke()}
+ [...MB.ts.filter(m=>!m.out||m.f>0),MB.sh].sort((m,n)=>n.z-m.z).forEach(m=>{const p=mbP(m.x,Math.max(-60,m.z)),r=m.r*p.k,[c,l,k,w]=m.c;g.save();g.globalAlpha=m.out?m.f:1;g.fillStyle='rgba(46,28,20,.38)';g.beginPath();g.ellipse(p.x+4*p.k,p.y+r*.55,r*1.05,r*.6,0,0,7);g.fill();
+  const gr=g.createRadialGradient(p.x-r*.32,p.y-r*.35,r*.08,p.x,p.y,r);gr.addColorStop(0,l);gr.addColorStop(.55,c);gr.addColorStop(1,k);g.fillStyle=gr;g.beginPath();g.arc(p.x,p.y,r,0,7);g.fill();
+  g.save();g.beginPath();g.arc(p.x,p.y,Math.max(1,r-1),0,7);g.clip();g.translate(p.x,p.y);g.rotate(m.a);g.strokeStyle=w;g.globalAlpha*=.72;g.lineWidth=Math.max(1.5,r*.2);g.beginPath();g.moveTo(-r*.9,-r*.25);g.quadraticCurveTo(0,r*.5,r*.9,-r*.25);g.stroke();g.beginPath();g.arc(0,0,r*.45,0,Math.PI);g.stroke();g.restore();
+  g.fillStyle='rgba(255,255,255,.88)';g.beginPath();g.ellipse(p.x-r*.34,p.y-r*.36,r*.26,r*.16,-Math.PI/4,0,7);g.fill();
+  if(m.king&&MB.st==='aim'&&!MB.drag){g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=3;g.beginPath();g.arc(p.x,p.y,r+7,0,7);g.stroke()}g.restore()});
+ MB.pt.forEach(q=>{const p=mbP(q.x,q.z);g.globalAlpha=q.l;g.fillStyle=q.c;g.beginPath();g.arc(p.x,p.y,q.r*p.k,0,7);g.fill()});g.globalAlpha=1};
+const mbUI=()=>{const e=document.getElementById('mbpl');if(!e)return;e.innerHTML=[0,1].map(p=>`<span class="${MB.pl===p&&MB.st!=='over'?'on':''}" style="--c:${MB_KING[p][0]}">● ${H(MB.nm[p])} <b>${MB.sc[p]}개</b></span>`).join(`<i>남은 구슬 ${mbLeft().length}</i>`);const n=document.getElementById('mbn');if(n)n.hidden=MB.st!=='over'};
+const mbView=()=>{if(!MB.sh)mbNew(MB.two);if(!MB.two)MB.nm[0]=gmMyName();return `<div class="gmtop"><button class="sec" data-gm="list">← 골목놀이</button><button class="sec" data-gm="snd">${G.snd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>
+ ${gmLvHtml('marble')}<div class="mbpl" id="mbpl"></div>
+ <div class="gmbw mbw"><canvas id="mbc"></canvas><div id="gmp"${G.pop?` style="background:${G.pop.c}"`:' hidden'}>${G.pop?G.pop.t:''}</div></div>
+ <p id="gms" class="ttmsg">${G.msg||''}</p>
+ <button id="mbn" data-gm="mbnew" style="width:100%;font-size:18px;padding:14px"${MB.st==='over'?'':' hidden'}>🔄 새 판</button>
+ <p class="mut gmrule">하는 법: 왕구슬을 <b>뒤로 당겼다 놓으면</b> 반대쪽으로 굴러가요. 멀리 당길수록 세게 나가요. 세모 금 <b>밖으로 나간 구슬은 내 차지</b>이고, 하나라도 따면 한 번 더 쳐요. 구슬이 다 없어지면 많이 딴 사람이 이겨요.</p>`};
+const mbAfter=()=>{const cv=document.getElementById('mbc');if(!cv)return;MB.drag=null;if(MB.st==='aim')MB.aim=null;mbDraw();mbUI();
+ const pt=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*MB.W,y:(e.clientY-r.top)/r.height*MB.H}};let s=null;
+ const set=e=>{const p=pt(e),dx=p.x-s.x,dy=p.y-s.y,L=Math.hypot(dx,dy);MB.drag={dx,dy};MB.aim=L<14?null:{d:mbDir(-dx,-dy),pw:Math.min(1,L/130)};mbDraw()};
+ cv.onpointerdown=e=>{if(MB.st!=='aim')return;s=pt(e);gmUnpop();try{cv.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()};
+ cv.onpointermove=e=>{if(s&&MB.st==='aim'){set(e);e.preventDefault()}};
+ cv.onpointerup=e=>{if(!s||MB.st!=='aim')return;set(e);s=null;const a=MB.aim,dy=MB.drag.dy;MB.drag=null;MB.aim=null;if(!a||dy<=0){mbDraw();gmSay(a?'아래쪽(내 쪽)으로 당겼다 놓아야 앞으로 굴러가요':'조금 더 길게 당겼다 놓아 보세요');return}mbShoot(a.d,a.pw)};
+ cv.onpointercancel=()=>{s=null;MB.drag=null;MB.aim=null;mbDraw()}};
+addEventListener('resize',()=>{const cv=document.getElementById('mbc');if(cv){cv.width=0;mbDraw()}});
+// ── 추억의 퀴즈: 문제는 quiz-data.js (퀴즈를 열 때만 받음). 최근에 나온 문제는 피하고, 보기는 매번 섞음 ──
+const QZ={L:null,i:0,s:0,over:false,lv:1,left:0,err:false},QZ_T=[0,0,0,30,15];
+const qzLoad=()=>window.QUIZ?Promise.resolve():(qzLoad.p||(qzLoad.p=new Promise((ok,no)=>{const s=document.createElement('script');s.src='quiz-data.js?v=1';s.onload=ok;s.onerror=()=>{qzLoad.p=null;s.remove();no()};document.head.appendChild(s)})));
+const qzMix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const qzJ=(k,d)=>{try{return JSON.parse(ls.g(k)||'')||d}catch(e){return d}};
+const qzNew=()=>{const lv=gmLv('quiz');QZ.lv=lv;QZ.L=null;QZ.i=0;QZ.s=0;QZ.over=false;QZ.err=false;if(!window.QUIZ){qzLoad().then(()=>{if(G.open==='quiz'){qzNew();render()}}).catch(()=>{QZ.err=true;if(G.open==='quiz')render()});return}
+ // 단계마다 [쉬움, 보통, 어려움] 문제 수
+ const seen=new Set(qzJ('qzseen',[])),mix=[[10,0,0],[6,4,0],[3,5,2],[0,6,4],[0,3,7]][lv-1],P=[];
+ mix.forEach((n,d)=>{if(!n)return;const all=QUIZ.map((q,i)=>i).filter(i=>QUIZ[i][4]===d+1);let f=all.filter(i=>!seen.has(i));if(f.length<n){all.forEach(i=>seen.delete(i));const old=f;f=[...old,...qzMix(all.filter(i=>!old.includes(i))).slice(0,n-old.length)]}P.push(...qzMix(f).slice(0,n))});
+ P.forEach(i=>seen.add(i));ls.s('qzseen',JSON.stringify([...seen]));
+ const no=[2,3,4,4,4][lv-1];QZ.L=qzMix(P).map(i=>{const q=QUIZ[i],ans=q[2][0];return {c:q[0],q:q[1],ans,e:q[3],a:qzMix([ans,...qzMix(q[2].slice(1)).slice(0,no-1)]),pick:null}});QZ.left=QZ_T[lv-1]};
+const qzPick=n=>{const q=QZ.L&&QZ.L[QZ.i];if(!q||q.pick!==null)return;q.pick=n;const ok=q.a[n]===q.ans;if(ok){QZ.s+=10;[659,880].forEach((f,i)=>setTimeout(()=>gmBeep(f,.16,'triangle',.09),i*110))}else gmBeep(240,.25,'triangle',.07,170);render();
+ const b=document.getElementById('qznx');if(b)b.scrollIntoView({block:'nearest',behavior:'smooth'})};
+const qzNext=()=>{const q=QZ.L[QZ.i];if(q.pick===null)return;if(QZ.i<QZ.L.length-1){QZ.i++;QZ.left=QZ_T[QZ.lv-1]}else{QZ.over=true;const b=qzJ('qzbest',{});QZ.rec=QZ.s>(b[QZ.lv]||0);if(QZ.rec){b[QZ.lv]=QZ.s;ls.s('qzbest',JSON.stringify(b))}if(QZ.s>=70)[523,659,784,1047].forEach((f,i)=>setTimeout(()=>gmBeep(f,.22,'triangle',.09),i*150))}render();scrollTo(0,0)};
+// 4·5단계 시간 재기: 퀴즈 화면이 보일 때만 줄어듦
+setInterval(()=>{const e=document.getElementById('qzt');if(!e||document.hidden||!QZ.L||QZ.over)return;const q=QZ.L[QZ.i];if(!q||q.pick!==null||!QZ_T[QZ.lv-1])return;QZ.left--;if(QZ.left<=0){qzPick(-1);return}e.textContent=`⏱ ${QZ.left}초`;e.classList.toggle('hot',QZ.left<=5)},1000);
+const qzView=()=>{const top=`<div class="gmtop"><button class="sec" data-gm="list">← 골목놀이</button><button class="sec" data-gm="snd">${G.snd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>${gmLvHtml('quiz')}`;
+ if(!QZ.L)return top+(QZ.err?'<div class="card" style="text-align:center"><p>문제를 불러오지 못했어요.<br>인터넷 연결을 확인해 주세요.</p><button data-gm="qznew">다시 해 보기</button></div>':'<div class="card">문제를 불러오는 중…</div>');
+ const best=qzJ('qzbest',{})[QZ.lv]||0,N=QZ.L.length;
+ if(QZ.over){const s=QZ.s,w=QZ.L.filter(q=>q.a[q.pick]!==q.ans);return top+`<div class="card qzr"><div class="qzm">${s===100?'🏆':s>=70?'🥇':s>=40?'🥈':'🌷'}</div><div class="qzs">${s}점</div><p>${s===100?'와! 모두 맞히셨어요. 대단합니다!':s>=70?'추억을 많이 간직하고 계시네요!':s>=40?'잘하셨어요. 한 번 더 하면 더 오를 거예요.':'함께 떠올려 보는 즐거움이 최고지요!'}</p><p class="mut">${N}문제 중 ${s/10}개 맞힘 · ${QZ.lv}단계 최고 ${best}점${QZ.rec?' 🎉 새 기록!':''}</p><button data-gm="qznew" style="width:100%;font-size:18px;padding:14px">🔄 새 문제 풀기</button></div>${w.length?`<div class="card"><b>📖 다시 보는 문제</b>${w.map(q=>`<div class="qzw"><p>${H(q.q)}</p><b>${H(q.ans)}</b><small>${H(q.e)}</small></div>`).join('')}</div>`:''}`}
+ const q=QZ.L[QZ.i],d=q.pick!==null,ok=d&&q.a[q.pick]===q.ans;
+ return top+`<div class="card qz"><div class="qzh"><span>문제 ${QZ.i+1} / ${N}</span>${QZ_T[QZ.lv-1]&&!d?`<b id="qzt"${QZ.left<=5?' class="hot"':''}>⏱ ${QZ.left}초</b>`:''}<span>${QZ.s}점</span></div><div class="qzp"><i style="width:${(QZ.i+(d?1:0))/N*100}%"></i></div>
+<span class="qzc">${H(q.c)}</span><p class="qzq">${H(q.q)}</p><div class="qza">${q.a.map((t,n)=>`<button data-qz="${n}" class="${d?t===q.ans?'ok':n===q.pick?'no':'dim':''}"${d?' disabled':''}><i>${d&&t===q.ans?'○':d&&n===q.pick?'✕':n+1}</i>${H(t)}</button>`).join('')}</div>
+${d?`<div class="qzf ${ok?'ok':'no'}" role="status"><b>${ok?'딩동댕! 맞았어요.':q.pick<0?'시간이 다 됐어요. 괜찮아요!':'아쉬워요! 괜찮아요.'}</b><p>정답은 <b>${H(q.ans)}</b><br>${H(q.e)}</p></div><button id="qznx" data-gm="qznext" style="width:100%;font-size:18px;padding:14px">${QZ.i<N-1?'다음 문제 →':'결과 보기'}</button>`:''}</div><p class="mut gmrule">${QZ.lv}단계 내 최고 점수 <b>${best}점</b> · 한 번에 ${N}문제씩, 매번 다른 문제가 나와요.</p>`};
+document.addEventListener('click',e=>{const t=e.target.closest('button[data-qz]');if(t)qzPick(+t.dataset.qz)});
 function render(){
  const m=$('#m'),u=unreadN();let h='';const ksc={};m.querySelectorAll('[data-ksc]').forEach(el=>{ksc[el.id]=el.scrollTop});const fis=['ef','pf','lf','xf','af','vf'].map(i=>document.getElementById(i)),keep={},op=[...m.querySelectorAll('details')].map(d=>d.open);m.querySelectorAll('[id]').forEach(el=>{if(el.type==='file')return;if('value'in el)keep[el.id]=el.type==='checkbox'?el.checked:el.value});if(S.noKeep){for(const k in keep)delete keep[k];fis.fill(null);S.noKeep=false}
  if(!S.ready&&!['c','n','e'].includes(S.tab)){m.innerHTML='<div class="card">불러오는 중…</div>';return}
