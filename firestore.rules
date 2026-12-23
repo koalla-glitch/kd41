@@ -30,6 +30,19 @@ service cloud.firestore {
         && request.resource.data.tz is string && request.resource.data.tz.size() <= 60
         && request.resource.data.updatedAt is number;
     }
+    // 출석부(attend/all 한 문서, m: 회원 id별 {n: 출석일수, d: 마지막 날}). 본인 확인 회원이 자기 것만, 한국 날짜로 하루에 1씩만 올림
+    function attDay() { return int((request.time.toMillis() + 32400000) / 86400000); }
+    function attOld() { return resource.data.m.get(myMember(), {'n': 0, 'd': 0}); }
+    match /attend/{id} {
+      allow read: if canSee();
+      allow write: if isAdmin();
+      allow update: if id == 'all' && isMember()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['m'])
+        && request.resource.data.m.diff(resource.data.m).affectedKeys().hasOnly([myMember()])
+        && request.resource.data.m[myMember()].keys().hasOnly(['n', 'd'])
+        && request.resource.data.m[myMember()].d == attDay() && attOld().d < attDay()
+        && request.resource.data.m[myMember()].n == attOld().n + 1;
+    }
     match /memberKeys/{id} { allow read, write: if isAdmin(); }
     match /files/{id} {
       allow read: if isAdmin();
