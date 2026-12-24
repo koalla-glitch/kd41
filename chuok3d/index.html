@@ -36,7 +36,7 @@ button[aria-pressed=true]{background:#f0c14b;color:#2a2018}button:focus-visible{
 <button type="button" id="so" aria-pressed="false">소리 끄기</button>
 <div id="pd" aria-label="화면 움직이기"><button type="button" data-k="in" aria-label="가까이">＋</button><button type="button" data-k="out" aria-label="멀리">－</button><button type="button" data-k="l" aria-label="왼쪽으로 돌리기">◀</button><button type="button" data-k="r" aria-label="오른쪽으로 돌리기">▶</button></div>
 <button type="button" id="bk">← 앱으로</button><div id="cap" aria-live="polite"></div>
-<div id="bar"><div id="pan" hidden></div><div id="row"><button type="button" id="op" aria-expanded="false" aria-controls="pan">▲ 추억 고르기</button><button type="button" id="nx"></button></div></div>
+<div id="bar"><div id="pan" hidden></div><div id="row"><button type="button" id="op" aria-expanded="false" aria-controls="pan">▲ 장면 고르기</button><button type="button" id="nx"></button></div></div>
 <div id="w"><h2>청주의 추억<br>여섯 마당</h2><p>만화가게, 무심천, 꽃다리, 청주여고 연못.<br>그때 그 동무들이 다시 놉니다.</p><button type="button" id="gin">보러 가기</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -446,7 +446,7 @@ let lst=0,slow=0,q0=0;const frame=now=>{if(!window.__hold){requestAnimationFrame
  const [p,q]=shot(s,t);if(!free){if(!cf){cam.position.copy(p);oc.target.copy(q);cf=1}else{cam.position.lerp(p,min(1,dt*5));oc.target.lerp(q,min(1,dt*5))}}
  const c=oc.target;sun.position.set(c.x+s.sky.sp[0],s.sky.sp[1],c.z+s.sky.sp[2]);sun.target.position.set(c.x,0,c.z);const sc=sun.shadow.camera;if(sc.right!==13){sc.left=sc.bottom=-13;sc.right=sc.top=13;sc.near=1;sc.far=50;sc.updateProjectionMatrix()}
  slow+=((dt>.045?1:0)-slow)*.02;if(slow>.75&&T0>4&&q0<2){q0++;slow=0;rd.setPixelRatio(q0>1?1:1.25);if(q0>1)rd.shadowMap.autoUpdate=false,sun.castShadow=false;size()}oc.update();if((T0*3|0)!==((T0-dt)*3|0))nxL();rd.render(scene,cam);ui()};let loopFix=0;
-const pan=$('pan'),fold=o=>{pan.hidden=!o;$('op').textContent=o?'▼ 접기':'▲ 추억 고르기';$('op').setAttribute('aria-expanded',o)};
+const pan=$('pan'),fold=o=>{pan.hidden=!o;$('op').textContent=o?'▼ 접기':'▲ 장면 고르기';$('op').setAttribute('aria-expanded',o)};
 SC.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'. '+s.n;b.onclick=()=>{fold(false);show(i)};pan.appendChild(b)});
 {const b=document.createElement('button');b.type='button';b.className='w';b.textContent='여섯 마당 이어서 보기';b.setAttribute('aria-pressed',false);b.onclick=()=>{seq=!seq;b.setAttribute('aria-pressed',seq);b.textContent=seq?'이어서 보는 중 (누르면 멈춤)':'여섯 마당 이어서 보기';if(seq){fold(false);show(0)}};pan.appendChild(b);
  const r=document.createElement('button');r.type='button';r.className='w';r.textContent='이 장면 처음부터';r.onclick=()=>{fold(false);show(cur)};pan.appendChild(r);
