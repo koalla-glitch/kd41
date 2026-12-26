@@ -571,7 +571,7 @@ details.thb .thg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 <header><img src="icon-192.png" alt="" data-club="short"><div><h1 data-club="name"></h1><small id="who">연결 중…</small></div><button data-th="1" class="sec" title="화면 모드" style="margin-left:auto;color:#ffc400;border-color:#ffc400;padding:6px 10px">🌓</button><button id="lg" class="sec" style="color:#ffc400;border-color:#ffc400">관리자</button><nav><button data-t="b" class="on">알림장</button><button data-t="c" data-club="tab"></button><button data-t="n">빛바랜 앨범</button><button data-t="k" id="chb">🖍️ 담벼락 낙서<small class="chs">(채팅방)</small><i id="chn" hidden></i></button><button data-t="g">🎲 추억의 골목놀이</button><button data-t="p">📷 지금 우리는…</button><button data-t="m" id="tm">친구들</button><button data-t="l">모임살림</button><button data-t="s" id="smsb" hidden title="회원에게 문자 보내기 (관리자만 보임)" style="white-space:nowrap">☎️ 공중전화</button></nav></header>
 <main id="m"></main>
 <div id="snow" aria-hidden="true"></div><div id="cbar" hidden><div class="in"><div id="emj" hidden></div><div id="cedit" hidden><span>✏️ 메시지 수정 중</span><button type="button" class="sec" id="cedx">취소</button></div><div id="cpm" hidden><button type="button" class="sec" id="cpcam"><b>📷</b>사진 찍기</button><button type="button" class="sec" id="cpgal"><b>🖼️</b>앨범에서 고르기</button><input type="file" id="ccam" accept="image/*" capture="environment" hidden><input type="file" id="cgal" accept="image/*" multiple hidden></div><div class="row"><button type="button" class="eb" id="cplus" title="사진 보내기" aria-label="사진 보내기">➕</button><button type="button" class="eb" id="ceb" title="이모티콘">😊</button><textarea id="ct" maxlength="500" rows="1" placeholder="친구들에게 한마디…"></textarea><button type="button" class="sb" id="csend" title="보내기">➤</button></div></div></div>
-<div id="ft" class="mut" style="text-align:center;font-size:11px;padding:8px">앱 버전 204 <button data-th="1" data-thl="1" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">화면 모드: 자동</button> <button id="dg" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">연결 점검</button></div>
+<div id="ft" class="mut" style="text-align:center;font-size:11px;padding:8px">앱 버전 205 <button data-th="1" data-thl="1" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">화면 모드: 자동</button> <button id="dg" class="sec" style="padding:3px 10px;font-size:11px;margin-left:6px">연결 점검</button><div id="dmw" hidden style="margin-top:12px"><button id="dmb" class="sec" style="padding:11px 16px;font-size:15px;color:var(--tx)">🙋 처음 온 친구 화면 보여주기</button></div></div>
 <div id="toast" hidden></div><div id="civ" hidden><img alt="채팅 사진"><div class="bar"><a href="#" download>💾 저장</a><button type="button" id="civx">닫기</button></div></div><div id="cmenu" hidden><div class="in"></div></div>
 <div id="lgm" hidden><form id="lgf" autocomplete="on"><b>관리자 로그인</b><div class="row" style="margin:8px 0"><button type="button" data-lm="mail" class="sec" style="flex:1">총괄 관리자<br>(이메일)</button><button type="button" data-lm="id" class="sec" style="flex:1"><span data-club="staffRole"></span><br>(아이디)</button></div><input id="le" name="username" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="이메일" required><div style="position:relative"><input id="lp" name="password" type="password" autocomplete="current-password" placeholder="비밀번호" required style="padding-right:70px"><button type="button" id="lv" class="sec" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:4px 10px;font-size:12px">보기</button></div><div id="lerr" style="color:var(--red);font-size:13px;min-height:18px;margin:4px 0"></div><div class="row"><button type="submit">로그인</button><button type="button" id="lx" class="sec">취소</button></div><div id="lhint" class="mut" style="font-size:12px;line-height:1.5;margin-top:8px"></div><button type="button" id="lr" class="sec" style="width:100%;margin-top:10px;font-size:13px">처음이거나 비밀번호를 잊었어요 (재설정 메일 받기)</button></form></div>
 <div id="ov" hidden><div id="obar"><button type="button" id="ob1">← 돌아가기</button><button type="button" id="ob2">✕ 닫기</button></div><img alt=""><div id="oc"></div></div>
@@ -586,10 +586,13 @@ import {cfg} from "./firebase-config.js";
 import {CLUB} from "./club.js";
 const jo=(w,a,b)=>{const c=String(w).charCodeAt(String(w).length-1)-0xAC00;return w+(c>=0&&c<11172&&c%28?a:b)};
 document.title=CLUB.name;document.querySelectorAll('[data-club]').forEach(e=>{const v=CLUB[e.dataset.club];if(e.tagName==='IMG')e.alt=v;else e.textContent=v});
-const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+// 처음 온 친구 화면 보여주기(시범): 이 탭에서만 따로 된 익명 접속을 쓰고 저장은 메모리에만 해서, 내 본인 확인과 관리자 로그인은 그대로 남음. 끝내거나 앱을 껐다 켜면 원래대로
+const DEMO=(()=>{try{return sessionStorage.getItem('demo')==='1'}catch(e){return false}})(),demoLs=new Map();
+const demoGo=on=>{try{if(on)sessionStorage.setItem('demo','1');else sessionStorage.removeItem('demo')}catch(e){if(on)return alert('이 화면에서는 열 수 없어요.')}history.replaceState({tab:on?'m':'b',album:null},'');location.reload()};
+const app=initializeApp(cfg,DEMO?'demo':undefined),auth=getAuth(app),db=getFirestore(app);
 const $=s=>document.querySelector(s),H=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
-const ls={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const ls={g:k=>{if(DEMO&&!['theme','n2','hideInst','hgno'].includes(k))return demoLs.has(k)?demoLs.get(k):null;try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{if(DEMO){demoLs.set(k,String(v));return}try{localStorage.setItem(k,v)}catch(e){}}};
 const won=n=>Number(n).toLocaleString('ko-KR')+'원',uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const S={chat:[],chatN:200,chatMore:false,chatErr:'',chatKeep:0,chatJump:false,chatSeen:Number(ls.g('chatSeen')||0),names:[],vis:false,gFail:false,method:ls.g('method')||'cb',ruleOpen:{},rq:'',openV:{},cs:'r',nSlots:[],evRes:[],stats:null,today:null,days:[],sheet:null,sheetPrev:null,shS:'',editCap:null,as:'',reord:false,contacts:{},mf:'',tab:'b',board:[],bs:'n',bKind:'애',openB:{},editB:null,notices:[],ledger:[],photos:[],admin:false,rsvp:[],members:[],events:[],albums:[],album:null,ap:[],editN:null,editE:null,editL:null,lrc:null,lrm:[],noKeep:false,rcOpen:null,rcp:[],lt:'in',lm:'',keys:{},me:JSON.parse(ls.g('me')||'null'),uid:null,perm:'Notification'in window?Notification.permission:'denied',read:new Set(JSON.parse(ls.g('reads')||'[]')),ready:false};
 const meOk=()=>!!S.me&&S.vis;
@@ -1202,7 +1205,7 @@ const ymd=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(
 const visitDelta=(prev,day)=>({isNew:!prev,newToday:!prev||prev.lastDay!==day,count:(prev?prev.count||0:0)+1,first:prev?prev.first:Date.now()});
 const fmtN=n=>Number(n||0).toLocaleString('ko-KR');
 let visitDone=false,dOn=false;
-const recordVisit=async u=>{if(visitDone||!u)return;visitDone=true;try{const last=Number(ls.g('lastVisit')||0);if(Date.now()-last<30*60*1000)return;ls.s('lastVisit',Date.now());
+const recordVisit=async u=>{if(DEMO||visitDone||!u)return;visitDone=true;try{const last=Number(ls.g('lastVisit')||0);if(Date.now()-last<30*60*1000)return;ls.s('lastVisit',Date.now());
  const day=ymd(),vref=doc(db,'visitors',u.uid),vs=await getDoc(vref),dl=visitDelta(vs.exists()?vs.data():null,day),b=writeBatch(db);
  b.set(vref,{first:dl.first,last:Date.now(),lastDay:day,count:dl.count});
  b.set(doc(db,'stats','total'),{visits:increment(1),visitors:increment(dl.isNew?1:0),updatedAt:Date.now()},{merge:true});
@@ -2796,7 +2799,8 @@ const ggView=()=>{if(!GG.age)ggNew(GG.two,GG.yr);if(!GG.two)GG.nm[0]=gmMyName();
 const ggAfter=()=>{const cv=document.getElementById('ggc');if(!cv)return;GG.raf=0;ggUI();if(GG.st==='fly')ggRun();document.getElementById('ggb').onpointerdown=e=>{e.preventDefault();if(!ggMine())return;if(GG.st==='ready')ggToss();else if(GG.st==='fly'&&GG.dan[GG.t]===5&&ggP()>.55)ggCatch(true)};
  cv.onpointerdown=e=>{e.preventDefault();if(!ggMine()||GG.st!=='fly')return;if(GG.dan[GG.t]===5){if(ggP()>.55)ggCatch(true);return}if(GG.sp)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*600,y=(e.clientY-r.top)/r.height*660;let b=null,d=58;GG.s.forEach(s=>{if(!s.on)return;const l=Math.hypot(s.x-x,s.y-y);if(l<d){d=l;b=s}});if(b){ggGrab(b);ggDraw()}}};
 const mBar=()=>ab2On()&&S.admin?segBar([['m','👥','친구 명단'],['s','☎️','공중전화 (문자)']],S.tab,k=>`data-t="${k}"`):'';
-function render(){render0();hgAuto()}
+function render(){render0();if(!DEMO)hgAuto();$('#dmw').hidden=DEMO||!(S.admin||meOk())}
+if(DEMO){document.querySelector('header').insertAdjacentHTML('afterbegin','<div id="dmo" style="flex-basis:100%;width:100%;display:flex;align-items:center;gap:8px;background:#ffc400;color:#2a2018;border-radius:12px;padding:8px 8px 8px 12px;margin-bottom:8px;font-size:15px;font-weight:700;line-height:1.35"><span style="flex:1;min-width:0">👀 처음 온 친구 화면이에요</span><button id="dmx" style="flex:none;min-height:44px;padding:8px 14px;font-size:16px;font-weight:700;background:#2a2018;color:#fff">끝내기</button></div>');$('#lg').hidden=true}
 function render0(){
  navUI();const m=$('#m'),u=unreadN();let h='';const ksc={};m.querySelectorAll('[data-ksc]').forEach(el=>{ksc[el.id]=el.scrollTop});const fis=['ef','pf','lf','xf','af','vf'].map(i=>document.getElementById(i)),keep={},op=[...m.querySelectorAll('details')].map(d=>d.open);m.querySelectorAll('[id]').forEach(el=>{if(el.type==='file')return;if('value'in el)keep[el.id]=el.type==='checkbox'?el.checked:el.value});if(S.noKeep){for(const k in keep)delete keep[k];fis.fill(null);S.noKeep=false}
  if(!S.ready&&!['c','n','e'].includes(S.tab)){m.innerHTML='<div class="card">불러오는 중…</div>';return}
@@ -2971,6 +2975,8 @@ document.addEventListener('click',async e=>{
  else if(t.dataset.hi){ls.s('hideInst',Date.now());render()}
  else if(t.dataset.ia){if(S.dp){S.dp.prompt();S.dp=null}render()}
  else if(t.id==='dg'){await diag()}
+ else if(t.id==='dmb')demoGo(true)
+ else if(t.id==='dmx')demoGo(false)
  else if(t.id==='mb'){const id=$('#mn').value,l4=$('#m4').value.trim(),ms=$('#ms');if(!id||!/^\d{4}$/.test(l4)){ms.textContent='이름과 뒷 4자리 숫자를 입력해 주세요';return}
   try{await setDoc(doc(db,'links',S.uid),{memberId:id,last4:l4});const mm=S.names.find(x=>x.id===id)||{name:''};S.me={id,name:mm.name,l4};ls.s('me',JSON.stringify(S.me));S.gFail=false;ensureGated();render()}catch(e){ms.innerHTML='뒷 4자리가 맞지 않아요. 다시 확인해 주세요.<br>동창이 맞는데 계속 안 되면 사무국장 신희범(<a href="tel:01054098185">010-5409-8185</a>)에게 연락해 주세요.'}}
  else if(t.id==='ri'){let n=0;for(const line of $('#rt').value.split('\n')){let p=line.split(/[\t,]/);if(p.length<2)p=line.trim().split(/\s+/);const name=(p[0]||'').trim(),d=(p[1]||'').replace(/\D/g,'');if(!name||d.length<4)continue;const ex=S.members.find(m=>m.name===name),id=ex?ex.id:uid(),cl=((p[2]||'').match(/[1-6]/)||[])[0];await setDoc(doc(db,'members',id),{name,...(cl?{position:cl+'반'}:{}),createdAt:ex?ex.createdAt:Date.now()},{merge:true});await setDoc(doc(db,'memberKeys',id),{last4:d.slice(-4),phone:d},{merge:true});await setDoc(doc(db,'contacts',id),{phone:hidPh(ex)?'':d});n++}$('#rt').value='';alert(n+'명 등록/갱신했어요')}
@@ -3022,7 +3028,7 @@ async function notify(title,body,tag){try{const r=await navigator.serviceWorker.
 const pushId=()=>{let i=ls.g('pushId');if(!i||i.length<24){i=Array.from(crypto.getRandomValues(new Uint8Array(18)),b=>b.toString(16).padStart(2,'0')).join('');ls.s('pushId',i)}return i};
 const b64u=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
 let pushT=null;
-const pushSync=async()=>{try{if(!CLUB.vapid||!S.uid||!('PushManager'in window)||!('serviceWorker'in navigator)||Notification.permission!=='granted')return;
+const pushSync=async()=>{try{if(DEMO||!CLUB.vapid||!S.uid||!('PushManager'in window)||!('serviceWorker'in navigator)||Notification.permission!=='granted')return;
  const r=await navigator.serviceWorker.ready;let sb=await r.pushManager.getSubscription();if(!sb)sb=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(CLUB.vapid)});
  const now=Date.now(),at=+(ls.g('pushAt')||0)||now;if(!ls.g('pushAt'))ls.s('pushAt',String(at));
  await setDoc(doc(db,'push',pushId()),{sub:JSON.stringify(sb.toJSON()),reads:[...S.read].slice(-1500),tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||'').slice(0,60),subAt:at,updatedAt:now},{merge:true});S.pushOK=true}catch(e){console.warn('push',e)}};
@@ -3032,9 +3038,10 @@ const saveReads=()=>{ls.s('reads',JSON.stringify([...S.read]));pushSoon();badge(
 const ukeys=()=>[...unreadN().map(n=>[rk(n),n]),...unreadB().map(p=>[bk(p),p])];
 let bdgT=null;
 const badge=()=>{clearTimeout(bdgT);bdgT=setTimeout(async()=>{const u=ukeys(),keys=new Set(u.map(x=>x[0]));
+ if(DEMO)return;
  try{if('setAppBadge'in navigator){u.length?await navigator.setAppBadge(u.length):await navigator.clearAppBadge()}}catch(e){}
  try{const r=await navigator.serviceWorker.getRegistration();if(r)(await r.getNotifications()).forEach(x=>{if(x.tag==='fc-unread'||(x.tag&&x.tag.startsWith('kd:')&&!keys.has(x.tag.slice(3))))x.close()})}catch(e){}},400)};
-function ping(first){badge();
+function ping(first){if(DEMO)return;badge();
  const u=ukeys().filter(([,x])=>x.push!==false);if(!u.length||S.perm!=='granted')return;
  if(first||Date.now()-Number(ls.g('lastPing')||0)>=3600000){ls.s('lastPing',Date.now());u.slice(0,5).forEach(([k,x])=>notify(CLUB.name+' 확인하지 않은 공지',(x.rev?'[수정] ':'')+x.title+' — 눌러서 확인해 주세요','kd:'+k))}
 }
