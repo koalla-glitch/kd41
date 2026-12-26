@@ -201,7 +201,8 @@ service cloud.firestore {
     match /posts/{id} {
       function okText(d) { return d.title is string && d.title.size() > 0 && d.title.size() <= 60
         && d.body is string && d.body.size() > 0 && d.body.size() <= 6000
-        && d.kind in ['old', 'life', 'poem', 'good'] && d.imgs is list && d.imgs.size() <= 4; }
+        && d.kind in ['old', 'life', 'poem', 'good'] && d.imgs is list && d.imgs.size() <= 4
+        && d.get('bg', '') is string && d.get('bg', '').size() <= 3; }
       function myName(n) { return n == get(/databases/$(database)/documents/bundle/names).data.map.get(myMember(), '')
         || n == get(/databases/$(database)/documents/names/$(myMember())).data.name; }
       function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
@@ -218,11 +219,11 @@ service cloud.firestore {
         || resource.data.cmts[request.resource.data.lc].memberId == myMember(); }
       allow read: if canSee();
       allow create: if isMember()
-        && request.resource.data.keys().hasOnly(['title', 'body', 'kind', 'imgs', 'uid', 'memberId', 'name', 'createdAt', 'likes', 'cmts'])
+        && request.resource.data.keys().hasOnly(['title', 'body', 'kind', 'bg', 'imgs', 'uid', 'memberId', 'name', 'createdAt', 'likes', 'cmts'])
         && request.resource.data.uid == request.auth.uid && request.resource.data.memberId == myMember()
         && okText(request.resource.data) && request.resource.data.createdAt is number
         && request.resource.data.likes == {} && request.resource.data.cmts == {} && myName(request.resource.data.name);
-      allow update: if isMember() && mine() && changed().hasOnly(['title', 'body', 'kind', 'imgs', 'editedAt'])
+      allow update: if isMember() && mine() && changed().hasOnly(['title', 'body', 'kind', 'bg', 'imgs', 'editedAt'])
         && okText(request.resource.data) && request.resource.data.editedAt is number;
       allow update: if isMember() && changed().hasOnly(['likes'])
         && request.resource.data.likes.diff(resource.data.likes).affectedKeys().hasOnly([myMember()])
