@@ -97,13 +97,23 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
     match /albums/{id} {
+      function coverGone() { return resource.data.get('coverId', '') == ''
+        || !exists(/databases/$(database)/documents/albumPhotos/$(resource.data.coverId)); }
       allow read: if canSee();
       allow create: if request.auth != null && request.resource.data.thumb.size() < 200000;
       // '💬 단톡방 사진'(chat) 앨범: 회원은 사진 수(count)와 갱신 시각만 바꿀 수 있음
       allow update: if (isAdmin() && request.resource.data.thumb.size() < 200000)
         || (id == 'chat' && isMember()
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count', 'updatedAt'])
-            && request.resource.data.count is int);
+            && request.resource.data.count is int)
+        // 대표사진이 이미 지워졌을 때만, 회원도 남은 담벼락 사진으로 바꾸거나 비울 수 있음
+        || (id == 'chat' && isMember() && coverGone()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count', 'updatedAt', 'coverId', 'thumb'])
+            && request.resource.data.count is int
+            && request.resource.data.thumb is string && request.resource.data.thumb.size() < 200000
+            && ((request.resource.data.coverId == '' && request.resource.data.thumb == '')
+              || (request.resource.data.coverId.matches('chat_[a-z0-9]+')
+                && exists(/databases/$(database)/documents/albumPhotos/$(request.resource.data.coverId)))));
       allow delete: if isAdmin();
     }
     match /albumPhotos/{id} {
