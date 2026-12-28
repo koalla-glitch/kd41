@@ -44,12 +44,27 @@ const plain = d => ({ id: d.name.split('/').pop(), ...Object.fromEntries(Object.
     ...(await list('notices', ['title', 'createdAt', 'updatedAt', 'rev', 'push'])).filter(n => n.push !== false).map(n => ({ key: n.id + (n.rev ? '#' + n.rev : ''), title: (n.rev ? '[수정] ' : '') + (n.title || '공지'), at: n.rev ? Math.max(n.createdAt || 0, n.updatedAt || 0) : (n.createdAt || 0) })),
     ...(await list('board', ['title', 'createdAt', 'updatedAt', 'rev', 'push'])).filter(p => p.push !== false).map(p => ({ key: 'b:' + p.id + (p.rev ? '#' + p.rev : ''), title: (p.rev ? '[수정] ' : '') + (p.title || '알림장'), at: p.rev ? Math.max(p.createdAt || 0, p.updatedAt || 0) : (p.createdAt || 0) })),
   ].sort((a, b) => b.at - a.at);
+  // 쪽지: 하루 남짓 사이에 온 것만 보고, 내용은 읽지 않는다(누구에게 언제 왔는지만). 회원에게 숨긴 동안은 자기에게 보낸 시험 쪽지만 알림
+  const notes = {};
+  try {
+    const st = await (await fetch(BASE + 'settings/main?mask.fieldPaths=games', { headers: H })).json(), shown = st.fields?.games?.mapValue?.fields?.notes?.booleanValue === true;
+    const r = await (await fetch(BASE.slice(0, -1) + ':runQuery', { method: 'POST', headers: { ...H, 'content-type': 'application/json' }, body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'notes' }],
+      select: { fields: ['to', 'from', 'at', 'read'].map(f => ({ fieldPath: f })) }, where: { fieldFilter: { field: { fieldPath: 'at' }, op: 'GREATER_THAN', value: { integerValue: String(Date.now() - 26 * 3600000) } } } } }) })).json();
+    if (!Array.isArray(r) || r.some(x => x.error)) throw new Error('쪽지 목록을 읽지 못함');
+    for (const x of r) if (x.document) { const n = plain(x.document); if (!n.read && (shown || n.to === n.from)) (notes[n.to] = notes[n.to] || []).push(n.at); }
+  } catch (e) { console.log(e.message); }
   const subs = await list('push');
-  const now = Date.now(); let sent = 0, skipped = 0, gone = 0;
+  const now = Date.now(); let sent = 0, noted = 0, skipped = 0, gone = 0;
   for (const s of subs) {
     try {
       let h = 12; try { h = Number(new Intl.DateTimeFormat('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: s.tz || 'Asia/Seoul' }).format(now)); } catch {}
       if (h >= QUIET_FROM || h < QUIET_TO) { skipped++; continue; }
+      const nt = (s.memberId && notes[s.memberId] || []).filter(a => a > (s.noteAt || 0));
+      if (nt.length) {
+        await webpush.sendNotification(JSON.parse(s.sub), JSON.stringify({ title: APP_NAME, body: `📬 친구가 남긴 쪽지가 ${nt.length > 1 ? nt.length + '개 ' : ''}있어요. 눌러서 읽어 보세요.`, tag: 'kd-note', count: nt.length }), { TTL: 36000 });
+        await fetch(BASE + 'push/' + s.id + '?updateMask.fieldPaths=noteAt', { method: 'PATCH', headers: { ...H, 'content-type': 'application/json' }, body: JSON.stringify({ fields: { noteAt: { integerValue: String(Math.max(...nt)) } } }) });
+        noted++;
+      }
       if (s.lastSent && now - s.lastSent < GAP) { skipped++; continue; }
       const reads = new Set(s.reads || []), from = (s.subAt || now) - LOOKBACK;
       const un = items.filter(i => i.at >= from && !reads.has(i.key));
@@ -64,5 +79,5 @@ const plain = d => ({ id: d.name.split('/').pop(), ...Object.fromEntries(Object.
       else console.log('보내기 실패', s.id.slice(0, 6), e.statusCode || '', (e.body || e.message || '').toString().slice(0, 120));
     }
   }
-  console.log(`등록된 휴대폰 ${subs.length}대 · 보냄 ${sent} · 쉬는 시간/간격으로 건너뜀 ${skipped} · 끊긴 등록 지움 ${gone}`);
+  console.log(`등록된 휴대폰 ${subs.length}대 · 보냄 ${sent} · 쪽지 알림 ${noted} · 쉬는 시간/간격으로 건너뜀 ${skipped} · 끊긴 등록 지움 ${gone}`);
 })().catch(e => { console.error(e.message || e); process.exit(1); });

@@ -26,7 +26,9 @@ service cloud.firestore {
     match /push/{id} {
       allow get, delete: if request.auth != null && id.size() >= 24;
       allow create, update: if request.auth != null && id.size() >= 24
-        && request.resource.data.keys().hasOnly(['sub', 'reads', 'tz', 'subAt', 'updatedAt', 'lastSent'])
+        && request.resource.data.keys().hasOnly(['sub', 'reads', 'tz', 'subAt', 'updatedAt', 'lastSent', 'memberId', 'noteAt'])
+        // 쪽지 알림용 회원 번호: 본인 확인된 자기 것만
+        && (request.resource.data.get('memberId', '') == '' || (isMember() && request.resource.data.memberId == myMember()))
         && request.resource.data.sub is string && request.resource.data.sub.size() < 2000
         && request.resource.data.reads is list && request.resource.data.reads.size() <= 1500
         && request.resource.data.tz is string && request.resource.data.tz.size() <= 60
@@ -241,6 +243,22 @@ service cloud.firestore {
       allow update: if isMember() && oneCmt() && (addCmt() || (delCmt() && (myCmt() || mine())));
       allow update: if isAdmin() && oneCmt() && delCmt();
       allow delete: if isAdmin() || (isMember() && mine());
+    }
+    // 쪽지: 보낸 사람과 받는 사람만 읽음(관리자도 앱에서는 못 봄). 받는 사람은 읽음 표시와 지우기, 보낸 사람은 읽기 전까지 거두기
+    match /notes/{id} {
+      allow read: if isMember() && (resource.data.to == myMember() || resource.data.from == myMember());
+      allow create: if isMember()
+        && request.resource.data.keys().hasOnly(['from', 'to', 'uid', 'name', 'text', 'at', 'read'])
+        && request.resource.data.uid == request.auth.uid && request.resource.data.from == myMember()
+        && request.resource.data.to is string && request.resource.data.to in get(/databases/$(database)/documents/bundle/names).data.map
+        && request.resource.data.name == get(/databases/$(database)/documents/bundle/names).data.map.get(myMember(), '')
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 300
+        && request.resource.data.at is number && request.resource.data.at < request.time.toMillis() + 86400000
+        && request.resource.data.read == 0;
+      allow update: if isMember() && resource.data.to == myMember() && resource.data.read == 0
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
+        && request.resource.data.read is number && request.resource.data.read > 0;
+      allow delete: if isMember() && (resource.data.to == myMember() || (resource.data.from == myMember() && resource.data.read == 0));
     }
     match /chatimg/{id} {
       allow read: if canSee();
