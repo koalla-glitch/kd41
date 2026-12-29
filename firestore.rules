@@ -57,6 +57,8 @@ service cloud.firestore {
         && (!(myMember() in request.resource.data.m) || request.resource.data.m[myMember()] == request.time);
     }
     match /memberKeys/{id} { allow read, write: if isAdmin(); }
+    // memberKeys를 한 문서로 묶은 것(관리자 앱의 읽기 횟수를 줄이려고). 전화번호가 들어 있으므로 관리자만
+    match /keyBundle/{id}  { allow read, write: if isAdmin(); }
     match /files/{id} {
       allow read: if isAdmin();
       allow create, update: if isAdmin() && request.resource.data.data.size() < 990000;
