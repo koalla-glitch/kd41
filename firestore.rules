@@ -47,6 +47,15 @@ service cloud.firestore {
         && request.resource.data.m[myMember()].d == attDay() && attOld().d < attDay()
         && request.resource.data.m[myMember()].n == attOld().n + 1;
     }
+    // 지금 앱에 있는 친구(here/now 한 문서, m: 회원 id별 마지막 표시 시각). 본인 확인 회원이 자기 칸만, 서버 시각으로 적거나 지움
+    match /here/{id} {
+      allow read: if isSuper();
+      allow write: if isSuper();
+      allow update: if id == 'now' && isMember()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['m'])
+        && request.resource.data.m.diff(resource.data.m).affectedKeys().hasOnly([myMember()])
+        && (!(myMember() in request.resource.data.m) || request.resource.data.m[myMember()] == request.time);
+    }
     match /memberKeys/{id} { allow read, write: if isAdmin(); }
     match /files/{id} {
       allow read: if isAdmin();
