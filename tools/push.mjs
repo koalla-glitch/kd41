@@ -16,6 +16,19 @@ const webpush = (await import('web-push')).default;
 const VPUB = (fs.readFileSync(new URL('../club.js', import.meta.url), 'utf8').match(/vapid:\s*"([^"]+)"/) || [])[1];
 webpush.setVapidDetails('https://koalla-glitch.github.io/kd41/', VPUB, VPRIV);
 
+// 통신이 잠깐 끊기거나 서버가 잠깐 멈추면(5xx) 2초, 6초, 15초 뒤에 다시 해 본다. 한도 초과(429)는 다시 해도 소용없으니 그대로 둔다
+const WAIT = [2000, 6000, 15000];
+const fetch = async (url, opt) => {
+  for (let i = 0; ; i++) {
+    let r, err;
+    try { r = await globalThis.fetch(url, { ...opt, signal: AbortSignal.timeout(20000) }); } catch (e) { err = e; }
+    if (r && r.status < 500) return r;
+    if (i >= WAIT.length) { if (err) throw err; return r; }
+    console.log(`통신이 끊겨 다시 해 봄 ${i + 1}번째 (${err ? err.cause?.code || err.message : r.status})`);
+    await new Promise(f => setTimeout(f, WAIT[i]));
+  }
+};
+
 const b64u = b => Buffer.from(b).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 async function token() {
   const k = JSON.parse(SA), now = Math.floor(Date.now() / 1000);
