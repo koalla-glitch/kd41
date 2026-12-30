@@ -159,6 +159,21 @@ service cloud.firestore {
         && request.resource.data.name is string && request.resource.data.name.size() <= 20
         && request.resource.data.pins is map && request.resource.data.pins.size() <= 10 && request.resource.data.at is number;
       allow delete: if isSuper() || (isMember() && id == myMember()); }
+    // 3D 마을 「회장님께 보내기」: 본인 확인 회원이 자기 이름으로 적어 보내기만 하고, 읽기·고치기·지우기는 이메일 총괄 관리자만
+    match /vfix/{id} {
+      allow read, delete: if isSuper();
+      allow create: if isMember() && request.resource.data.uid == request.auth.uid && request.resource.data.from == myMember()
+        && request.resource.data.keys().hasOnly(['uid', 'from', 'v', 'w', 'pts', 'text', 'at', 'done'])
+        && request.resource.data.v == '2'
+        && request.resource.data.w is string && request.resource.data.w.size() <= 60
+        && request.resource.data.pts is string && request.resource.data.pts.size() <= 600
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500
+        && request.resource.data.at is number && request.resource.data.at < request.time.toMillis() + 86400000
+        && request.resource.data.done == 0;
+      allow update: if isSuper() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done', 'memo'])
+        && request.resource.data.done in [0, 1]
+        && request.resource.data.get('memo', '') is string && request.resource.data.get('memo', '').size() <= 500;
+    }
     match /capsule/{id} {
       allow read: if isMember() && (resource.data.memberId == myMember() || request.time >= timestamp.date(2036, 3, 5));
       allow create: if isMember() && request.resource.data.uid == request.auth.uid && request.resource.data.memberId == myMember()
