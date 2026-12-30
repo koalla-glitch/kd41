@@ -263,7 +263,7 @@ function hidBox(){
   if (!SUP || !cur) return;
   const h = (HIDE[cur.id] || []), L = cur._all.filter(p => h.includes(p.f));
   if (!L.length) return;
-  document.getElementById('more').insertAdjacentHTML('afterend', `<details class="hid" id="hid"><summary>🗑️ 지운 사진 ${L.length}장 (회장님만 보여요)</summary><div class="hid-g">${L.map(p => `<div><img loading="lazy" src="${src(cur,p,true)}" alt=""><button type="button" data-f="${esc(p.f)}">되살리기</button></div>`).join('')}</div></details>`);
+  document.getElementById('more').insertAdjacentHTML('afterend', `<details class="hid" id="hid"><summary>🗑️ 지운 사진 ${L.length}장</summary><div class="hid-g">${L.map(p => `<div><img loading="lazy" src="${src(cur,p,true)}" alt=""><button type="button" data-f="${esc(p.f)}">되살리기</button></div>`).join('')}</div></details>`);
   document.querySelectorAll('#hid button[data-f]').forEach(b => b.onclick = () => save(cur.id, b.dataset.f, false));
 }
 function rerender(){
