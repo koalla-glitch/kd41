@@ -382,7 +382,7 @@ const GU=[wm('#e6dcc3',2),slate('#74797c')];bld(703.8,962,13.2,85,8.2,4.2,GU[0],
 G='c';
 {const x0=708.6,x1=733,z=962,l=(x1-x0)*KX,m=(x0+x1)/2,W=M({color:'#8a6f52'}),S=M({color:'#b9bab4'});add(box(l,.16,3.2),M({color:'#c4beb0'}),m,0,z);for(const s of[-1,1]){add(box(l,.12,2.2),S,m,3.25,z+s*1.02,0,0,s*.3);add(box(l,.16,.14),W,m,2.95,z+s*1.5);for(let i=0;i<8;i++)add(box(.2,2.95,.2),W,x0+.6+(x1-x0-1.2)*i/7,0,z+s*1.5)}for(let i=0;i<8;i++)add(box(.14,.14,3.1),W,x0+.6+(x1-x0-1.2)*i/7,2.95,z)}
 
-for(const [X,Y,w,l,h,r,m,rf] of[[309.8,204,18,21,3.6,2,lo,WH],[287,233,7,16,3.4,1.3,lo,RF[0]],[300.1,275.6,15,15,3.3,1.4,lo,WH]]){G=[740,955,X,Y,-.04];const W=w*U/KH,L=l*U/KH;W>L*1.5?bld(740,955,L,W,h,r,m,rf,Math.PI/2,0,6,.5):bld(740,955,W,L,h,r,m,rf,0,0,6,.5)}
+for(const [X,Y,w,l,h,r,m,rf] of[[309.8,204,18,21,3.6,2,lo,WH],[287,233,7,16,3.4,1.3,lo,RF[0]],[288,271,15,15,3.3,1.4,lo,WH]]){G=[740,955,X,Y,-.04];const W=w*U/KH,L=l*U/KH;W>L*1.5?bld(740,955,L,W,h,r,m,rf,Math.PI/2,0,6,.5):bld(740,955,W,L,h,r,m,rf,0,0,6,.5)}
 const IR0=M({color:'#c9ced1'});
 for(const [X,Y,a,d] of[[248.45,215.2,-.08,1],[312.1,221.7,-.042,-1]]){const x=CX,z=CZ,DW=M({color:'#6b4c33'}),GL=M({color:'#a9c0c4'}),MT=M({color:'#e0c060'});G=[x,z,X,Y,a];
  add(box(.36,2.9,3.3),WT,x,0,z);for(const e of[-1,1]){add(box(.44,2.6,1.4),DW,x,.08,z+e*.73);add(box(.5,1.05,1),GL,x,1.35,z+e*.73);add(box(.52,1.05,.07),DW,x,1.35,z+e*.73);add(box(.56,.34,.07),MT,x,1,z+e*.13)}add(box(1.3,.2,3.4),M({color:'#b9b4a8'}),x+d*.75/KX,0,z)}
@@ -797,7 +797,7 @@ const WK={on:false,x:0,y:0,h:0,a:0,p:0,off:0,key:{},P:null,s:0,L:0,auto:false,fa
  ['🛕 용화사 가는 길','뒷골목과 사거리, 산길을 지나 용화사까지',[WS0,WS1,...WB,[104,86],[96,64],[84,36],[76,6],[62,-20],[42,-62],[25,-100],[5,-148],[-11,-180],[-17,-193],[-38,-203],[-45,-248],[-90,-318],[-130,-395],[-190,-495],[-215,-538],[-260,-565],[-290,-592],[-308,-608],[-334,-586],[-368,-558],[-396,-542],[-405,-562],[-408,-592]],[-463,-662]]];
 let WG=null;const wgrid=()=>{if(WG)return;WG=new Map();const put=(x0,y0,x1,y1,o)=>{for(let j=Math.floor(y0/20);j<=Math.floor(y1/20);j++)for(let i=Math.floor(x0/20);i<=Math.floor(x1/20);i++){const k=i+','+j;(WG.get(k)||WG.set(k,[]).get(k)).push(o)}};
  for(const h of HS)if(h.W){const r=Math.hypot(h.W,h.L)+3;put(h.x-r,h.y-r,h.x+r,h.y+r,h)}
- for(const [x,y,w,l,d] of[[302,175,32,29,-2],[315.8,220.9,7.8,16,-2],[309.8,204,18,21,-2.3],[287,233,7,16,-2.3],[287,251,5,17.5,-2.3],[300.1,275.6,15,15,-2.3],[312.6,270.6,21,23,-2],[270,285.5,15.5,9.5,-2.3]]){const a=d*Math.PI/180;put(x-20,y-20,x+20,y+20,{x,y,W:w/2,L:l/2,c:Math.cos(a),s:Math.sin(a),top:-99})}
+ for(const [x,y,w,l,d] of[[302,175,32,29,-2],[315.8,220.9,7.8,16,-2],[309.8,204,18,21,-2.3],[287,233,7,16,-2.3],[287,251,5,17.5,-2.3],[288,271,15,15,-2.3],[312.6,270.6,21,23,-2],[270,285.5,15.5,9.5,-2.3]]){const a=d*Math.PI/180;put(x-20,y-20,x+20,y+20,{x,y,W:w/2,L:l/2,c:Math.cos(a),s:Math.sin(a),top:-99})}
  for(const P of[[[205,111],[219,115]],[[229,118],[240,121],[270,130],[298,140.5],[332,147],[400,136],[480,123],[560,113.5],[594,113]]])for(let i=1;i<P.length;i++)WS.push([...P[i-1],...P[i]]);
  for(const [a,b,c,d] of A.C.FWL){const p=c2w(a,b,0),q=c2w(c,d,0),x0=p.x/U+XM,y0=p.z/U+YM,x1=q.x/U+XM,y1=q.z/U+YM;put(Math.min(x0,x1)-2,Math.min(y0,y1)-2,Math.max(x0,x1)+2,Math.max(y0,y1)+2,[x0,y0,x1,y1,.75])}
  for(const s of WS)put(Math.min(s[0],s[2])-2,Math.min(s[1],s[3])-2,Math.max(s[0],s[2])+2,Math.max(s[1],s[3])+2,s)};
