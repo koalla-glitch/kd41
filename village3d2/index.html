@@ -402,6 +402,13 @@ for(const [X,Y,a,d] of[[248.45,215.2,-.08,1],[312.1,221.7,-.042,-1]]){const x=CX
  add(box(4.6,.12,L+1.8),CD,x,0,z);add(box(1.6,.3,L),CO,x,.12,z);add(box(1.5,.05,L-.3),WA,x,.42,z);for(const e of[-.82,.82])add(box(.2,.5,L),CO,x+e/KX,.12,z);for(const e of[-1,1])add(box(1.84,.5,.2),CO,x,.12,z+e*L/2);
  add(box(.3,1.35,L-.2),CO,x,.12,z);add(new T.CylinderGeometry(.07,.07,L,7),IR0,x,1.56,z,0,0,Math.PI/2);for(let k=0;k<6;k++)for(const e of[-1,1]){const w=z-L/2+.8+k*(L-1.6)/5;add(box(.34,.09,.09),BR,x+e*.3/KX,1.2,w);add(box(.09,.2,.09),BR,x+e*.44/KX,1.05,w);add(box(.05,.06,.26),BR,x+e*.36/KX,1.3,w)}
  {const c=Math.cos(.04),s=-Math.sin(.04),u=-.46*KH,w=(-L/2+.8+2*(L-1.6)/5)*KH,b=qh(287,251);WTP=new T.Mesh(new T.CylinderGeometry(.016,.022,.42,8).translate(0,-.21,0),new T.MeshLambertMaterial({color:'#bfe3f2',transparent:true,opacity:.8}));WTP.position.set(qX(287)+u*c-w*s,b+1.06*KH,qZ(251)+u*s+w*c);WTP.visible=false;WTP.g=b;WTP.face=-.04;out.add(WTP)}}
+{const x=CX,z=CZ,keep=seed,ED=M({color:'#b9b4a8'}),SO=M({color:'#6f5238'}),GR=['#4c7f3a','#5d9346','#3f6f37'].map(c=>M({color:c})),DG=M({color:'#35603a'}),FL=['#d5372f','#e8799a','#f3c33a','#f5efe6','#c9407f','#ef8a3c'].map(c=>M({color:c}));
+ for(const [X,Y,m] of[[254.1,246.5,14.4],[248.9,182.5,14.4]]){const L=m/KH,W=2.1;G=[x,z,X,Y,-.08];const a=(g,mt,u,y,w,...r)=>add(g,mt,x+u/KX,y,z+w,...r);
+  a(box(W-.2,.3,L-.2),SO,0,0,0);for(const e of[-1,1]){a(box(.2,.4,L),ED,e*(W/2-.1),0,0);a(box(W,.4,.2),ED,0,0,e*(L/2-.1))}
+  const n=6;for(let i=0;i<n;i++)a(new T.IcosahedronGeometry(.52,1),DG,-.45,.72,-L/2+1.5+i*(L-3)/(n-1),R(3));
+  const fl=(u,w,h,c,s)=>{a(new T.ConeGeometry(.17,h,5),pick(GR),u,.3+h/2,w,R(3));a(new T.IcosahedronGeometry(s,0),c,u,.34+h,w,R(3))};
+  for(let w=-L/2+.6,i=0;w<L/2-.5;w+=.5,i++){const k=Math.floor(i/5);if(Math.abs(((w+L/2-1.5)/((L-3)/(n-1))+.5)%1-.5)>.24)fl(-.45+R(.12,-.12),w,R(.95,.75),FL[k%2?0:2],.17);fl(.18+R(.1,-.1),w+R(.1,-.1),R(.6,.45),FL[(k+1)%2?1:4],.14);fl(.62+R(.08,-.08),w+.2,R(.3,.2),FL[i%3===0?3:i%3===1?5:2],.12)}}
+ seed=keep}
 const sign=(s,c)=>M({map:cv(512,96,g=>{g.fillStyle=c;g.fillRect(0,0,512,96);g.strokeStyle='#fff';g.lineWidth=5;g.strokeRect(6,6,500,84);g.fillStyle='#fff';g.font='900 '+(s.length>6?48:s.length>5?56:66)+'px "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText([...s].join(' '),256,51)})}),
  doors=(n,L)=>M({map:cv(n*64,128,g=>{g.fillStyle='#7b5a3c';g.fillRect(0,0,n*64,128);for(let i=0;i<n;i++){g.fillStyle='#b9cdd0';g.fillRect(8+i*62,8,54,70);g.fillStyle='#8d6b48';g.fillRect(8+i*62,84,54,38);if(L){g.fillStyle=L[i%4];for(let k=0;k<4;k++)g.fillRect(12+i*62+k*12,52,9,22)}}})}),FR=['#d9722c','#c8313e','#e0b13c','#7fa34a'];
 
