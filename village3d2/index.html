@@ -561,8 +561,8 @@ for(const [s,k] of[[27,.62],[22,.85],[19,.9],[15,.7],[11,.75],[8,.6],[-15,.6],[-
 
 G=0;
 const IR=M({color:'#5f6b73'}),pole=(x,z,h,r=.13,m=IR,y=0)=>add(new T.CylinderGeometry(r,r,h,6),m,x,y+h/2,z);
-{const GH=[1.33,1.55,1.8,2.1,2.45],gh=i=>GH[Math.floor(Math.max(0,Math.min(9,i))/2)],SV=M({color:'#c9ced1'}),WD=M({color:'#8d6b48'});for(let i=0;i<=9;i++)pole(808,989-i*3.9,Math.max(gh(i-1),gh(Math.min(i,8)))+.06);for(let i=0;i<9;i++)add(new T.CylinderGeometry(.07,.07,3.9,8),SV,808,gh(i),987.05-i*3.9,0,0,Math.PI/2);
- ['1학년','2학년','3학년','4학년','5·6학년'].forEach((t,k)=>{const z=989-(k*2+1)*3.9,y=GH[k]+.1,S=M({map:rep(cv(256,96,g=>{g.fillStyle='#f6f1e2';g.fillRect(0,0,256,96);g.strokeStyle='#2f5d50';g.lineWidth=8;g.strokeRect(5,5,246,86);g.fillStyle='#22352f';g.font='bold 58px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,128,51)}))});add(box(.1,.5,1.35),[S,S,WD,WD,WD,WD],808,y,z)})}
+{const PZ=i=>985.1-i*31.2/9,GH=[1.33,1.55,1.8,2.1,2.45],gh=i=>GH[Math.floor(Math.max(0,Math.min(9,i))/2)],SV=M({color:'#c9ced1'}),WD=M({color:'#8d6b48'});for(let i=0;i<=9;i++)pole(808,PZ(i),Math.max(gh(i-1),gh(Math.min(i,8)))+.06);for(let i=0;i<9;i++)add(new T.CylinderGeometry(.07,.07,31.2/9,8),SV,808,gh(i),PZ(i+.5),0,0,Math.PI/2);
+ ['1학년','2학년','3학년','4학년','5·6학년'].forEach((t,k)=>{const z=PZ(k*2+1),y=GH[k]+.1,S=M({map:rep(cv(256,96,g=>{g.fillStyle='#f6f1e2';g.fillRect(0,0,256,96);g.strokeStyle='#2f5d50';g.lineWidth=8;g.strokeRect(5,5,246,86);g.fillStyle='#22352f';g.font='bold 58px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,128,51)}))});add(box(.1,.5,1.35),[S,S,WD,WD,WD,WD],808,y,z)})}
 for(const [x,z,w,l] of[[806,935,.7,13],[812.6,935,.7,13],[809.3,928.6,8.9,.7],[809.3,941.4,8.9,.7]])add(box(w,.55,l),M({color:'#8d6b48'}),x,0,z);add(box(7.6,.14,12.6),M({color:'#d8bf8c'}),809.3,0,935);
 const HOOP=[808,920];{const [x,z]=HOOP,X=d=>x-d/KX;pole(x,z,4.2,.2);add(box(.2,2.1,3.2),WT,X(.9),3.5,z);add(box(.24,.9,1.3),M({color:'#b3261e'}),X(.92),3.8,z);add(new T.TorusGeometry(.5,.07,6,14),M({color:'#d2542c'}),X(1.6),3.7,z,0,0,Math.PI/2);add(box(1,.16,.16),IR,X(.4),3.9,z)}
 
